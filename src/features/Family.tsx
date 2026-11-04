@@ -1,186 +1,79 @@
-import { Download, LogOut, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronRight, Download, LogOut, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { useFamily } from '../app/family';
+import { useAppUi } from '../app/ui';
 import { ChildAvatar } from '../components/ChildSwitcher';
 import { Button, Card, cx, Field, inputClass, Notice, PageHeader, Sheet } from '../components/ui';
 import { getBand } from '../content';
 import { type Child, type Language, UserFacingError } from '../data';
+import { journeyState, PILOT_DAYS } from '../domain/journey';
 import { ChildForm } from './Onboarding';
 
+/** Settings-style page: children, the parent's details, privacy, account. */
 export function Family() {
-  const { profile, account, children: kids, store, refresh } = useFamily();
-  const [name, setName] = useState(profile?.displayName ?? '');
-  const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
-  const [reminder, setReminder] = useState(profile?.reminderTime ?? '18:30');
-  const [saved, setSaved] = useState(false);
-  const [saveError, setSaveError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const { children: kids } = useFamily();
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Child | null>(null);
   const [removing, setRemoving] = useState<Child | null>(null);
   const [deleting, setDeleting] = useState(false);
 
-  async function saveProfile() {
-    setBusy(true);
-    setSaveError(null);
-    try {
-      await store.updateProfile({ displayName: name, language, reminderTime: reminder });
-      await refresh();
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2500);
-    } catch (err) {
-      setSaveError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function download() {
-    const data = await store.exportData();
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `playgrow-my-data-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-
   return (
-    <div className="space-y-6">
-      <PageHeader eyebrow="Family" title="Your family">
-        {account?.email}
+    <div>
+      <PageHeader eyebrow="Family" title="Family & settings">
+        Your children, your details and your privacy choices.
       </PageHeader>
 
-      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
-        <div className="space-y-6">
-          <section>
-            <h2 className="mb-3 text-xl font-semibold">Children</h2>
-            <ul className="space-y-2">
-              {kids.map((c) => {
-                const band = getBand(c.band).band;
-                return (
-                  <li key={c.id}>
-                    <Card className="flex items-center gap-3 p-4">
-                      <ChildAvatar child={c} />
-                      <div className="min-w-0 flex-1">
-                        <p className="font-semibold">{c.nickname}</p>
-                        <p className="text-sm text-ink-3">
-                          {band.name} · {band.months[0]}–{band.months[1]} months
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setEditing(c)}
-                        className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
-                        aria-label={`Rename ${c.nickname}`}
-                      >
-                        <Pencil className="size-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setRemoving(c)}
-                        className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
-                        aria-label={`Remove ${c.nickname}`}
-                      >
-                        <Trash2 className="size-4" />
-                      </button>
-                    </Card>
-                  </li>
-                );
-              })}
-            </ul>
-            <Button variant="secondary" className="mt-3 w-full" onClick={() => setAdding(true)}>
-              <Plus className="size-4" /> Add a child
-            </Button>
-          </section>
-
-          <section>
-            <h2 className="mb-3 flex items-center gap-2 text-xl font-semibold">
-              <ShieldCheck className="size-5 text-leaf" /> Your data
-            </h2>
+      <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div className="space-y-8">
+          <SettingsSection
+            title="Children"
+            description="Each child gets games made for their age group."
+            action={
+              <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
+                <Plus className="size-4" /> Add
+              </Button>
+            }
+          >
             <Card className="divide-y divide-line/70">
-              <button
-                type="button"
-                onClick={download}
-                className="flex w-full items-center gap-3 p-4 text-left font-semibold hover:bg-paper-2/60"
-              >
-                <Download className="size-5 text-neel" /> Download my data
-              </button>
-              <Link to="/privacy" className="flex items-center gap-3 p-4 font-semibold hover:bg-paper-2/60">
-                <ShieldCheck className="size-5 text-neel" /> Privacy notice
-              </Link>
-              <button
-                type="button"
-                onClick={async () => {
-                  await store.signOut();
-                  // Full reload: clears every cached family query from memory.
-                  window.location.replace('/');
-                }}
-                className="flex w-full items-center gap-3 p-4 text-left font-semibold hover:bg-paper-2/60"
-              >
-                <LogOut className="size-5 text-ink-3" /> Sign out
-              </button>
-              <button
-                type="button"
-                onClick={() => setDeleting(true)}
-                className="flex w-full items-center gap-3 p-4 text-left font-semibold text-terra hover:bg-terra-soft/60"
-              >
-                <Trash2 className="size-5" /> Delete my account
-              </button>
+              {kids.map((c) => (
+                <ChildRow key={c.id} child={c} onEdit={() => setEditing(c)} onRemove={() => setRemoving(c)} />
+              ))}
             </Card>
-          </section>
+          </SettingsSection>
+
+          <SettingsSection
+            title="Your details"
+            description="Used for your greeting, voice notes and reminders."
+          >
+            <DetailsForm />
+          </SettingsSection>
         </div>
-        <section>
-          <h2 className="mb-3 text-xl font-semibold">You</h2>
-          <Card className="space-y-4 p-5">
-            <Field label="Your name">
-              {(id) => (
-                <input
-                  id={id}
-                  className={inputClass}
-                  maxLength={60}
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-              )}
-            </Field>
-            <Field label="Voice notes and play lines">
-              {(id) => (
-                <select
-                  id={id}
-                  className={inputClass}
-                  value={language}
-                  onChange={(e) => setLanguage(e.target.value as Language)}
-                >
-                  <option value="hi">Hinglish</option>
-                  <option value="en">English</option>
-                </select>
-              )}
-            </Field>
-            <Field
-              label="Best time for a daily reminder"
-              hint="One reminder a day at most, never after 8:30 pm."
-            >
-              {(id) => (
-                <input
-                  id={id}
-                  type="time"
-                  min="06:00"
-                  max="20:30"
-                  className={inputClass}
-                  value={reminder}
-                  onChange={(e) => setReminder(e.target.value)}
-                />
-              )}
-            </Field>
-            {saveError ? <Notice tone="warn">{saveError}</Notice> : null}
-            <Button onClick={saveProfile} busy={busy} disabled={!name.trim()}>
-              {saved ? 'Saved ✓' : 'Save'}
-            </Button>
-          </Card>
-        </section>
+
+        <div className="space-y-8">
+          <SettingsSection
+            title="Privacy & your data"
+            description="Your data is yours. Take a copy any time."
+          >
+            <PrivacyRows />
+          </SettingsSection>
+
+          <SettingsSection title="Account">
+            <AccountRows />
+          </SettingsSection>
+
+          <SettingsSection title="Delete account" tone="danger">
+            <Card className="border-terra/40 p-5">
+              <p className="text-[15px] leading-relaxed text-ink-2">
+                Permanently deletes your login, your children’s profiles, every played day and all Moment
+                Notes. This can’t be undone.
+              </p>
+              <Button variant="danger" size="sm" className="mt-4" onClick={() => setDeleting(true)}>
+                <Trash2 className="size-4" /> Delete my account
+              </Button>
+            </Card>
+          </SettingsSection>
+        </div>
       </div>
 
       <Sheet open={adding} onClose={() => setAdding(false)} title="Add a child">
@@ -193,13 +86,328 @@ export function Family() {
   );
 }
 
+/* ------------------------------------------------------------ layout */
+
+function SettingsSection({
+  title,
+  description,
+  action,
+  tone,
+  children,
+}: {
+  title: string;
+  description?: string;
+  action?: ReactNode;
+  tone?: 'danger';
+  children: ReactNode;
+}) {
+  return (
+    <section>
+      <div className="mb-3 flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h2 className={cx('text-xl font-semibold', tone === 'danger' && 'text-terra')}>{title}</h2>
+          {description ? <p className="mt-0.5 text-sm text-ink-3">{description}</p> : null}
+        </div>
+        {action ? <div className="shrink-0">{action}</div> : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const rowClass = 'flex w-full items-center gap-3 px-4 py-3.5 text-left transition hover:bg-paper-2/60';
+
+function RowText({ title, description }: { title: string; description?: string }) {
+  return (
+    <span className="min-w-0 flex-1">
+      <span className="block font-semibold">{title}</span>
+      {description ? <span className="block text-sm text-ink-3">{description}</span> : null}
+    </span>
+  );
+}
+
+function RowIcon({ children, tone = 'neel' }: { children: ReactNode; tone?: 'neel' | 'leaf' | 'ink' }) {
+  const tones = {
+    neel: 'bg-neel-soft text-neel',
+    leaf: 'bg-leaf-soft text-leaf',
+    ink: 'bg-paper-2 text-ink-2',
+  };
+  return (
+    <span className={cx('grid size-9 shrink-0 place-items-center rounded-xl', tones[tone])}>{children}</span>
+  );
+}
+
+/* ------------------------------------------------------------ children */
+
+function ChildRow({ child, onEdit, onRemove }: { child: Child; onEdit: () => void; onRemove: () => void }) {
+  const { plays, today } = useFamily();
+  const band = getBand(child.band).band;
+  const s = journeyState(
+    plays.filter((p) => p.childId === child.id),
+    today,
+  );
+  return (
+    <div className="flex items-center gap-3 px-4 py-4">
+      <ChildAvatar child={child} />
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-semibold">{child.nickname}</p>
+        <p className="truncate text-sm text-ink-3">
+          Age {Math.floor(band.months[0] / 12)} · {band.name}
+        </p>
+        <div className="mt-2 flex items-center gap-2">
+          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
+            <span
+              className="block h-full rounded-full bg-leaf"
+              style={{ width: `${(s.done / PILOT_DAYS) * 100}%` }}
+            />
+          </span>
+          <span className="shrink-0 text-xs font-semibold text-ink-3 tabular-nums">
+            {s.done}/{PILOT_DAYS} days
+          </span>
+        </div>
+      </div>
+      <div className="flex shrink-0 items-center">
+        <button
+          type="button"
+          onClick={onEdit}
+          className="grid size-10 place-items-center rounded-full text-ink-3 transition hover:bg-paper-2 hover:text-ink"
+          aria-label={`Edit ${child.nickname}’s nickname`}
+          title="Edit nickname"
+        >
+          <Pencil className="size-4" />
+        </button>
+        <button
+          type="button"
+          onClick={onRemove}
+          className="grid size-10 place-items-center rounded-full text-ink-3 transition hover:bg-terra-soft hover:text-terra"
+          aria-label={`Remove ${child.nickname}`}
+          title="Remove child"
+        >
+          <Trash2 className="size-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------ details */
+
+function DetailsForm() {
+  const { profile, account, store, refresh } = useFamily();
+  const { toast } = useAppUi();
+  const [name, setName] = useState(profile?.displayName ?? '');
+  const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
+  const [reminder, setReminder] = useState(profile?.reminderTime ?? '18:30');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const dirty =
+    name.trim() !== (profile?.displayName ?? '') ||
+    language !== profile?.language ||
+    reminder !== profile?.reminderTime;
+
+  async function save() {
+    setBusy(true);
+    setError(null);
+    try {
+      await store.updateProfile({ displayName: name.trim(), language, reminderTime: reminder });
+      await refresh();
+      toast('Your details are saved');
+    } catch (err) {
+      setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card className="p-5">
+      <div className="mb-5 flex items-center gap-3 rounded-2xl bg-paper-2/70 p-3">
+        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-neel font-display text-lg font-semibold text-on-neel">
+          {(profile?.displayName ?? 'P').slice(0, 1).toUpperCase()}
+        </span>
+        <span className="min-w-0">
+          <span className="block text-xs text-ink-3">Signed in as</span>
+          <span className="block truncate text-sm font-semibold">{account?.email}</span>
+        </span>
+      </div>
+
+      <form
+        className="space-y-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (dirty && name.trim()) void save();
+        }}
+      >
+        <Field label="Your name">
+          {(id) => (
+            <input
+              id={id}
+              className={inputClass}
+              maxLength={60}
+              autoComplete="given-name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          )}
+        </Field>
+
+        <fieldset>
+          <legend className="mb-1.5 text-sm font-semibold text-ink-2">Voice notes and talk lines</legend>
+          <div className="grid grid-cols-2 gap-1 rounded-2xl bg-paper-2 p-1">
+            {(
+              [
+                ['hi', 'Hinglish'],
+                ['en', 'English'],
+              ] as const
+            ).map(([v, l]) => (
+              <button
+                key={v}
+                type="button"
+                aria-pressed={language === v}
+                onClick={() => setLanguage(v)}
+                className={cx(
+                  'h-10 rounded-xl text-sm font-semibold transition',
+                  language === v ? 'bg-card text-ink shadow-card' : 'text-ink-3 hover:text-ink',
+                )}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <Field label="Daily reminder time" hint="At most one reminder a day, never after 8:30 pm.">
+          {(id) => (
+            <input
+              id={id}
+              type="time"
+              min="06:00"
+              max="20:30"
+              className={cx(inputClass, 'max-w-48')}
+              value={reminder}
+              onChange={(e) => setReminder(e.target.value)}
+            />
+          )}
+        </Field>
+
+        {error ? <Notice tone="warn">{error}</Notice> : null}
+
+        <div className="flex items-center justify-end gap-3 border-t border-line/70 pt-4">
+          {dirty ? <span className="mr-auto text-xs text-ink-3">Unsaved changes</span> : null}
+          {dirty ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => {
+                setName(profile?.displayName ?? '');
+                setLanguage(profile?.language ?? 'hi');
+                setReminder(profile?.reminderTime ?? '18:30');
+              }}
+            >
+              Cancel
+            </Button>
+          ) : null}
+          <Button type="submit" size="sm" busy={busy} disabled={!dirty || !name.trim()} className="px-6">
+            Save changes
+          </Button>
+        </div>
+      </form>
+    </Card>
+  );
+}
+
+/* ------------------------------------------------------------ privacy + account */
+
+function PrivacyRows() {
+  const { store } = useFamily();
+  const { toast } = useAppUi();
+
+  async function download() {
+    const data = await store.exportData();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `playgrow-my-data-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('Your data file is downloading');
+  }
+
+  return (
+    <Card className="divide-y divide-line/70 overflow-hidden">
+      <button type="button" onClick={download} className={rowClass}>
+        <RowIcon>
+          <Download className="size-4" />
+        </RowIcon>
+        <RowText title="Download my data" description="Everything we store about your family, as one file." />
+        <ChevronRight className="size-4 shrink-0 text-ink-3" />
+      </button>
+      <Link to="/privacy" className={rowClass}>
+        <RowIcon tone="leaf">
+          <ShieldCheck className="size-4" />
+        </RowIcon>
+        <RowText title="Privacy notice" description="What we keep, why, and for how long." />
+        <ChevronRight className="size-4 shrink-0 text-ink-3" />
+      </Link>
+    </Card>
+  );
+}
+
+function AccountRows() {
+  const { store } = useFamily();
+  return (
+    <Card className="overflow-hidden">
+      <button
+        type="button"
+        onClick={async () => {
+          await store.signOut();
+          // Full reload: clears every cached family query from memory.
+          window.location.replace('/');
+        }}
+        className={rowClass}
+      >
+        <RowIcon tone="ink">
+          <LogOut className="size-4" />
+        </RowIcon>
+        <RowText title="Sign out" description="Your progress stays saved for next time." />
+        <ChevronRight className="size-4 shrink-0 text-ink-3" />
+      </button>
+    </Card>
+  );
+}
+
+/* ------------------------------------------------------------ sheets */
+
 function RenameSheet({ child, onClose }: { child: Child; onClose: () => void }) {
   const { store, refresh } = useFamily();
+  const { toast } = useAppUi();
   const [name, setName] = useState(child.nickname);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const unchanged = name.trim() === child.nickname;
   return (
-    <Sheet open onClose={onClose} title="Rename">
-      <div className="space-y-4">
-        <Field label="Nickname">
+    <Sheet open onClose={onClose} title="Edit nickname">
+      <form
+        className="space-y-4"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (unchanged || !name.trim()) return;
+          setBusy(true);
+          setError(null);
+          try {
+            await store.renameChild(child.id, name);
+            await refresh();
+            toast('Nickname updated');
+            onClose();
+          } catch (err) {
+            setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
+            setBusy(false);
+          }
+        }}
+      >
+        <Field label="Nickname" hint="A pet name is perfect. We don’t need a full name.">
           {(id) => (
             <input
               id={id}
@@ -207,27 +415,23 @@ function RenameSheet({ child, onClose }: { child: Child; onClose: () => void }) 
               maxLength={30}
               value={name}
               onChange={(e) => setName(e.target.value)}
+              autoComplete="off"
             />
           )}
         </Field>
-        <Button
-          size="lg"
-          disabled={!name.trim()}
-          onClick={async () => {
-            await store.renameChild(child.id, name);
-            await refresh();
-            onClose();
-          }}
-        >
-          Save
+        {error ? <Notice tone="warn">{error}</Notice> : null}
+        <Button type="submit" size="lg" busy={busy} disabled={unchanged || !name.trim()}>
+          Save nickname
         </Button>
-      </div>
+      </form>
     </Sheet>
   );
 }
 
 function RemoveSheet({ child, onClose }: { child: Child | null; onClose: () => void }) {
   const { store, refresh, children: kids } = useFamily();
+  const { toast } = useAppUi();
+  const [busy, setBusy] = useState(false);
   const last = kids.length === 1;
   return (
     <Sheet open={Boolean(child)} onClose={onClose} title={`Remove ${child?.nickname ?? ''}?`}>
@@ -236,17 +440,26 @@ function RemoveSheet({ child, onClose }: { child: Child | null; onClose: () => v
           This deletes {child?.nickname}’s profile, played days and Moment Notes. It can’t be undone.
           {last ? ' You’ll be asked to add a child again to keep playing.' : ''}
         </p>
-        <Button
-          variant="danger"
-          size="lg"
-          onClick={async () => {
-            if (child) await store.removeChild(child.id);
-            await refresh();
-            onClose();
-          }}
-        >
-          Remove
-        </Button>
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <Button variant="secondary" onClick={onClose}>
+            Keep {child?.nickname}
+          </Button>
+          <Button
+            variant="danger"
+            busy={busy}
+            onClick={async () => {
+              if (!child) return;
+              setBusy(true);
+              await store.removeChild(child.id);
+              await refresh();
+              setBusy(false);
+              toast(`${child.nickname} was removed`);
+              onClose();
+            }}
+          >
+            Remove
+          </Button>
+        </div>
       </div>
     </Sheet>
   );
@@ -258,7 +471,7 @@ function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <Sheet open={open} onClose={onClose} title="Delete your account">
+    <Sheet open={open} onClose={onClose} title="Delete your account?">
       <div className="space-y-4">
         <p className="text-[15px] leading-relaxed text-ink-2">
           This permanently deletes your login, your children’s profiles, every played day and all Moment
@@ -276,25 +489,31 @@ function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
           )}
         </Field>
         {error ? <Notice tone="warn">{error}</Notice> : null}
-        <Button
-          variant="danger"
-          size="lg"
-          busy={busy}
-          disabled={typed.trim().toUpperCase() !== 'DELETE'}
-          onClick={async () => {
-            setBusy(true);
-            try {
-              await store.deleteAccount();
-              // Full reload: clears every cached family query from memory.
-              window.location.replace('/');
-            } catch (err) {
-              setError(err instanceof UserFacingError ? err.message : 'Could not delete. Please try again.');
-              setBusy(false);
-            }
-          }}
-        >
-          Delete everything
-        </Button>
+        <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+          <Button variant="secondary" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button
+            variant="danger"
+            busy={busy}
+            disabled={typed.trim().toUpperCase() !== 'DELETE'}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await store.deleteAccount();
+                // Full reload: clears every cached family query from memory.
+                window.location.replace('/');
+              } catch (err) {
+                setError(
+                  err instanceof UserFacingError ? err.message : 'Could not delete. Please try again.',
+                );
+                setBusy(false);
+              }
+            }}
+          >
+            Delete everything
+          </Button>
+        </div>
       </div>
     </Sheet>
   );

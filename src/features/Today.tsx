@@ -16,7 +16,7 @@ import { Link } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { Checklist, splitItems } from '../components/Checklist';
-import { ChildAvatar } from '../components/ChildSwitcher';
+import { ChildAvatar, shortName } from '../components/ChildSwitcher';
 import { AreaChip, Button, Card, cx, EvidenceStars, LinkButton, Md, Notice, Sheet } from '../components/ui';
 import { gameEmoji, getBand, getGame, getMicroLesson, keepAsideFor } from '../content';
 import type { Game } from '../content/types';
@@ -130,7 +130,9 @@ function TodayHero({ child }: { child: Child }) {
       <Card className="overflow-hidden">
         <div className="bg-print bg-haldi-soft p-8">
           <PartyPopper className="size-10 text-terra" />
-          <h2 className="mt-4 text-3xl font-semibold md:text-4xl">20 days of play with {child.nickname}!</h2>
+          <h2 className="mt-4 text-3xl font-semibold md:text-4xl">
+            20 days of play with {shortName(child.nickname)}!
+          </h2>
           <p className="mt-2 max-w-md text-ink-2">
             You did it, together. Your card and Moment Notes are waiting.
           </p>
@@ -160,7 +162,7 @@ function TodayHero({ child }: { child: Child }) {
           <div className="space-y-4 p-5 md:p-7">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
-                {child.nickname} · Day {shownDay} of {PILOT_DAYS}
+                {shortName(child.nickname)} · Day {shownDay} of {PILOT_DAYS}
                 {game.dayKind ? ` · ${game.dayKind}` : ''}
               </p>
               <EvidenceStars level={game.evidence} note={game.evidenceNote} />

@@ -2,6 +2,7 @@ import { ArrowRight, Check, Clock, Lock, Sun } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
+import { shortName } from '../components/ChildSwitcher';
 import { AreaChip, cx, EvidenceStars, LinkButton, Md, PageHeader, Sheet } from '../components/ui';
 import { AREA_INFO, gameEmoji, getBand } from '../content';
 import { AREAS, type Game } from '../content/types';
@@ -21,7 +22,7 @@ export function Journey() {
     <div>
       <PageHeader
         eyebrow={`${band.name} · ${band.months[0]}–${band.months[1]} months`}
-        title={`${child.nickname}’s 20 days`}
+        title={`${shortName(child.nickname)}’s 20 days`}
       >
         {state.done} of 20 played. One new game opens each day, and missed days never skip a game.
       </PageHeader>

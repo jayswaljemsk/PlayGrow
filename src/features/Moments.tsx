@@ -1,5 +1,6 @@
 import { Award, NotebookPen } from 'lucide-react';
 import { useChildJourney, useFamily } from '../app/family';
+import { shortName } from '../components/ChildSwitcher';
 import { Card, PageHeader } from '../components/ui';
 import { getGame } from '../content';
 import { PILOT_DAYS } from '../domain/journey';
@@ -12,18 +13,24 @@ const WHO = {
   sibling: 'Sibling',
   other: 'Family',
 } as const;
+type WhoKey = keyof typeof WHO;
 
 export function Moments() {
   const { children: kids, activeChildId, profile } = useFamily();
   const child = kids.find((c) => c.id === activeChildId) ?? kids[0];
   const { plays, state } = useChildJourney(child);
   if (!child) return null;
+  const name = shortName(child.nickname);
   const withNotes = plays.filter((p) => p.note);
-  const people = [...new Set(plays.map((p) => p.who).filter(Boolean))] as (keyof typeof WHO)[];
+  const loved = plays.filter((p) => p.enjoyment === 'happy').length;
+  // Who played, most frequent first.
+  const counts = new Map<WhoKey, number>();
+  for (const p of plays) if (p.who) counts.set(p.who, (counts.get(p.who) ?? 0) + 1);
+  const people = [...counts.entries()].sort((a, b) => b[1] - a[1]);
 
   return (
     <div>
-      <PageHeader eyebrow="Moments" title={`Playing with ${child.nickname}`}>
+      <PageHeader eyebrow="Moments" title={`Moments with ${name}`}>
         Your private journal. Only you can see it.
       </PageHeader>
 
@@ -32,10 +39,11 @@ export function Moments() {
           <div className="bg-print relative bg-neel p-6 text-on-neel md:p-10">
             <Award className="size-9 text-haldi" />
             <p className="mt-4 text-xs font-semibold tracking-[0.2em] uppercase opacity-80">PlayGrow</p>
-            <h2 className="mt-1 text-[34px] leading-tight font-semibold">20 days of play together</h2>
+            <h2 className="mt-1 text-[30px] leading-tight font-semibold md:text-[36px]">
+              20 days of play together
+            </h2>
             <p className="mt-3 text-lg opacity-90">
               {child.nickname} &amp; {profile?.displayName}
-              {people.length ? ` · with ${people.map((p) => WHO[p]).join(', ')}` : ''}
             </p>
             <p className="mt-4 text-sm opacity-75">
               Time together is the whole point. Thank you for every minute of it.
@@ -44,22 +52,27 @@ export function Moments() {
         </Card>
       ) : null}
 
-      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3">
+      <div className="mb-6 grid gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 md:col-span-2">
+          <Stat value={`${plays.length}`} suffix={`/${PILOT_DAYS}`} label="Days played" tone="text-neel" />
+          <Stat value={`${loved}`} label={`${name} loved it`} tone="text-terra" />
+        </div>
         <Card className="p-4">
-          <p className="font-display text-4xl font-semibold text-neel">{plays.length}</p>
-          <p className="text-sm text-ink-2">days of play together</p>
-        </Card>
-        <Card className="p-4">
-          <p className="font-display text-4xl font-semibold text-terra">
-            {plays.filter((p) => p.enjoyment === 'happy').length}
-          </p>
-          <p className="text-sm text-ink-2">games {child.nickname} loved</p>
-        </Card>
-        <Card className="col-span-2 p-4 md:col-span-1">
-          <p className="font-display text-4xl font-semibold text-leaf">{people.length}</p>
-          <p className="text-sm text-ink-2">
-            {people.length ? `played: ${people.map((p) => WHO[p]).join(', ')}` : 'family members played'}
-          </p>
+          <p className="text-sm font-semibold text-ink-2">Played with {name}</p>
+          {people.length ? (
+            <ul className="mt-2 flex flex-wrap gap-1.5">
+              {people.map(([who, n]) => (
+                <li
+                  key={who}
+                  className="rounded-full bg-leaf-soft px-2.5 py-1 text-xs font-semibold text-ink"
+                >
+                  {WHO[who]} <span className="text-ink-3 tabular-nums">· {n}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-sm text-ink-3">Shows up after you tell us who played.</p>
+          )}
         </Card>
       </div>
 
@@ -77,12 +90,12 @@ export function Moments() {
             const g = getGame(child.band, p.day);
             return (
               <li key={p.id}>
-                <Card className="p-4">
-                  <p className="flex items-center justify-between text-xs font-semibold text-ink-3">
-                    <span>
+                <Card className="flex h-full flex-col p-4">
+                  <p className="flex items-center justify-between gap-3 text-xs font-semibold text-ink-3">
+                    <span className="min-w-0 truncate">
                       Day {p.day} · {g?.title}
                     </span>
-                    <span>
+                    <span className="shrink-0">
                       {new Date(`${p.playedOn}T12:00:00`).toLocaleDateString('en-IN', {
                         day: 'numeric',
                         month: 'short',
@@ -92,7 +105,7 @@ export function Moments() {
                   <p className="mt-2 font-display text-lg leading-snug">
                     {p.enjoyment ? <span className="mr-1.5">{JOY[p.enjoyment]}</span> : null}“{p.note}”
                   </p>
-                  {p.who ? <p className="mt-1 text-sm text-ink-3">Played with {WHO[p.who]}</p> : null}
+                  {p.who ? <p className="mt-auto pt-2 text-sm text-ink-3">Played with {WHO[p.who]}</p> : null}
                 </Card>
               </li>
             );
@@ -100,5 +113,27 @@ export function Moments() {
         </ul>
       )}
     </div>
+  );
+}
+
+function Stat({
+  value,
+  suffix,
+  label,
+  tone,
+}: {
+  value: string;
+  suffix?: string;
+  label: string;
+  tone: string;
+}) {
+  return (
+    <Card className="p-4">
+      <p className={`font-display text-4xl font-semibold ${tone}`}>
+        {value}
+        {suffix ? <span className="text-lg text-ink-3">{suffix}</span> : null}
+      </p>
+      <p className="mt-0.5 truncate text-sm text-ink-2">{label}</p>
+    </Card>
   );
 }

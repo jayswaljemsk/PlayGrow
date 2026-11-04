@@ -1,5 +1,5 @@
 import { BookHeart, LifeBuoy, Map as MapIcon, Plus, Sun, Users, Wind } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { ChildAvatar, ChildSwitcher } from '../components/ChildSwitcher';
 import { cx, Logo, Spinner } from '../components/ui';
@@ -59,9 +59,15 @@ export function AppShell() {
             <DemoBanner />
             {/* Top bar: phone and tablet (desktop has the sidebar) */}
             <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md lg:hidden">
-              <span className="md:hidden">
-                <Logo />
-              </span>
+              <Link to="/today" aria-label="PlayGrow home" className="md:hidden">
+                {/* Mark only on narrow phones so the child switcher has room. */}
+                <span className="sm:hidden">
+                  <Logo withWord={false} />
+                </span>
+                <span className="hidden sm:inline">
+                  <Logo />
+                </span>
+              </Link>
               <span className="hidden md:block" />
               <ChildSwitcher />
             </header>
@@ -80,14 +86,25 @@ export function AppShell() {
 
 function PageTransition({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  // Every new page starts at the top (the browser would otherwise keep the
+  // previous page's scroll position, e.g. Family opening half-way down).
+  // biome-ignore lint/correctness/useExhaustiveDependencies: must re-run whenever the page changes
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
-    <div key={pathname} className="animate-rise">
+    // Opacity-only fade: a transform animation here would turn this wrapper into
+    // the containing block for every `position: fixed` element on the page.
+    <div key={pathname} className="animate-fade">
       {children}
     </div>
   );
 }
 
 function BottomTabs() {
+  const { pathname } = useLocation();
+  // A game page is a focus mode: its own action bar owns the bottom of the screen.
+  if (pathname.startsWith('/play/')) return null;
   return (
     <nav
       aria-label="Main"

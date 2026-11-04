@@ -42,6 +42,11 @@ export function ChildAvatar({ child, size = 'md' }: { child: Child; size?: 'sm' 
   );
 }
 
+/** First word of a nickname, for tight spaces ("Shuvam Jayswal" → "Shuvam"). */
+export function shortName(nickname: string): string {
+  return nickname.trim().split(/\s+/)[0] ?? nickname;
+}
+
 /** Profile switcher in the app header. The selected child drives Today, Journey and Moments. */
 export function ChildSwitcher() {
   const { children: kids, activeChildId, setActiveChildId, plays, today } = useFamily();
@@ -51,14 +56,14 @@ export function ChildSwitcher() {
   const active = kids.find((k) => k.id === activeChildId) ?? kids[0];
   if (!active) return null;
 
-  const status = (child: Child) => {
+  const status = (child: Child): { text: string; tone: string } => {
     const s = journeyState(
       plays.filter((p) => p.childId === child.id),
       today,
     );
-    if (s.complete) return '20 days complete 🎉';
-    if (s.playedToday) return `Played today ✓ · Day ${s.done} of 20`;
-    return `Day ${s.nextDay} is ready`;
+    if (s.complete) return { text: 'All 20 days played 🎉', tone: 'text-leaf' };
+    if (s.playedToday) return { text: `Played today ✓ · ${s.done} of 20 days`, tone: 'text-leaf' };
+    return { text: `Day ${s.nextDay} is ready to play`, tone: 'text-terra' };
   };
 
   const choose = (id: string) => {
@@ -73,24 +78,25 @@ export function ChildSwitcher() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-2 rounded-full border border-line bg-card py-1 pr-3 pl-1 shadow-card transition hover:bg-paper-2"
-        aria-label={`Playing with ${active.nickname}. Switch child`}
+        className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-line bg-card py-1.5 pr-2.5 pl-1.5 text-left shadow-card transition hover:bg-paper-2 active:scale-[0.98]"
+        aria-label={`Playing with ${active.nickname}. ${kids.length > 1 ? 'Switch child' : 'Manage children'}`}
       >
         <ChildAvatar child={active} size="sm" />
-        <span className="max-w-28 truncate text-sm font-semibold">{active.nickname}</span>
+        <span className="min-w-0 leading-tight">
+          <span className="block text-[11px] font-medium text-ink-3">Playing with</span>
+          <span className="block max-w-[8.5rem] truncate text-sm font-semibold">
+            {shortName(active.nickname)}
+          </span>
+        </span>
         {kids.length > 1 ? (
-          <span className="flex -space-x-2" aria-hidden>
-            {kids
-              .filter((k) => k.id !== active.id)
-              .slice(0, 2)
-              .map((k) => (
-                <span key={k.id} className="ring-2 ring-card rounded-full scale-75">
-                  <ChildAvatar child={k} size="sm" />
-                </span>
-              ))}
+          <span
+            className="rounded-full bg-paper-2 px-1.5 py-0.5 text-[11px] font-semibold text-ink-3"
+            aria-hidden
+          >
+            +{kids.length - 1}
           </span>
         ) : null}
-        <ChevronDown className="size-4 text-ink-3" />
+        <ChevronDown className="size-4 shrink-0 text-ink-3" />
       </button>
 
       <Sheet open={open} onClose={() => setOpen(false)} title="Who are you playing with?">
@@ -111,8 +117,11 @@ export function ChildSwitcher() {
                   <ChildAvatar child={k} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">{k.nickname}</span>
-                    <span className="block text-sm text-ink-3">
-                      {getBand(k.band).band.name} · {status(k)}
+                    <span className="block truncate text-sm text-ink-3">
+                      Age {Math.floor(getBand(k.band).band.months[0] / 12)} · {getBand(k.band).band.name}
+                    </span>
+                    <span className={cx('block truncate text-sm font-semibold', status(k).tone)}>
+                      {status(k).text}
                     </span>
                   </span>
                   {selected ? (

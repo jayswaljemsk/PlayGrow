@@ -18,6 +18,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { Checklist, splitItems } from '../components/Checklist';
+import { shortName } from '../components/ChildSwitcher';
 import { PhoneDown, VoiceNote } from '../components/Helpers';
 import { AreaChip, Button, Card, cx, EvidenceStars, evidenceText, Md, Notice, Sheet } from '../components/ui';
 import { gameEmoji, getBand, getGame, getMicroLesson } from '../content';
@@ -68,14 +69,12 @@ export function Play() {
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
-  const actions = (
-    <ActionButtons
-      isReplay={isReplay}
-      onSteps={() => setStepsOpen(true)}
-      onPhoneDown={() => setPhoneDown(true)}
-      onFinish={() => setFinishOpen(true)}
-    />
-  );
+  const actionProps: ActionProps = {
+    isReplay,
+    onSteps: () => setStepsOpen(true),
+    onPhoneDown: () => setPhoneDown(true),
+    onFinish: () => setFinishOpen(true),
+  };
 
   return (
     <div className="pb-28 lg:pb-0">
@@ -97,7 +96,7 @@ export function Play() {
 
       <Header
         game={game}
-        child={child.nickname}
+        child={shortName(child.nickname)}
         band={band}
         isReplay={isReplay}
         showChild={kids.length > 1}
@@ -108,7 +107,9 @@ export function Play() {
         <aside className="space-y-4 lg:sticky lg:top-8 lg:order-2">
           <BeforeYouStart game={game} band={band} childId={child.id} />
           <VoiceNote game={game} language={profile?.language ?? 'hi'} />
-          <div className="hidden lg:block">{actions}</div>
+          <div className="hidden lg:block">
+            <ActionStack {...actionProps} />
+          </div>
         </aside>
 
         <div className="mt-4 space-y-4 lg:order-1 lg:mt-0">
@@ -195,7 +196,9 @@ export function Play() {
 
       {/* Sticky action bar on phones and tablets */}
       <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-paper/95 backdrop-blur-md md:left-24 lg:hidden">
-        <div className="mx-auto max-w-3xl px-5 pt-3">{actions}</div>
+        <div className="mx-auto max-w-3xl px-3 pt-2">
+          <ActionBar {...actionProps} />
+        </div>
       </div>
 
       {stepsOpen ? (
@@ -228,7 +231,7 @@ export function Play() {
           onClose={() => setFinishOpen(false)}
           game={game}
           childId={child.id}
-          childName={child.nickname}
+          childName={shortName(child.nickname)}
           existing={plays.find((p) => p.day === day)}
         />
       ) : null}
@@ -236,38 +239,73 @@ export function Play() {
   );
 }
 
-function ActionButtons({
-  isReplay,
-  onSteps,
-  onPhoneDown,
-  onFinish,
-}: {
+type ActionProps = {
   isReplay: boolean;
   onSteps: () => void;
   onPhoneDown: () => void;
   onFinish: () => void;
-}) {
+};
+
+/** Desktop side panel: three full-width buttons, stacked. */
+function ActionStack({ isReplay, onSteps, onPhoneDown, onFinish }: ActionProps) {
   return (
-    <div className="flex gap-3 lg:flex-col">
-      <Button variant="secondary" className="flex-1 lg:w-full" onClick={onPhoneDown}>
-        <MoonStar className="size-4" /> Phone-Down
-      </Button>
-      <Button variant="secondary" className="hidden flex-1 md:inline-flex lg:w-full" onClick={onSteps}>
-        <PlayIcon className="size-4" /> Step-by-step
-      </Button>
+    <div className="flex flex-col gap-3">
       {isReplay ? (
         <Link
           to="/journey"
-          className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-neel font-semibold text-on-neel lg:w-full"
+          className="inline-flex h-12 items-center justify-center rounded-full bg-neel font-semibold text-on-neel shadow-lift"
         >
           Done
         </Link>
       ) : (
-        <Button className="flex-1 lg:w-full" onClick={onFinish}>
+        <Button onClick={onFinish}>
+          <Check className="size-4" /> We played!
+        </Button>
+      )}
+      <div className="grid grid-cols-2 gap-3">
+        <Button variant="secondary" onClick={onSteps}>
+          <PlayIcon className="size-4" /> Step-by-step
+        </Button>
+        <Button variant="secondary" onClick={onPhoneDown}>
+          <MoonStar className="size-4" /> Phone-Down
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/** Phone/tablet bottom bar: two compact icon actions + one primary action. */
+function ActionBar({ isReplay, onSteps, onPhoneDown, onFinish }: ActionProps) {
+  return (
+    <div className="flex items-center gap-2">
+      <CompactAction icon={<PlayIcon className="size-5" />} label="Steps" onClick={onSteps} />
+      <CompactAction icon={<MoonStar className="size-5" />} label="Phone down" onClick={onPhoneDown} />
+      {isReplay ? (
+        <Link
+          to="/journey"
+          className="ml-1 inline-flex h-12 flex-1 items-center justify-center rounded-full bg-neel font-semibold text-on-neel shadow-lift"
+        >
+          Done
+        </Link>
+      ) : (
+        <Button className="ml-1 flex-1" onClick={onFinish}>
           <Check className="size-4" /> We played!
         </Button>
       )}
     </div>
+  );
+}
+
+function CompactAction({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex h-12 w-[4.75rem] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap text-ink-2 transition hover:bg-paper-2 active:scale-95"
+    >
+      {icon}
+      {label}
+    </button>
   );
 }
 
@@ -338,11 +376,18 @@ function BeforeYouStart({ game, band, childId }: { game: Game; band: BandInfo; c
   return (
     <Section title="Before you start" icon={<ShieldAlert className="size-4" />} tone="terra">
       <p className="mb-1 text-sm font-semibold">You need</p>
-      <Checklist
-        items={splitItems(game.materials)}
-        storageKey={`mat-${childId}-${game.id}`}
-        hint="tap when ready"
-      />
+      {/^nothing\b/i.test(game.materials.trim()) ? (
+        // "Nothing. Use whatever…" is not a list to tick.
+        <p className="text-[15px] leading-relaxed text-ink-2">
+          <Md text={game.materials} />
+        </p>
+      ) : (
+        <Checklist
+          items={splitItems(game.materials)}
+          storageKey={`mat-${childId}-${game.id}`}
+          hint="tap when ready"
+        />
+      )}
       {game.setup ? (
         <div className="mt-4">
           <p className="text-sm font-semibold">Setup</p>

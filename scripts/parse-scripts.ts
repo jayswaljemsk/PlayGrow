@@ -216,7 +216,7 @@ export function parseBandFile(md: string): BandContent {
     months: [Number(title[3]), Number(title[4])],
     level: Number(title[5]),
     about: quote('About this age'),
-    standingSafety: quote('⚠ Standing safety rule'),
+    standingSafety: cap(quote('⚠ Standing safety rule')),
   };
   const blocks = md.split(/^(?=## Day \d+)/m).filter((b) => b.startsWith('## Day'));
   const games = blocks.map((b) => parseGame(b.replace(/\n---\s*$/m, '').trim(), band));
