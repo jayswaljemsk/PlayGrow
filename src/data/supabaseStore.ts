@@ -229,11 +229,18 @@ export function createSupabaseStore(): Store {
       return toPlay(data as PlayRow);
     },
     async saveFeedback(playId, f) {
-      const { error } = await sb
+      // Ask for the updated row back: row-level security silently skips rows it
+      // blocks, so "no error" alone would not prove the feedback was stored.
+      const { data, error } = await sb
         .from('plays')
         .update({ who: f.who, enjoyment: f.enjoyment, level_fit: f.levelFit, note: f.note?.trim() || null })
-        .eq('id', playId);
+        .eq('id', playId)
+        .select('id');
       friendly(error);
+      if (data?.length !== 1) {
+        console.error('[supabase] feedback update matched', data?.length ?? 0, 'rows');
+        throw new UserFacingError('Your feedback could not be saved. Please try again.');
+      }
     },
     async logSkip(input) {
       const { error } = await sb.from('skips').upsert(
