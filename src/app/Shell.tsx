@@ -1,6 +1,7 @@
 import { BookHeart, Map as MapIcon, Sun, Users } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Navigate, NavLink, Outlet, useLocation } from 'react-router';
+import { ChildSwitcher } from '../components/ChildSwitcher';
 import { cx, Logo, Spinner } from '../components/ui';
 import { useFamily } from './family';
 
@@ -46,6 +47,7 @@ export function AppShell() {
         <DemoBanner />
         <header className="mx-auto flex w-full max-w-xl items-center justify-between px-5 pt-4 pb-2">
           <Logo />
+          <ChildSwitcher />
         </header>
         <main className="mx-auto w-full max-w-xl flex-1 px-5 pt-2 pb-28">
           <Outlet />

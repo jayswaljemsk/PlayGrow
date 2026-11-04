@@ -5,30 +5,6 @@ import { AreaChip, cx, PageHeader } from '../components/ui';
 import { getBand } from '../content';
 import { type DayStatus, dayStatus } from '../domain/journey';
 
-export function ChildTabs() {
-  const { children: kids, activeChildId, setActiveChildId } = useFamily();
-  if (kids.length < 2) return null;
-  return (
-    <div className="mb-5 flex gap-2 overflow-x-auto" role="tablist" aria-label="Child">
-      {kids.map((c) => (
-        <button
-          key={c.id}
-          type="button"
-          role="tab"
-          aria-selected={c.id === activeChildId}
-          onClick={() => setActiveChildId(c.id)}
-          className={cx(
-            'h-10 shrink-0 rounded-full border px-4 text-sm font-semibold transition',
-            c.id === activeChildId ? 'border-neel bg-neel text-on-neel' : 'border-line bg-card text-ink-2',
-          )}
-        >
-          {c.nickname}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export function Journey() {
   const { children: kids, activeChildId } = useFamily();
   const child = kids.find((c) => c.id === activeChildId) ?? kids[0];
@@ -44,7 +20,6 @@ export function Journey() {
       >
         {state.done} of 20 played. One new game opens each day, and missed days never skip a game.
       </PageHeader>
-      <ChildTabs />
       <ol className="relative space-y-2 before:absolute before:top-4 before:bottom-4 before:left-[23px] before:w-0.5 before:bg-line">
         {games.map((g) => {
           const status = dayStatus(g.day, state);

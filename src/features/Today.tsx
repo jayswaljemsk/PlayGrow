@@ -11,6 +11,7 @@ import {
 import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
+import { ChildAvatar } from '../components/ChildSwitcher';
 import { CalmSheet, SosSheet } from '../components/Helpers';
 import { AreaChip, Button, Card, cx, EvidenceStars, LinkButton, Md, Notice, Sheet } from '../components/ui';
 import { getBand, getGame, getMicroLesson, keepAsideFor } from '../content';
@@ -26,7 +27,9 @@ function greeting() {
 }
 
 export function Today() {
-  const { profile, children: kids, plays, today, store } = useFamily();
+  const { profile, children: kids, plays, today, store, activeChildId, setActiveChildId } = useFamily();
+  const active = kids.find((k) => k.id === activeChildId) ?? kids[0];
+  const siblings = kids.filter((k) => k.id !== active?.id);
   const [sos, setSos] = useState(false);
   const [calm, setCalm] = useState(false);
   const bands = [...new Set(kids.map((k) => k.band))];
@@ -50,11 +53,18 @@ export function Today() {
         </h1>
       </header>
 
-      {kids.map((child) => (
-        <TodayCard key={child.id} child={child} sibling={kids.length > 1} />
-      ))}
+      {active ? <TodayCard key={active.id} child={active} /> : null}
 
-      <FamilyCards />
+      {siblings.length ? (
+        <section aria-label="Also today" className="space-y-2">
+          <h2 className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">Also today</h2>
+          {siblings.map((k) => (
+            <SiblingRow key={k.id} child={k} onSwitch={() => setActiveChildId(k.id)} />
+          ))}
+        </section>
+      ) : null}
+
+      {active ? <FamilyCards child={active} /> : null}
 
       {reached >= SOS_FROM_DAY || reached >= CALM_FROM_DAY ? (
         <div className="grid grid-cols-2 gap-3">
@@ -91,9 +101,33 @@ export function Today() {
   );
 }
 
-/** Tips and keep-aside lists are per family, so siblings don't see them twice. */
-function FamilyCards() {
-  const { children: kids, plays, today } = useFamily();
+function SiblingRow({ child, onSwitch }: { child: Child; onSwitch: () => void }) {
+  const { state } = useChildJourney(child);
+  const label = state.complete
+    ? '20 days complete 🎉'
+    : state.playedToday
+      ? `Played today ✓`
+      : `Day ${state.nextDay}: ${getGame(child.band, state.nextDay ?? 1)?.title ?? ''}`;
+  return (
+    <button
+      type="button"
+      onClick={onSwitch}
+      className="flex w-full items-center gap-3 rounded-3xl border border-line/60 bg-card p-3 text-left shadow-card transition hover:border-neel/50"
+    >
+      <ChildAvatar child={child} />
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{child.nickname}</span>
+        <span className="block truncate text-sm text-ink-3">{label}</span>
+      </span>
+      <span className="text-sm font-semibold text-neel">Switch</span>
+    </button>
+  );
+}
+
+/** Today's tip and the week's keep-aside list for the selected child. */
+function FamilyCards({ child: selected }: { child: Child }) {
+  const { plays, today } = useFamily();
+  const kids = [selected];
   const lessons = new Map<string, MicroLesson>();
   const weeks = new Map<number, { week: KeepAsideWeek; bands: Set<BandId> }>();
   for (const child of kids) {
@@ -203,7 +237,7 @@ function DayDots({ done, current }: { done: number; current: number | null }) {
   );
 }
 
-function TodayCard({ child, sibling }: { child: Child; sibling: boolean }) {
+function TodayCard({ child }: { child: Child }) {
   const { state, plays } = useChildJourney(child);
   const [skipOpen, setSkipOpen] = useState(false);
 
@@ -235,7 +269,7 @@ function TodayCard({ child, sibling }: { child: Child; sibling: boolean }) {
         <div className="space-y-4 p-5">
           <div className="flex items-center justify-between gap-3">
             <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
-              {sibling ? `${child.nickname} · ` : ''}Day {shownDay} of {PILOT_DAYS}
+              {child.nickname} · Day {shownDay} of {PILOT_DAYS}
               {game.dayKind ? ` · ${game.dayKind}` : ''}
             </p>
             <EvidenceStars level={game.evidence} note={game.evidenceNote} />

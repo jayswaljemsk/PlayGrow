@@ -3,7 +3,6 @@ import { useChildJourney, useFamily } from '../app/family';
 import { Card, PageHeader } from '../components/ui';
 import { getGame } from '../content';
 import { PILOT_DAYS } from '../domain/journey';
-import { ChildTabs } from './Journey';
 
 const JOY = { happy: '😀', neutral: '😐', sad: '☹️' } as const;
 const WHO = {
@@ -27,7 +26,6 @@ export function Moments() {
       <PageHeader eyebrow="Moments" title={`Playing with ${child.nickname}`}>
         Your private journal. Only you can see it.
       </PageHeader>
-      <ChildTabs />
 
       {state.complete ? (
         <Card className="mb-5 overflow-hidden">
