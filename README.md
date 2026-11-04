@@ -1,0 +1,71 @@
+# PlayGrow
+
+One small game a day, with things already in your home. PlayGrow is a mobile-first web app (installable PWA) for parents of children aged 2–5. The parent reads or listens to today's game in about a minute, puts the phone down, and plays.
+
+This repository is the **20-day community pilot** build: free, no payments, 80 games (20 days × 4 age bands), and the pilot features from research Doc 08: voice notes, Phone-Down Mode, 3-tap feedback, Busy Parent SOS, Calm Corner and Moment Notes.
+
+## Stack
+
+| Layer | Choice | Why |
+|---|---|---|
+| App | React 19 + TypeScript + Vite, React Router, TanStack Query, Tailwind CSS 4 | Fast on low-end Android, works offline, no lock-in |
+| Hosting + API | Cloudflare Workers (static assets + a small Hono API) | Free tier, edge near India, zero-egress media |
+| Media | Cloudflare R2 (`/api/audio/*`) | Voice notes with no bandwidth bill |
+| Database + login | Supabase Postgres + Auth (Mumbai region) | Row-level security: one family can never read another's data |
+| Quality | Biome (lint/format), Vitest, GitHub Actions | Every push is type-checked, linted and tested |
+
+There are no production keys in the code. The browser talks to Supabase with the public key only; every rule is enforced by the database itself (`supabase/migrations`). The Worker holds no database secrets.
+
+## Quick start (demo mode, no backend)
+
+```bash
+npm install
+echo VITE_DEMO_MODE=true > .env.development.local
+npm run dev
+```
+
+Open http://localhost:5173. In demo mode everything is stored in your browser only, which makes it ideal for design work and testing.
+
+## Project layout
+
+```
+content/scripts/      Pilot scripts (markdown) — the source of truth for game content
+scripts/              Content parser/builder, icon renderer, header writer
+src/content/          Content types + generated JSON (built from content/scripts, do not edit)
+src/domain/           Pure rules: age bands, 20-day journey, unlocks (unit-tested)
+src/data/             Store interface + Supabase and demo implementations
+src/features/         Screens: Landing, Auth, Onboarding, Today, Play, Journey, Moments, Family, Privacy, Admin
+src/components/       Design system (ui.tsx) + SOS, Calm Corner, voice note, Phone-Down Mode
+worker/               Cloudflare Worker API + security headers
+supabase/migrations/  Database schema, row-level security and pilot rules (tested in supabase/schema.test.ts)
+public/               Icons, manifest, service worker, generated _headers
+```
+
+## Editing game content
+
+1. Edit the markdown in `content/scripts/` (same format as the research pilot script pack).
+2. Run `npm run content`. The parser validates every game (all 20 days per band, safety line, steps, both audio scripts, evidence tag) and fails loudly if anything is missing.
+3. Commit both the markdown and the regenerated `src/content/generated/*.json`.
+
+The status line at the top of each band file (`DRAFT` → `REVIEW` → `APPROVED`) should be updated only after the Doc 05 review workflow (ECD expert → safety → language → parent tests).
+
+## Voice notes
+
+Upload MP3s to the R2 bucket under `audio/`, named as in the script pack: `P-B-09-hi.mp3`, `P-B-09-en.mp3`, `ML01-hi.mp3`.
+
+```bash
+npx wrangler r2 object put playgrow-media/audio/P-B-09-hi.mp3 --file ./P-B-09-hi.mp3 --remote
+```
+
+The app shows "recording coming soon" (with the readable script) until a file exists.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Local dev server (app + Worker) |
+| `npm run check` | Content build, type-check, lint, all tests |
+| `npm run build` | Production build into `dist/` |
+| `npm run deploy` | Build and deploy to Cloudflare |
+
+Deployment and Supabase setup: see [docs/SETUP.md](docs/SETUP.md).

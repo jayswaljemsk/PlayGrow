@@ -1,0 +1,57 @@
+# Setup and deployment
+
+## 1. Supabase (database + login)
+
+1. Create a **new** Supabase project in the **Mumbai (ap-south-1)** region. Do not reuse the old project: its schema, policies and data belong to the retired app.
+2. Apply the schema: SQL Editor → paste `supabase/migrations/20261104000000_init.sql` → Run. (Or `supabase link` + `supabase db push` with the Supabase CLI.)
+3. Authentication → Providers → Email:
+   - Confirm email: **on**
+   - Minimum password length: **10**
+   - Leaked password protection: **on**
+4. Authentication → URL configuration: set Site URL to your domain and add `https://<your-domain>/welcome` and `https://<your-domain>/family` as redirect URLs.
+5. Authentication → SMTP: connect a real email sender (e.g. Resend, Amazon SES or Zoho). Supabase's built-in sender is limited to a few emails per hour and is not for real users.
+6. Make yourself a founder (for `/admin`): sign up in the app, then run
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'you@yourdomain.com';
+   ```
+7. Copy **Project URL** and **publishable key** (Project Settings → API). These are public values.
+
+## 2. Cloudflare (hosting + media)
+
+```bash
+npx wrangler login
+npx wrangler r2 bucket create playgrow-media
+```
+
+Create `.env.production.local` (never committed):
+
+```
+VITE_SUPABASE_URL=https://<project>.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+```
+
+Deploy:
+
+```bash
+npm run deploy
+```
+
+Then in the Cloudflare dashboard → Workers → playgrow → Settings → Domains, add your custom domain.
+
+### Deploying from GitHub instead
+
+Cloudflare dashboard → Workers → playgrow → Settings → Build → connect `jayswaljemsk/PlayGrow`, build command `npm run build`, and add the two `VITE_…` values as **build** variables.
+
+## 3. After the first deploy
+
+- Check the headers: `curl -sI https://<your-domain>/` should show `content-security-policy`, `strict-transport-security`, `x-frame-options: DENY`.
+- Sign up with a real email, add a child, play Day 1, delete the account, and confirm the rows are gone in Supabase.
+- Retire the old Vercel project and the old Supabase project once nothing points at them. The old app's keys were committed in its source: rotate or delete that project.
+
+## Before public launch (from research Doc 09)
+
+- [ ] Indian technology/privacy lawyer reviews the consent flow, privacy notice and data inventory.
+- [ ] Choose the DPDP Rule 10 verifiable parental consent method with counsel (the current tick boxes record a declaration, not verification).
+- [ ] All 80 scripts pass the review workflow and their status moves from DRAFT.
+- [ ] Hindi and English voice notes recorded and uploaded.
+- [ ] Daily reminder delivery (push or WhatsApp) built: max one a day, never after 8:30 pm.

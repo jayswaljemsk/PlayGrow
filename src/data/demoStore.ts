@@ -1,0 +1,236 @@
+// In-browser store for design work and testing (VITE_DEMO_MODE=true).
+// Mirrors the database rules so the app behaves the same as in production.
+// Passwords are not checked or stored: demo data never leaves this browser.
+import { journeyState } from '../domain/journey';
+import {
+  type Account,
+  type Child,
+  type Play,
+  POLICY_VERSION,
+  type Profile,
+  type Store,
+  UserFacingError,
+} from './types';
+
+interface DemoFamily {
+  account: Account;
+  profile: Profile;
+  consents: { policyVersion: string; pilotResearch: boolean; acceptedAt: string }[];
+  children: Child[];
+  plays: Play[];
+  skips: { childId: string; skippedOn: string; reason: string }[];
+}
+
+interface DemoDb {
+  families: Record<string, DemoFamily>;
+  currentEmail: string | null;
+}
+
+const KEY = 'playgrow-demo-v1';
+
+function load(): DemoDb {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return JSON.parse(raw) as DemoDb;
+  } catch {
+    /* fall through */
+  }
+  return { families: {}, currentEmail: null };
+}
+
+function save(db: DemoDb) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(db));
+  } catch {
+    /* storage full or blocked: demo keeps working in memory */
+  }
+}
+
+export function createDemoStore(): Store {
+  const db = load();
+  const listeners = new Set<(a: Account | null) => void>();
+  const emit = () => {
+    const a = current()?.account ?? null;
+    for (const l of listeners) l(a);
+  };
+  const current = () => (db.currentEmail ? db.families[db.currentEmail] : undefined);
+  const family = () => {
+    const f = current();
+    if (!f) throw new UserFacingError('Please sign in again.');
+    return f;
+  };
+  const commit = () => save(db);
+  const delay = () => new Promise((r) => setTimeout(r, 120));
+
+  return {
+    mode: 'demo',
+    async getAccount() {
+      return current()?.account ?? null;
+    },
+    onAccountChange(cb) {
+      listeners.add(cb);
+      return () => listeners.delete(cb);
+    },
+    async signUp({ email, displayName }) {
+      await delay();
+      const key = email.trim().toLowerCase();
+      if (db.families[key])
+        throw new UserFacingError('An account with this email already exists. Please sign in.');
+      const id = crypto.randomUUID();
+      db.families[key] = {
+        account: { id, email: key },
+        profile: { id, displayName: displayName.trim() || 'Parent', language: 'hi', reminderTime: '18:30' },
+        consents: [],
+        children: [],
+        plays: [],
+        skips: [],
+      };
+      db.currentEmail = key;
+      commit();
+      emit();
+      return { needsEmailConfirm: false };
+    },
+    async signIn({ email }) {
+      await delay();
+      const key = email.trim().toLowerCase();
+      if (!db.families[key]) throw new UserFacingError('Email or password is not right.');
+      db.currentEmail = key;
+      commit();
+      emit();
+    },
+    async sendPasswordReset() {
+      await delay();
+    },
+    async signOut() {
+      db.currentEmail = null;
+      commit();
+      emit();
+    },
+    async getProfile() {
+      return current()?.profile ?? null;
+    },
+    async updateProfile(patch) {
+      Object.assign(family().profile, patch);
+      commit();
+    },
+    async hasConsented() {
+      return (current()?.consents.length ?? 0) > 0;
+    },
+    async recordConsent({ pilotResearch }) {
+      family().consents.push({
+        policyVersion: POLICY_VERSION,
+        pilotResearch,
+        acceptedAt: new Date().toISOString(),
+      });
+      commit();
+    },
+    async listChildren() {
+      return [...(current()?.children ?? [])];
+    },
+    async addChild(input) {
+      const f = family();
+      if (f.consents.length === 0) throw new UserFacingError('Please accept the consent step first.');
+      const child: Child = {
+        id: crypto.randomUUID(),
+        createdAt: new Date().toISOString(),
+        ...input,
+        nickname: input.nickname.trim(),
+      };
+      f.children.push(child);
+      commit();
+      return child;
+    },
+    async renameChild(id, nickname) {
+      const c = family().children.find((x) => x.id === id);
+      if (c) c.nickname = nickname.trim();
+      commit();
+    },
+    async removeChild(id) {
+      const f = family();
+      f.children = f.children.filter((c) => c.id !== id);
+      f.plays = f.plays.filter((p) => p.childId !== id);
+      commit();
+    },
+    async listPlays() {
+      return [...(current()?.plays ?? [])];
+    },
+    async logPlay(input) {
+      await delay();
+      const f = family();
+      const child = f.children.find((c) => c.id === input.childId);
+      if (!child) throw new UserFacingError('Child not found.');
+      const childPlays = f.plays.filter((p) => p.childId === input.childId);
+      const state = journeyState(childPlays, input.playedOn);
+      if (input.gameId !== `P-${child.band}-${String(input.day).padStart(2, '0')}`) {
+        throw new UserFacingError('This game does not match the child’s age band.');
+      }
+      if (state.playedToday)
+        throw new UserFacingError('Today’s new game is already done. Come back tomorrow!');
+      if (input.day !== state.nextDay) throw new UserFacingError(`Day ${input.day} is not open yet.`);
+      const play: Play = {
+        id: crypto.randomUUID(),
+        who: null,
+        enjoyment: null,
+        levelFit: null,
+        note: null,
+        ...input,
+      };
+      f.plays.push(play);
+      commit();
+      return play;
+    },
+    async saveFeedback(playId, feedback) {
+      const p = family().plays.find((x) => x.id === playId);
+      if (p) Object.assign(p, feedback);
+      commit();
+    },
+    async logSkip(input) {
+      const f = family();
+      if (!f.skips.some((s) => s.childId === input.childId && s.skippedOn === input.skippedOn))
+        f.skips.push(input);
+      commit();
+    },
+    track() {
+      /* demo: no analytics */
+    },
+    async exportData() {
+      const f = family();
+      return { exportedAt: new Date().toISOString(), ...f };
+    },
+    async deleteAccount() {
+      const f = family();
+      delete db.families[f.account.email];
+      db.currentEmail = null;
+      commit();
+      emit();
+    },
+    async pilotSummary() {
+      const fams = Object.values(db.families);
+      const plays = fams.flatMap((f) => f.plays);
+      const count = (xs: (string | null)[]) => {
+        const out: Record<string, number> = {};
+        for (const x of xs) if (x) out[x] = (out[x] ?? 0) + 1;
+        return out;
+      };
+      return {
+        families: fams.length,
+        children_by_band: count(fams.flatMap((f) => f.children.map((c) => c.band))),
+        plays_by_day: count(plays.map((p) => String(p.day))),
+        enjoyment: count(plays.map((p) => p.enjoyment)),
+        level_fit: count(plays.map((p) => p.levelFit)),
+        skip_reasons: count(fams.flatMap((f) => f.skips.map((s) => s.reason))),
+      };
+    },
+  };
+}
+
+/** Test helper: wipe demo data. */
+export function resetDemoStore() {
+  try {
+    localStorage.removeItem(KEY);
+  } catch {
+    /* ignore */
+  }
+  // Force a reload of the module-level copy on next creation.
+  return load();
+}

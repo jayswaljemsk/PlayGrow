@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "playgrow",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // Audio and video files. Create the bucket once with:
+  //   npx wrangler r2 bucket create playgrow-media
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "playgrow-media" }],
+  // Public, non-secret values. Secrets (SUPABASE_SERVICE_ROLE_KEY) are set with
+  //   npx wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+  "vars": {
+    "SUPABASE_URL": ""
+  }
+}

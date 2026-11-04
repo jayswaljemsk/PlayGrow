@@ -1,0 +1,317 @@
+import { Headphones, Pause, Play as PlayIcon, Wind } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useFamily } from '../app/family';
+import { getBand, SOS_SAFETY, SOS_STARTERS } from '../content';
+import type { BandId, Game } from '../content/types';
+import type { Language } from '../data';
+import { durationMinutes } from '../domain/journey';
+import { cx, Md, Notice, Sheet } from './ui';
+
+/* ------------------------------------------------------------------ SOS */
+
+export function SosSheet({ open, onClose, bands }: { open: boolean; onClose: () => void; bands: BandId[] }) {
+  const starters = SOS_STARTERS.filter((s) => s.bands.some((b) => bands.includes(b)));
+  return (
+    <Sheet open={open} onClose={onClose} title="Busy Parent SOS">
+      <p className="mb-4 text-[15px] leading-relaxed text-ink-2">
+        Need 15 minutes? Pick one setup your child can play{' '}
+        <strong className="text-ink">near you, in sight</strong>. Every few minutes, say one thing about what
+        they’re doing: “Wow, three towers!”
+      </p>
+      <ul className="space-y-3">
+        {starters.map((s) => (
+          <li key={s.id} className="rounded-2xl bg-card p-4 shadow-card">
+            <p className="font-semibold">{s.title}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ink-2">{s.setup}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4">
+        <Notice tone="warn">⚠ {SOS_SAFETY}</Notice>
+      </div>
+      <p className="mt-3 text-xs text-ink-3">
+        It won’t work every time, and that’s okay. Every time it does is one less screen moment.
+      </p>
+    </Sheet>
+  );
+}
+
+/* ---------------------------------------------------------- Calm Corner */
+
+export function CalmSheet({ open, onClose, bands }: { open: boolean; onClose: () => void; bands: BandId[] }) {
+  const [phase, setPhase] = useState<'in' | 'out'>('in');
+  useEffect(() => {
+    if (!open) return;
+    const id = setInterval(() => setPhase((p) => (p === 'in' ? 'out' : 'in')), 4000);
+    return () => clearInterval(id);
+  }, [open]);
+  // The breathing tools each band practised on Day 11 (FC3), taken from the scripts.
+  const tools = bands
+    .map((b) => getBand(b).games[10]?.extras.find((x) => /^Then:/i.test(x.label)))
+    .filter((x): x is NonNullable<typeof x> => Boolean(x));
+  return (
+    <Sheet open={open} onClose={onClose} title="Calm Corner">
+      <div className="flex flex-col items-center py-4">
+        <div className="relative grid size-52 place-items-center">
+          <div className="animate-breathe absolute inset-0 rounded-full bg-neel-soft" />
+          <div className="animate-breathe absolute inset-6 rounded-full bg-neel/20 [animation-delay:-0.4s]" />
+          <span className="relative font-display text-2xl font-semibold text-neel">
+            {phase === 'in' ? 'Saans andar…' : 'Saans bahar…'}
+          </span>
+        </div>
+        <p className="mt-4 text-center text-sm text-ink-2">
+          Breathe with your child: in as the circle grows, out as it shrinks.
+        </p>
+      </div>
+      <ol className="space-y-2 text-[15px] leading-relaxed text-ink-2">
+        <li>
+          <strong className="text-ink">1. Stay close and calm.</strong> Get down to your child’s level.
+        </li>
+        <li>
+          <strong className="text-ink">2. Name the feeling.</strong> “Tumhe gussa aa raha hai, kyunki tower
+          gir gaya.”
+        </li>
+        <li>
+          <strong className="text-ink">3. Calm down together</strong> with a tool you practised: balloon
+          breath, teddy breathing, or a hug.
+        </li>
+        <li>
+          <strong className="text-ink">4. Talk after the storm,</strong> when everyone is calm again.
+        </li>
+      </ol>
+      {tools.map((t) => (
+        <div key={t.label} className="mt-4 rounded-2xl bg-card p-4 shadow-card">
+          <p className="flex items-center gap-2 font-semibold">
+            <Wind className="size-4 text-neel" /> {t.label.replace(/^Then:\s*/i, '')}
+          </p>
+          {t.text ? <Md text={t.text} className="mt-1 block text-sm leading-relaxed text-ink-2" /> : null}
+          {t.items.length ? (
+            <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-ink-2">
+              {t.items.map((i) => (
+                <li key={i}>
+                  <Md text={i} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      ))}
+    </Sheet>
+  );
+}
+
+/* ------------------------------------------------------ Voice note */
+
+export function VoiceNote({ game, language }: { game: Game; language: Language }) {
+  const { store } = useFamily();
+  const [lang, setLang] = useState<Language>(language);
+  const [available, setAvailable] = useState<boolean | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [showText, setShowText] = useState(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const src = `/api/audio/${game.id}-${lang}.mp3`;
+
+  useEffect(() => {
+    let alive = true;
+    setAvailable(null);
+    setPlaying(false);
+    fetch(src, { method: 'HEAD' })
+      .then((r) => alive && setAvailable(r.ok && (r.headers.get('content-type') ?? '').startsWith('audio/')))
+      .catch(() => alive && setAvailable(false));
+    return () => {
+      alive = false;
+      audio.current?.pause();
+    };
+  }, [src]);
+
+  const toggle = () => {
+    const a = audio.current;
+    if (!a) return;
+    if (a.paused) {
+      void a.play();
+      store.track('audio_played', { game: game.id, lang });
+    } else a.pause();
+  };
+
+  return (
+    <div className="rounded-3xl bg-neel-soft p-4">
+      <div className="flex items-center gap-3">
+        <button
+          type="button"
+          onClick={available ? toggle : () => setShowText((v) => !v)}
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-neel text-on-neel shadow-lift"
+          aria-label={
+            available ? (playing ? 'Pause voice note' : 'Play voice note') : 'Read the voice script'
+          }
+        >
+          {available ? (
+            playing ? (
+              <Pause className="size-5" />
+            ) : (
+              <PlayIcon className="ml-0.5 size-5" />
+            )
+          ) : (
+            <Headphones className="size-5" />
+          )}
+        </button>
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold">Voice note</p>
+          <p className="text-sm text-ink-2">
+            {available === false
+              ? 'Recording coming soon. Tap to read it instead.'
+              : 'About 40 seconds. Listen, then play.'}
+          </p>
+        </div>
+        <fieldset
+          className="flex rounded-full bg-card p-1 text-xs font-semibold"
+          aria-label="Voice note language"
+        >
+          {(['hi', 'en'] as const).map((l) => (
+            <button
+              key={l}
+              type="button"
+              aria-pressed={lang === l}
+              onClick={() => setLang(l)}
+              className={cx('rounded-full px-2.5 py-1', lang === l ? 'bg-neel text-on-neel' : 'text-ink-3')}
+            >
+              {l === 'hi' ? 'HI' : 'EN'}
+            </button>
+          ))}
+        </fieldset>
+      </div>
+      {available ? (
+        // biome-ignore lint/a11y/useMediaCaption: the full script is available as text right below
+        <audio
+          ref={audio}
+          src={src}
+          preload="none"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+        />
+      ) : null}
+      <button
+        type="button"
+        onClick={() => setShowText((v) => !v)}
+        className="mt-3 text-sm font-semibold text-neel"
+      >
+        {showText ? 'Hide the script' : 'Read the script'}
+      </button>
+      {showText ? (
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{game.audioScript[lang]}</p>
+      ) : null}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------ Phone-Down Mode */
+
+function chime() {
+  try {
+    const ctx = new AudioContext();
+    const notes = [659.25, 783.99, 1046.5];
+    notes.forEach((f, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = f;
+      const t = ctx.currentTime + i * 0.35;
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(0.18, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
+      o.connect(g).connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 1.7);
+    });
+    setTimeout(() => void ctx.close(), 3000);
+  } catch {
+    /* audio not available */
+  }
+}
+
+export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: boolean) => void }) {
+  const { store } = useFamily();
+  const minutes = durationMinutes(game.duration);
+  const [elapsed, setElapsed] = useState(0);
+  const [chimed, setChimed] = useState(false);
+  const [holding, setHolding] = useState(false);
+  const holdTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    store.track('phone_down_started', { game: game.id });
+    let lock: WakeLockSentinel | null = null;
+    navigator.wakeLock
+      ?.request('screen')
+      .then((l) => {
+        lock = l;
+      })
+      .catch(() => {});
+    const start = Date.now();
+    const id = setInterval(() => setElapsed(Math.floor((Date.now() - start) / 1000)), 1000);
+    return () => {
+      clearInterval(id);
+      void lock?.release();
+    };
+  }, [store, game.id]);
+
+  useEffect(() => {
+    if (!chimed && elapsed >= minutes * 60) {
+      setChimed(true);
+      chime();
+      store.track('phone_down_completed', { game: game.id });
+    }
+  }, [elapsed, minutes, chimed, store, game.id]);
+
+  const startHold = () => {
+    setHolding(true);
+    holdTimer.current = window.setTimeout(() => onExit(chimed), 900);
+  };
+  const endHold = () => {
+    setHolding(false);
+    if (holdTimer.current) clearTimeout(holdTimer.current);
+  };
+
+  const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
+  const ss = String(elapsed % 60).padStart(2, '0');
+  return (
+    <div
+      className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black px-6 py-12 text-[#e9e3d6]"
+      role="dialog"
+      aria-label="Phone-Down Mode"
+    >
+      <p className="text-sm tracking-[0.2em] uppercase opacity-50">Phone-Down Mode</p>
+      <div className="flex flex-col items-center">
+        <div className="relative grid size-56 place-items-center">
+          <div className="animate-breathe absolute inset-0 rounded-full bg-[#31409a]/25" />
+          <div className="relative text-center">
+            <p className="font-display text-5xl tabular-nums opacity-80">
+              {mm}:{ss}
+            </p>
+            <p className="mt-1 text-sm opacity-50">
+              {chimed ? 'Time to wrap up with a hug!' : `Soft chime at ${minutes} min`}
+            </p>
+          </div>
+        </div>
+        <p className="mt-8 max-w-xs text-center font-display text-2xl leading-snug opacity-80">
+          Put the phone face down. {game.title}, together.
+        </p>
+      </div>
+      <button
+        type="button"
+        onPointerDown={startHold}
+        onPointerUp={endHold}
+        onPointerLeave={endHold}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') onExit(chimed);
+        }}
+        className="relative h-14 w-64 overflow-hidden rounded-full border border-white/15 text-sm font-semibold opacity-60"
+      >
+        <span
+          className="absolute inset-y-0 left-0 bg-white/15 transition-[width] ease-linear"
+          style={{ width: holding ? '100%' : '0%', transitionDuration: holding ? '900ms' : '150ms' }}
+        />
+        <span className="relative">Press and hold to come back</span>
+      </button>
+    </div>
+  );
+}

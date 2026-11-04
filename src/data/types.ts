@@ -1,0 +1,120 @@
+import type { BandId } from '../content/types';
+
+export type Language = 'hi' | 'en';
+export type Who = 'mummy' | 'papa' | 'grandparent' | 'sibling' | 'other';
+export type Enjoyment = 'happy' | 'neutral' | 'sad';
+export type LevelFit = 'easy' | 'right' | 'hard';
+export type SkipReason = 'no_time' | 'not_interested' | 'missing_items' | 'forgot' | 'other';
+export type EventName =
+  | 'onboarding_completed'
+  | 'game_viewed'
+  | 'audio_played'
+  | 'phone_down_started'
+  | 'phone_down_completed'
+  | 'play_logged'
+  | 'feedback_submitted'
+  | 'busy_sos_opened'
+  | 'calm_corner_opened'
+  | 'share_card_sent'
+  | 'reminder_opened'
+  | 'level_changed';
+
+export const POLICY_VERSION = '2026-11';
+
+export interface Account {
+  id: string;
+  email: string;
+}
+
+export interface Profile {
+  id: string;
+  displayName: string;
+  language: Language;
+  reminderTime: string;
+}
+
+export interface Child {
+  id: string;
+  nickname: string;
+  birthYear: number;
+  birthMonth: number;
+  band: BandId;
+  createdAt: string;
+}
+
+export interface Play {
+  id: string;
+  childId: string;
+  day: number;
+  gameId: string;
+  playedOn: string;
+  version: 'full' | 'short';
+  who: Who | null;
+  enjoyment: Enjoyment | null;
+  levelFit: LevelFit | null;
+  note: string | null;
+}
+
+export interface Feedback {
+  who: Who | null;
+  enjoyment: Enjoyment | null;
+  levelFit: LevelFit | null;
+  note: string | null;
+}
+
+export interface NewChild {
+  nickname: string;
+  birthYear: number;
+  birthMonth: number;
+  band: BandId;
+}
+
+export interface ConsentInput {
+  isAdult: true;
+  isParentOrGuardian: true;
+  pilotResearch: boolean;
+}
+
+/** Everything the app needs from a backend. Two implementations: Supabase and in-browser demo. */
+export interface Store {
+  readonly mode: 'live' | 'demo';
+  getAccount(): Promise<Account | null>;
+  onAccountChange(cb: (account: Account | null) => void): () => void;
+  signUp(input: {
+    email: string;
+    password: string;
+    displayName: string;
+  }): Promise<{ needsEmailConfirm: boolean }>;
+  signIn(input: { email: string; password: string }): Promise<void>;
+  sendPasswordReset(email: string): Promise<void>;
+  signOut(): Promise<void>;
+
+  getProfile(): Promise<Profile | null>;
+  updateProfile(patch: Partial<Omit<Profile, 'id'>>): Promise<void>;
+  hasConsented(): Promise<boolean>;
+  recordConsent(input: ConsentInput): Promise<void>;
+
+  listChildren(): Promise<Child[]>;
+  addChild(input: NewChild): Promise<Child>;
+  renameChild(id: string, nickname: string): Promise<void>;
+  removeChild(id: string): Promise<void>;
+
+  listPlays(): Promise<Play[]>;
+  logPlay(input: {
+    childId: string;
+    day: number;
+    gameId: string;
+    playedOn: string;
+    version: 'full' | 'short';
+  }): Promise<Play>;
+  saveFeedback(playId: string, feedback: Feedback): Promise<void>;
+  logSkip(input: { childId: string; skippedOn: string; reason: SkipReason }): Promise<void>;
+
+  track(name: EventName, props?: Record<string, string | number | boolean>): void;
+  exportData(): Promise<unknown>;
+  deleteAccount(): Promise<void>;
+  /** Aggregate pilot numbers. Founders only (checked in the database). */
+  pilotSummary(): Promise<Record<string, unknown>>;
+}
+
+export class UserFacingError extends Error {}

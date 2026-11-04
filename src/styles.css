@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+/* PlayGrow design tokens. Palette from Indian textiles: neel (indigo),
+   haldi (turmeric), terracotta, leaf, on warm paper. */
+@theme static {
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-paper: var(--pg-paper);
+  --color-paper-2: var(--pg-paper-2);
+  --color-card: var(--pg-card);
+  --color-ink: var(--pg-ink);
+  --color-ink-2: var(--pg-ink-2);
+  --color-ink-3: var(--pg-ink-3);
+  --color-line: var(--pg-line);
+  --color-neel: var(--pg-neel);
+  --color-neel-soft: var(--pg-neel-soft);
+  --color-haldi: var(--pg-haldi);
+  --color-haldi-soft: var(--pg-haldi-soft);
+  --color-terra: var(--pg-terra);
+  --color-terra-soft: var(--pg-terra-soft);
+  --color-leaf: var(--pg-leaf);
+  --color-leaf-soft: var(--pg-leaf-soft);
+  --color-on-neel: var(--pg-on-neel);
+
+  --color-area-talk: #3b4cc0;
+  --color-area-think: #0f8282;
+  --color-area-move: #d4572a;
+  --color-area-feel: #c84b74;
+  --color-area-create: #c98a0b;
+  --color-area-habits: #3f8a5c;
+  --color-area-bond: #7a4b9a;
+
+  --radius-card: 1.5rem;
+  --shadow-card: 0 1px 0 rgb(32 38 46 / 0.04), 0 8px 24px -12px rgb(32 38 46 / 0.18);
+  --shadow-lift: 0 2px 0 rgb(32 38 46 / 0.06), 0 18px 40px -18px rgb(49 64 154 / 0.45);
+}
+
+:root {
+  --pg-paper: #faf5ec;
+  --pg-paper-2: #f3ebdc;
+  --pg-card: #ffffff;
+  --pg-ink: #1f252d;
+  --pg-ink-2: #4b5260;
+  --pg-ink-3: #7b8190;
+  --pg-line: #e8dfcf;
+  --pg-neel: #31409a;
+  --pg-neel-soft: #e6e9fb;
+  --pg-on-neel: #ffffff;
+  --pg-haldi: #f2b33d;
+  --pg-haldi-soft: #fdf0d2;
+  --pg-terra: #c4532c;
+  --pg-terra-soft: #fbe4da;
+  --pg-leaf: #2f7a50;
+  --pg-leaf-soft: #e0f1e6;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pg-paper: #14171c;
+    --pg-paper-2: #1b1f26;
+    --pg-card: #20252d;
+    --pg-ink: #f2ede4;
+    --pg-ink-2: #c3bfb6;
+    --pg-ink-3: #8f8c86;
+    --pg-line: #2f3540;
+    --pg-neel: #8f9cf2;
+    --pg-neel-soft: #262c4d;
+    --pg-on-neel: #12152b;
+    --pg-haldi: #f5c35f;
+    --pg-haldi-soft: #3a3020;
+    --pg-terra: #ec8a63;
+    --pg-terra-soft: #3d261e;
+    --pg-leaf: #74c596;
+    --pg-leaf-soft: #1d3326;
+    --color-area-talk: #9aa6f5;
+    --color-area-think: #5cc8c8;
+    --color-area-move: #f0916b;
+    --color-area-feel: #ec8db0;
+    --color-area-create: #f0c35a;
+    --color-area-habits: #7fc99c;
+    --color-area-bond: #c39be0;
+    color-scheme: dark;
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--pg-paper);
+  color: var(--pg-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "SOFT" 100,
+    "WONK" 0;
+  letter-spacing: -0.015em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pg-haldi);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Soft block-print dots used behind hero sections. */
+.bg-print {
+  background-image: radial-gradient(circle at 1px 1px, rgb(49 64 154 / 0.09) 1.2px, transparent 0);
+  background-size: 18px 18px;
+}
+
+.safe-bottom {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(0.62);
+  }
+  50% {
+    transform: scale(1);
+  }
+}
+.animate-breathe {
+  animation: breathe 8s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-rise {
+  animation: rise 0.35s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe,
+  .animate-rise {
+    animation: none;
+  }
+}

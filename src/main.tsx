@@ -1,0 +1,94 @@
+import './styles.css';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type React from 'react';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import { FamilyProvider } from './app/family';
+import { AppShell, FullPageSpinner } from './app/Shell';
+import { Logo } from './components/ui';
+import { store } from './data';
+import { Landing } from './features/Landing';
+
+// The landing page loads alone; the app screens (and all game content) load
+// on demand so a first visit on a slow connection stays fast.
+const lazy = (load: () => Promise<{ Component: React.ComponentType }>) => async () => load();
+const app = {
+  privacy: lazy(() => import('./features/Privacy').then((m) => ({ Component: m.Privacy }))),
+  auth: lazy(() => import('./features/Auth').then((m) => ({ Component: m.Auth }))),
+  welcome: lazy(() => import('./features/Onboarding').then((m) => ({ Component: m.Onboarding }))),
+  admin: lazy(() => import('./features/Admin').then((m) => ({ Component: m.Admin }))),
+  today: lazy(() => import('./features/Today').then((m) => ({ Component: m.Today }))),
+  journey: lazy(() => import('./features/Journey').then((m) => ({ Component: m.Journey }))),
+  moments: lazy(() => import('./features/Moments').then((m) => ({ Component: m.Moments }))),
+  family: lazy(() => import('./features/Family').then((m) => ({ Component: m.Family }))),
+  play: lazy(() => import('./features/Play').then((m) => ({ Component: m.Play }))),
+};
+
+const queryClient = new QueryClient({
+  defaultOptions: {
+    // Refetching on focus would reset half-filled feedback after sharing to WhatsApp.
+    queries: { refetchOnWindowFocus: false, retry: 1, staleTime: 30_000 },
+  },
+});
+
+const router = createBrowserRouter([
+  {
+    // Shown while a lazy screen loads on first visit.
+    HydrateFallback: FullPageSpinner,
+    children: [
+      { path: '/', element: <Landing /> },
+      { path: '/privacy', lazy: app.privacy },
+      { path: '/auth', lazy: app.auth },
+      { path: '/welcome', lazy: app.welcome },
+      { path: '/admin', lazy: app.admin },
+      {
+        element: <AppShell />,
+        children: [
+          { path: '/today', lazy: app.today },
+          { path: '/journey', lazy: app.journey },
+          { path: '/moments', lazy: app.moments },
+          { path: '/family', lazy: app.family },
+          { path: '/play/:childId/:day', lazy: app.play },
+        ],
+      },
+      { path: '*', element: <Navigate to="/" replace /> },
+    ],
+  },
+]);
+
+function SetupError() {
+  return (
+    <div className="mx-auto max-w-md px-5 py-16">
+      <Logo />
+      <h1 className="mt-8 text-3xl font-semibold">PlayGrow isn’t configured</h1>
+      <p className="mt-3 text-ink-2">
+        Set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code>, or run with{' '}
+        <code>VITE_DEMO_MODE=true</code>. See the README.
+      </p>
+    </div>
+  );
+}
+
+const root = document.getElementById('root');
+if (!root) throw new Error('Missing #root');
+createRoot(root).render(
+  <StrictMode>
+    {store ? (
+      <QueryClientProvider client={queryClient}>
+        <FamilyProvider>
+          <RouterProvider router={router} />
+        </FamilyProvider>
+      </QueryClientProvider>
+    ) : (
+      <SetupError />
+    )}
+  </StrictMode>,
+);
+
+// Offline support in production only, so development never serves stale code.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('/sw.js');
+  });
+}

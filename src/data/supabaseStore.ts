@@ -1,0 +1,286 @@
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import type { BandId } from '../content/types';
+import { config } from '../lib/env';
+import {
+  type Account,
+  type Child,
+  type Play,
+  POLICY_VERSION,
+  type Profile,
+  type Store,
+  UserFacingError,
+} from './types';
+
+interface ChildRow {
+  id: string;
+  nickname: string;
+  birth_year: number;
+  birth_month: number;
+  band: BandId;
+  created_at: string;
+}
+interface PlayRow {
+  id: string;
+  child_id: string;
+  day: number;
+  game_id: string;
+  played_on: string;
+  version: 'full' | 'short';
+  who: Play['who'];
+  enjoyment: Play['enjoyment'];
+  level_fit: Play['levelFit'];
+  note: string | null;
+}
+
+const toChild = (r: ChildRow): Child => ({
+  id: r.id,
+  nickname: r.nickname,
+  birthYear: r.birth_year,
+  birthMonth: r.birth_month,
+  band: r.band,
+  createdAt: r.created_at,
+});
+const toPlay = (r: PlayRow): Play => ({
+  id: r.id,
+  childId: r.child_id,
+  day: r.day,
+  gameId: r.game_id,
+  playedOn: r.played_on,
+  version: r.version,
+  who: r.who,
+  enjoyment: r.enjoyment,
+  levelFit: r.level_fit,
+  note: r.note,
+});
+
+/** Turn database/auth errors into short, kind messages. Raw details stay in the console. */
+function friendly(error: { message: string } | null): never | void {
+  if (!error) return;
+  console.error('[supabase]', error.message);
+  const m = error.message;
+  if (/already done/i.test(m))
+    throw new UserFacingError('Today’s new game is already done. Come back tomorrow!');
+  if (/locked/i.test(m)) throw new UserFacingError('That day is not open yet.');
+  if (/Invalid login credentials/i.test(m)) throw new UserFacingError('Email or password is not right.');
+  if (/already registered|already exists/i.test(m)) {
+    throw new UserFacingError('An account with this email already exists. Please sign in.');
+  }
+  if (/Email not confirmed/i.test(m))
+    throw new UserFacingError('Please confirm your email first. Check your inbox.');
+  if (/password/i.test(m) && /characters|weak|short/i.test(m)) {
+    throw new UserFacingError('Please choose a stronger password (at least 10 characters).');
+  }
+  if (/rate limit|too many/i.test(m))
+    throw new UserFacingError('Too many tries. Please wait a minute and try again.');
+  if (/fetch|network/i.test(m)) throw new UserFacingError('No internet connection. Please try again.');
+  throw new UserFacingError('Something went wrong. Please try again.');
+}
+
+export function createSupabaseStore(): Store {
+  const sb: SupabaseClient = createClient(config.supabaseUrl, config.supabaseKey, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+  });
+
+  const uid = async () => {
+    const { data } = await sb.auth.getSession();
+    const id = data.session?.user.id;
+    if (!id) throw new UserFacingError('Please sign in again.');
+    return id;
+  };
+  const toAccount = (u: { id: string; email?: string } | null | undefined): Account | null =>
+    u ? { id: u.id, email: u.email ?? '' } : null;
+
+  return {
+    mode: 'live',
+    async getAccount() {
+      const { data } = await sb.auth.getSession();
+      return toAccount(data.session?.user);
+    },
+    onAccountChange(cb) {
+      const { data } = sb.auth.onAuthStateChange((_e, session) => cb(toAccount(session?.user)));
+      return () => data.subscription.unsubscribe();
+    },
+    async signUp({ email, password, displayName }) {
+      const { data, error } = await sb.auth.signUp({
+        email: email.trim(),
+        password,
+        options: {
+          data: { display_name: displayName.trim() },
+          emailRedirectTo: `${location.origin}/welcome`,
+        },
+      });
+      friendly(error);
+      return { needsEmailConfirm: !data.session };
+    },
+    async signIn({ email, password }) {
+      const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+      friendly(error);
+    },
+    async sendPasswordReset(email) {
+      const { error } = await sb.auth.resetPasswordForEmail(email.trim(), {
+        redirectTo: `${location.origin}/family`,
+      });
+      friendly(error);
+    },
+    async signOut() {
+      await sb.auth.signOut();
+    },
+    async getProfile() {
+      const { data, error } = await sb
+        .from('profiles')
+        .select('id, display_name, language, reminder_time')
+        .maybeSingle();
+      friendly(error);
+      if (!data) return null;
+      return {
+        id: data.id,
+        displayName: data.display_name,
+        language: data.language,
+        reminderTime: String(data.reminder_time).slice(0, 5),
+      } satisfies Profile;
+    },
+    async updateProfile(patch) {
+      const row: Record<string, unknown> = { updated_at: new Date().toISOString() };
+      if (patch.displayName !== undefined) row.display_name = patch.displayName.trim();
+      if (patch.language !== undefined) row.language = patch.language;
+      if (patch.reminderTime !== undefined) row.reminder_time = patch.reminderTime;
+      const { error } = await sb
+        .from('profiles')
+        .update(row)
+        .eq('id', await uid());
+      friendly(error);
+    },
+    async hasConsented() {
+      const { count, error } = await sb.from('consents').select('id', { count: 'exact', head: true });
+      friendly(error);
+      return (count ?? 0) > 0;
+    },
+    async recordConsent({ pilotResearch }) {
+      const { error } = await sb.from('consents').insert({
+        user_id: await uid(),
+        policy_version: POLICY_VERSION,
+        is_adult: true,
+        is_parent_or_guardian: true,
+        pilot_research: pilotResearch,
+      });
+      friendly(error);
+    },
+    async listChildren() {
+      const { data, error } = await sb
+        .from('children')
+        .select('id, nickname, birth_year, birth_month, band, created_at')
+        .order('created_at');
+      friendly(error);
+      return (data as ChildRow[]).map(toChild);
+    },
+    async addChild(input) {
+      const { data, error } = await sb
+        .from('children')
+        .insert({
+          user_id: await uid(),
+          nickname: input.nickname.trim(),
+          birth_year: input.birthYear,
+          birth_month: input.birthMonth,
+          band: input.band,
+        })
+        .select('id, nickname, birth_year, birth_month, band, created_at')
+        .single();
+      friendly(error);
+      return toChild(data as ChildRow);
+    },
+    async renameChild(id, nickname) {
+      const { error } = await sb.from('children').update({ nickname: nickname.trim() }).eq('id', id);
+      friendly(error);
+    },
+    async removeChild(id) {
+      const { error } = await sb.from('children').delete().eq('id', id);
+      friendly(error);
+    },
+    async listPlays() {
+      const { data, error } = await sb
+        .from('plays')
+        .select('id, child_id, day, game_id, played_on, version, who, enjoyment, level_fit, note')
+        .order('day');
+      friendly(error);
+      return (data as PlayRow[]).map(toPlay);
+    },
+    async logPlay(input) {
+      const { data, error } = await sb
+        .from('plays')
+        .insert({
+          user_id: await uid(),
+          child_id: input.childId,
+          day: input.day,
+          game_id: input.gameId,
+          played_on: input.playedOn,
+          version: input.version,
+        })
+        .select('id, child_id, day, game_id, played_on, version, who, enjoyment, level_fit, note')
+        .single();
+      friendly(error);
+      return toPlay(data as PlayRow);
+    },
+    async saveFeedback(playId, f) {
+      const { error } = await sb
+        .from('plays')
+        .update({ who: f.who, enjoyment: f.enjoyment, level_fit: f.levelFit, note: f.note?.trim() || null })
+        .eq('id', playId);
+      friendly(error);
+    },
+    async logSkip(input) {
+      const { error } = await sb.from('skips').upsert(
+        {
+          user_id: await uid(),
+          child_id: input.childId,
+          skipped_on: input.skippedOn,
+          reason: input.reason,
+        },
+        { onConflict: 'child_id,skipped_on', ignoreDuplicates: true },
+      );
+      friendly(error);
+    },
+    track(name, props = {}) {
+      // Fire-and-forget; analytics must never break the app.
+      void (async () => {
+        try {
+          const { data } = await sb.auth.getSession();
+          const user = data.session?.user.id;
+          if (user) await sb.from('events').insert({ user_id: user, name, props });
+        } catch {
+          /* ignore */
+        }
+      })();
+    },
+    async exportData() {
+      const [account, profile, children, plays, consents, skips] = await Promise.all([
+        this.getAccount(),
+        this.getProfile(),
+        this.listChildren(),
+        this.listPlays(),
+        sb.from('consents').select('policy_version, pilot_research, accepted_at'),
+        sb.from('skips').select('child_id, skipped_on, reason'),
+      ]);
+      return {
+        exportedAt: new Date().toISOString(),
+        account,
+        profile,
+        consents: consents.data,
+        children,
+        plays,
+        skips: skips.data,
+      };
+    },
+    async deleteAccount() {
+      const { error } = await sb.rpc('delete_my_account');
+      friendly(error);
+      await sb.auth.signOut({ scope: 'local' });
+    },
+    async pilotSummary() {
+      const { data, error } = await sb.rpc('pilot_summary');
+      if (error && /Not allowed/.test(error.message))
+        throw new UserFacingError('This page is for PlayGrow founders only.');
+      friendly(error);
+      return data as Record<string, unknown>;
+    },
+  };
+}

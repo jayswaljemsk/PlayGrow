@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "PlayGrow",
+  "short_name": "PlayGrow",
+  "description": "One small game a day with things already in your home. For parents of 2–5 year olds.",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf5ec",
+  "theme_color": "#31409a",
+  "categories": ["parenting", "education", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
