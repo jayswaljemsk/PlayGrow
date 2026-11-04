@@ -17,7 +17,7 @@ const variants: Record<Variant, string> = {
   danger: 'bg-terra text-white hover:brightness-110',
 };
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition disabled:opacity-50 disabled:pointer-events-none select-none';
+  'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none';
 const sizes = { md: 'h-12 px-5 text-[15px]', lg: 'h-14 px-6 text-base w-full', sm: 'h-9 px-3.5 text-sm' };
 
 export function Button({
@@ -261,7 +261,7 @@ export function PageHeader({
       {eyebrow ? (
         <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">{eyebrow}</p>
       ) : null}
-      <h1 className="text-[32px] leading-[1.1] font-semibold text-ink">{title}</h1>
+      <h1 className="text-[32px] leading-[1.1] font-semibold text-ink md:text-[40px]">{title}</h1>
       {children ? <div className="pt-1 text-[15px] text-ink-2">{children}</div> : null}
     </header>
   );

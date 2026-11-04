@@ -2,6 +2,7 @@ import { Download, LogOut, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-reac
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useFamily } from '../app/family';
+import { ChildAvatar } from '../components/ChildSwitcher';
 import { Button, Card, cx, Field, inputClass, Notice, PageHeader, Sheet } from '../components/ui';
 import { getBand } from '../content';
 import { type Child, type Language, UserFacingError } from '../data';
@@ -52,134 +53,135 @@ export function Family() {
         {account?.email}
       </PageHeader>
 
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">Children</h2>
-        <ul className="space-y-2">
-          {kids.map((c) => {
-            const band = getBand(c.band).band;
-            return (
-              <li key={c.id}>
-                <Card className="flex items-center gap-3 p-4">
-                  <span className="grid size-11 place-items-center rounded-full bg-haldi-soft font-display text-lg font-semibold text-terra">
-                    {c.nickname.slice(0, 1).toUpperCase()}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{c.nickname}</p>
-                    <p className="text-sm text-ink-3">
-                      {band.name} · {band.months[0]}–{band.months[1]} months
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setEditing(c)}
-                    className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
-                    aria-label={`Rename ${c.nickname}`}
-                  >
-                    <Pencil className="size-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRemoving(c)}
-                    className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
-                    aria-label={`Remove ${c.nickname}`}
-                  >
-                    <Trash2 className="size-4" />
-                  </button>
-                </Card>
-              </li>
-            );
-          })}
-        </ul>
-        <Button variant="secondary" className="mt-3 w-full" onClick={() => setAdding(true)}>
-          <Plus className="size-4" /> Add a child
-        </Button>
-      </section>
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div className="space-y-6">
+          <section>
+            <h2 className="mb-3 text-xl font-semibold">Children</h2>
+            <ul className="space-y-2">
+              {kids.map((c) => {
+                const band = getBand(c.band).band;
+                return (
+                  <li key={c.id}>
+                    <Card className="flex items-center gap-3 p-4">
+                      <ChildAvatar child={c} />
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold">{c.nickname}</p>
+                        <p className="text-sm text-ink-3">
+                          {band.name} · {band.months[0]}–{band.months[1]} months
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setEditing(c)}
+                        className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
+                        aria-label={`Rename ${c.nickname}`}
+                      >
+                        <Pencil className="size-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setRemoving(c)}
+                        className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
+                        aria-label={`Remove ${c.nickname}`}
+                      >
+                        <Trash2 className="size-4" />
+                      </button>
+                    </Card>
+                  </li>
+                );
+              })}
+            </ul>
+            <Button variant="secondary" className="mt-3 w-full" onClick={() => setAdding(true)}>
+              <Plus className="size-4" /> Add a child
+            </Button>
+          </section>
 
-      <section>
-        <h2 className="mb-3 text-xl font-semibold">You</h2>
-        <Card className="space-y-4 p-5">
-          <Field label="Your name">
-            {(id) => (
-              <input
-                id={id}
-                className={inputClass}
-                maxLength={60}
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            )}
-          </Field>
-          <Field label="Voice notes and play lines">
-            {(id) => (
-              <select
-                id={id}
-                className={inputClass}
-                value={language}
-                onChange={(e) => setLanguage(e.target.value as Language)}
+          <section>
+            <h2 className="mb-3 flex items-center gap-2 text-xl font-semibold">
+              <ShieldCheck className="size-5 text-leaf" /> Your data
+            </h2>
+            <Card className="divide-y divide-line/70">
+              <button
+                type="button"
+                onClick={download}
+                className="flex w-full items-center gap-3 p-4 text-left font-semibold hover:bg-paper-2/60"
               >
-                <option value="hi">Hinglish</option>
-                <option value="en">English</option>
-              </select>
-            )}
-          </Field>
-          <Field
-            label="Best time for a daily reminder"
-            hint="One reminder a day at most, never after 8:30 pm."
-          >
-            {(id) => (
-              <input
-                id={id}
-                type="time"
-                min="06:00"
-                max="20:30"
-                className={inputClass}
-                value={reminder}
-                onChange={(e) => setReminder(e.target.value)}
-              />
-            )}
-          </Field>
-          {saveError ? <Notice tone="warn">{saveError}</Notice> : null}
-          <Button onClick={saveProfile} busy={busy} disabled={!name.trim()}>
-            {saved ? 'Saved ✓' : 'Save'}
-          </Button>
-        </Card>
-      </section>
-
-      <section>
-        <h2 className="mb-3 flex items-center gap-2 text-xl font-semibold">
-          <ShieldCheck className="size-5 text-leaf" /> Your data
-        </h2>
-        <Card className="divide-y divide-line/70">
-          <button
-            type="button"
-            onClick={download}
-            className="flex w-full items-center gap-3 p-4 text-left font-semibold hover:bg-paper-2/60"
-          >
-            <Download className="size-5 text-neel" /> Download my data
-          </button>
-          <Link to="/privacy" className="flex items-center gap-3 p-4 font-semibold hover:bg-paper-2/60">
-            <ShieldCheck className="size-5 text-neel" /> Privacy notice
-          </Link>
-          <button
-            type="button"
-            onClick={async () => {
-              await store.signOut();
-              // Full reload: clears every cached family query from memory.
-              window.location.replace('/');
-            }}
-            className="flex w-full items-center gap-3 p-4 text-left font-semibold hover:bg-paper-2/60"
-          >
-            <LogOut className="size-5 text-ink-3" /> Sign out
-          </button>
-          <button
-            type="button"
-            onClick={() => setDeleting(true)}
-            className="flex w-full items-center gap-3 p-4 text-left font-semibold text-terra hover:bg-terra-soft/60"
-          >
-            <Trash2 className="size-5" /> Delete my account
-          </button>
-        </Card>
-      </section>
+                <Download className="size-5 text-neel" /> Download my data
+              </button>
+              <Link to="/privacy" className="flex items-center gap-3 p-4 font-semibold hover:bg-paper-2/60">
+                <ShieldCheck className="size-5 text-neel" /> Privacy notice
+              </Link>
+              <button
+                type="button"
+                onClick={async () => {
+                  await store.signOut();
+                  // Full reload: clears every cached family query from memory.
+                  window.location.replace('/');
+                }}
+                className="flex w-full items-center gap-3 p-4 text-left font-semibold hover:bg-paper-2/60"
+              >
+                <LogOut className="size-5 text-ink-3" /> Sign out
+              </button>
+              <button
+                type="button"
+                onClick={() => setDeleting(true)}
+                className="flex w-full items-center gap-3 p-4 text-left font-semibold text-terra hover:bg-terra-soft/60"
+              >
+                <Trash2 className="size-5" /> Delete my account
+              </button>
+            </Card>
+          </section>
+        </div>
+        <section>
+          <h2 className="mb-3 text-xl font-semibold">You</h2>
+          <Card className="space-y-4 p-5">
+            <Field label="Your name">
+              {(id) => (
+                <input
+                  id={id}
+                  className={inputClass}
+                  maxLength={60}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              )}
+            </Field>
+            <Field label="Voice notes and play lines">
+              {(id) => (
+                <select
+                  id={id}
+                  className={inputClass}
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value as Language)}
+                >
+                  <option value="hi">Hinglish</option>
+                  <option value="en">English</option>
+                </select>
+              )}
+            </Field>
+            <Field
+              label="Best time for a daily reminder"
+              hint="One reminder a day at most, never after 8:30 pm."
+            >
+              {(id) => (
+                <input
+                  id={id}
+                  type="time"
+                  min="06:00"
+                  max="20:30"
+                  className={inputClass}
+                  value={reminder}
+                  onChange={(e) => setReminder(e.target.value)}
+                />
+              )}
+            </Field>
+            {saveError ? <Notice tone="warn">{saveError}</Notice> : null}
+            <Button onClick={saveProfile} busy={busy} disabled={!name.trim()}>
+              {saved ? 'Saved ✓' : 'Save'}
+            </Button>
+          </Card>
+        </section>
+      </div>
 
       <Sheet open={adding} onClose={() => setAdding(false)} title="Add a child">
         <ChildForm onDone={() => setAdding(false)} />

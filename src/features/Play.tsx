@@ -1,21 +1,27 @@
 import {
   ArrowLeft,
+  ArrowRight,
   Check,
   ChevronDown,
   Eye,
   Lightbulb,
   MoonStar,
+  Play as PlayIcon,
   Share2,
   ShieldAlert,
   Sparkles,
+  X,
 } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
+import { useAppUi } from '../app/ui';
+import { Checklist, splitItems } from '../components/Checklist';
 import { PhoneDown, VoiceNote } from '../components/Helpers';
 import { AreaChip, Button, Card, cx, EvidenceStars, evidenceText, Md, Notice, Sheet } from '../components/ui';
-import { getBand, getGame, getMicroLesson } from '../content';
-import type { Game } from '../content/types';
+import { gameEmoji, getBand, getGame, getMicroLesson } from '../content';
+import type { BandInfo, Game } from '../content/types';
 import { type Enjoyment, type LevelFit, type Play as PlayRow, UserFacingError, type Who } from '../data';
 import { dayStatus } from '../domain/journey';
 
@@ -30,6 +36,7 @@ export function Play() {
   const game = child ? getGame(child.band, day) : undefined;
   const [phoneDown, setPhoneDown] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
+  const [stepsOpen, setStepsOpen] = useState(false);
 
   useEffect(() => {
     if (game) store.track('game_viewed', { game: game.id });
@@ -40,19 +47,19 @@ export function Play() {
   if (status === 'locked' || status === 'waiting') return <Navigate to="/journey" replace />;
   const isReplay = status === 'done';
   const band = getBand(child.band).band;
-  const safetyIsNone = /^none\.?$/i.test(game.safety.trim());
 
   async function share() {
+    if (!game) return;
     const text = [
-      `Today’s PlayGrow game: ${game?.title}${game?.titleLocal ? ` (${game.titleLocal})` : ''}`,
-      `You need: ${plain(game?.materials ?? '')}`,
-      ...(game?.steps ?? []).map((s, i) => `${i + 1}. ${plain(s)}`),
-      `⚠ ${plain(game?.safety ?? '')}`,
+      `Today’s PlayGrow game: ${game.title}${game.titleLocal ? ` (${game.titleLocal})` : ''}`,
+      `You need: ${plain(game.materials)}`,
+      ...game.steps.map((s, i) => `${i + 1}. ${plain(s)}`),
+      `⚠ ${plain(game.safety)}`,
     ].join('\n');
-    store.track('share_card_sent', { game: game?.id ?? '' });
+    store.track('share_card_sent', { game: game.id });
     if (navigator.share) {
       try {
-        await navigator.share({ title: game?.title, text });
+        await navigator.share({ title: game.title, text });
         return;
       } catch {
         /* user cancelled */
@@ -61,8 +68,17 @@ export function Play() {
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
   }
 
+  const actions = (
+    <ActionButtons
+      isReplay={isReplay}
+      onSteps={() => setStepsOpen(true)}
+      onPhoneDown={() => setPhoneDown(true)}
+      onFinish={() => setFinishOpen(true)}
+    />
+  );
+
   return (
-    <div className="pb-24">
+    <div className="pb-28 lg:pb-0">
       <div className="mb-4 flex items-center justify-between">
         <Link
           to={isReplay ? '/journey' : '/today'}
@@ -79,165 +95,124 @@ export function Play() {
         </button>
       </div>
 
-      <header className="animate-rise mb-5 space-y-3">
-        <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
-          {kids.length > 1 ? `${child.nickname} · ` : ''}Day {day}
-          {isReplay ? ' · Replay' : ''} · {band.name}
-        </p>
-        <h1 className="text-[36px] leading-[1.05] font-semibold">{game.title}</h1>
-        {game.titleLocal ? <p className="-mt-1 text-lg text-ink-3 italic">{game.titleLocal}</p> : null}
-        <div className="flex flex-wrap items-center gap-2">
-          <AreaChip area={game.area} />
-          {game.secondaryAreas.map((a) => (
-            <AreaChip key={a} area={a} />
-          ))}
-          <span className="rounded-full bg-paper-2 px-2.5 py-1 text-xs font-semibold text-ink-2">
-            {game.duration}
-          </span>
-        </div>
-        <details className="group rounded-2xl bg-card px-4 py-3 shadow-card">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm">
-            <span className="flex items-center gap-2">
-              <EvidenceStars level={game.evidence} note={game.evidenceNote} />
-              <span className="font-semibold text-ink-2">Why it works</span>
-            </span>
-            <ChevronDown className="size-4 text-ink-3 transition group-open:rotate-180" />
-          </summary>
-          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
-            <Md text={game.why} />
-          </p>
-          <p className="mt-2 text-xs text-ink-3">
-            {evidenceText(game.evidence)}
-            {game.evidenceNote ? ` Note: ${game.evidenceNote}.` : ''}
-          </p>
-        </details>
-      </header>
+      <Header
+        game={game}
+        child={child.nickname}
+        band={band}
+        isReplay={isReplay}
+        showChild={kids.length > 1}
+      />
 
-      <div className="space-y-4">
-        <Section title="Before you start" icon={<ShieldAlert className="size-4" />} tone="terra">
-          <dl className="space-y-3 text-[15px] leading-relaxed">
-            <div>
-              <dt className="font-semibold">You need</dt>
-              <dd className="text-ink-2">
-                <Md text={game.materials} />
-              </dd>
-            </div>
-            {game.setup ? (
-              <div>
-                <dt className="font-semibold">Setup</dt>
-                <dd className="text-ink-2">
-                  <Md text={game.setup} />
-                </dd>
-              </div>
-            ) : null}
-          </dl>
-          <div className="mt-4 rounded-2xl bg-terra-soft px-4 py-3 text-[15px] leading-relaxed">
-            <p className="font-semibold">⚠ Safety</p>
-            {!safetyIsNone ? (
-              <p className="text-ink-2">
-                <Md text={game.safety} />
-              </p>
-            ) : null}
-            <p className="mt-1 text-ink-2">
-              <Md text={band.standingSafety} />
-            </p>
-          </div>
-        </Section>
+      <div className="mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-start lg:gap-8">
+        {/* Right column on desktop; first on phones because safety comes before play. */}
+        <aside className="space-y-4 lg:sticky lg:top-8 lg:order-2">
+          <BeforeYouStart game={game} band={band} childId={child.id} />
+          <VoiceNote game={game} language={profile?.language ?? 'hi'} />
+          <div className="hidden lg:block">{actions}</div>
+        </aside>
 
-        <VoiceNote game={game} language={profile?.language ?? 'hi'} />
-
-        <Section title="How to play" icon={<Sparkles className="size-4" />}>
-          <ol className="space-y-3">
-            {game.steps.map((s, i) => (
-              <li key={s} className="flex gap-3">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-neel text-sm font-bold text-on-neel">
-                  {i + 1}
-                </span>
-                <p className="pt-0.5 text-[15px] leading-relaxed text-ink-2">
-                  <Md text={s} />
-                </p>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 text-xs text-ink-3">
-            Short on time? The first two steps plus the ending count as a full play.
-          </p>
-        </Section>
-
-        {game.sayThis.length ? (
-          <Section title="Say this" icon={<span aria-hidden>💬</span>}>
-            <ul className="space-y-2">
-              {game.sayThis.map((s) => (
-                <li
-                  key={s}
-                  className="rounded-2xl rounded-bl-md bg-haldi-soft px-4 py-2.5 text-[15px] leading-relaxed"
-                >
-                  <Md text={s} />
+        <div className="mt-4 space-y-4 lg:order-1 lg:mt-0">
+          <Section title="How to play" icon={<Sparkles className="size-4" />}>
+            <ol className="space-y-3">
+              {game.steps.map((s, i) => (
+                <li key={s} className="flex gap-3">
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-neel text-sm font-bold text-on-neel">
+                    {i + 1}
+                  </span>
+                  <p className="pt-0.5 text-[15px] leading-relaxed text-ink-2 md:text-base">
+                    <Md text={s} />
+                  </p>
                 </li>
               ))}
-            </ul>
+            </ol>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-neel-soft p-3 pl-4">
+              <p className="text-sm text-ink-2">Playing now? Go one step at a time, in big text.</p>
+              <Button size="sm" onClick={() => setStepsOpen(true)}>
+                <PlayIcon className="size-4" /> Step-by-step
+              </Button>
+            </div>
+            <p className="mt-3 text-xs text-ink-3">
+              Short on time? The first two steps plus the ending count as a full play.
+            </p>
           </Section>
-        ) : null}
 
-        {game.easier || game.harder ? (
-          <div className="grid gap-3 sm:grid-cols-2">
-            {game.easier ? <Tip label="Make it easier" text={game.easier} /> : null}
-            {game.harder ? <Tip label="Make it harder" text={game.harder} /> : null}
-          </div>
-        ) : null}
-
-        {game.extras.map((x) => (
-          <Section key={x.label} title={x.label} icon={<Lightbulb className="size-4" />}>
-            {x.text ? (
-              <p className="text-[15px] leading-relaxed text-ink-2">
-                <Md text={x.text} />
-              </p>
-            ) : null}
-            {x.items.length ? (
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] text-ink-2">
-                {x.items.map((i) => (
-                  <li key={i}>
-                    <Md text={i} />
+          {game.sayThis.length ? (
+            <Section title="Say this" icon={<span aria-hidden>💬</span>}>
+              <ul className="space-y-2">
+                {game.sayThis.map((s) => (
+                  <li
+                    key={s}
+                    className="rounded-2xl rounded-bl-md bg-haldi-soft px-4 py-2.5 text-[15px] leading-relaxed"
+                  >
+                    <Md text={s} />
                   </li>
                 ))}
               </ul>
-            ) : null}
-          </Section>
-        ))}
+            </Section>
+          ) : null}
 
-        {game.notice ? (
-          <Section title="Notice" icon={<Eye className="size-4" />}>
-            <p className="text-[15px] leading-relaxed text-ink-2">
-              <Md text={game.notice} />
-            </p>
-            <p className="mt-2 text-xs text-ink-3">This is for noticing and enjoying, not a test.</p>
-          </Section>
-        ) : null}
+          {game.easier || game.harder ? (
+            <div className="grid gap-3 sm:grid-cols-2">
+              {game.easier ? <Tip label="Make it easier" text={game.easier} /> : null}
+              {game.harder ? <Tip label="Make it harder" text={game.harder} /> : null}
+            </div>
+          ) : null}
 
-        {game.inclusion ? <Tip label="Every child can play" text={game.inclusion} /> : null}
-        {game.bonus ? <Tip label="Bonus moment" text={game.bonus} /> : null}
-      </div>
+          {game.extras.map((x) => (
+            <Section key={x.label} title={x.label} icon={<Lightbulb className="size-4" />}>
+              {x.text ? (
+                <p className="text-[15px] leading-relaxed text-ink-2">
+                  <Md text={x.text} />
+                </p>
+              ) : null}
+              {x.items.length ? (
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] text-ink-2">
+                  {x.items.map((i) => (
+                    <li key={i}>
+                      <Md text={i} />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Section>
+          ))}
 
-      <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-paper/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-xl gap-3 px-5 pt-3">
-          <Button variant="secondary" className="flex-1" onClick={() => setPhoneDown(true)}>
-            <MoonStar className="size-4" /> Phone-Down
-          </Button>
-          {isReplay ? (
-            <Link
-              to="/journey"
-              className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-neel font-semibold text-on-neel"
-            >
-              Done
-            </Link>
-          ) : (
-            <Button className="flex-1" onClick={() => setFinishOpen(true)}>
-              <Check className="size-4" /> We played!
-            </Button>
-          )}
+          {game.notice ? (
+            <Section title="Notice" icon={<Eye className="size-4" />}>
+              <p className="text-[15px] leading-relaxed text-ink-2">
+                <Md text={game.notice} />
+              </p>
+              <p className="mt-2 text-xs text-ink-3">This is for noticing and enjoying, not a test.</p>
+            </Section>
+          ) : null}
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            {game.inclusion ? <Tip label="Every child can play" text={game.inclusion} /> : null}
+            {game.bonus ? <Tip label="Bonus moment" text={game.bonus} /> : null}
+          </div>
         </div>
       </div>
 
+      {/* Sticky action bar on phones and tablets */}
+      <div className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-paper/95 backdrop-blur-md md:left-24 lg:hidden">
+        <div className="mx-auto max-w-3xl px-5 pt-3">{actions}</div>
+      </div>
+
+      {stepsOpen ? (
+        <StepPlayer
+          game={game}
+          isReplay={isReplay}
+          onClose={() => setStepsOpen(false)}
+          onPhoneDown={() => {
+            setStepsOpen(false);
+            setPhoneDown(true);
+          }}
+          onFinish={() => {
+            setStepsOpen(false);
+            setFinishOpen(true);
+          }}
+        />
+      ) : null}
       {phoneDown ? (
         <PhoneDown
           game={game}
@@ -261,6 +236,136 @@ export function Play() {
   );
 }
 
+function ActionButtons({
+  isReplay,
+  onSteps,
+  onPhoneDown,
+  onFinish,
+}: {
+  isReplay: boolean;
+  onSteps: () => void;
+  onPhoneDown: () => void;
+  onFinish: () => void;
+}) {
+  return (
+    <div className="flex gap-3 lg:flex-col">
+      <Button variant="secondary" className="flex-1 lg:w-full" onClick={onPhoneDown}>
+        <MoonStar className="size-4" /> Phone-Down
+      </Button>
+      <Button variant="secondary" className="hidden flex-1 md:inline-flex lg:w-full" onClick={onSteps}>
+        <PlayIcon className="size-4" /> Step-by-step
+      </Button>
+      {isReplay ? (
+        <Link
+          to="/journey"
+          className="inline-flex h-12 flex-1 items-center justify-center rounded-full bg-neel font-semibold text-on-neel lg:w-full"
+        >
+          Done
+        </Link>
+      ) : (
+        <Button className="flex-1 lg:w-full" onClick={onFinish}>
+          <Check className="size-4" /> We played!
+        </Button>
+      )}
+    </div>
+  );
+}
+
+function Header({
+  game,
+  child,
+  band,
+  isReplay,
+  showChild,
+}: {
+  game: Game;
+  child: string;
+  band: BandInfo;
+  isReplay: boolean;
+  showChild: boolean;
+}) {
+  const emoji = gameEmoji(game);
+  return (
+    <header className="flex items-start gap-5">
+      <span
+        aria-hidden
+        className="hidden size-24 shrink-0 place-items-center rounded-[1.75rem] text-5xl shadow-card md:grid"
+        style={{ background: `color-mix(in srgb, var(--color-area-${game.area}) 16%, var(--pg-card))` }}
+      >
+        {emoji}
+      </span>
+      <div className="min-w-0 flex-1 space-y-3">
+        <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
+          {showChild ? `${child} · ` : ''}Day {game.day}
+          {isReplay ? ' · Replay' : ''} · {band.name}
+        </p>
+        <div>
+          <h1 className="text-[34px] leading-[1.05] font-semibold md:text-[44px]">{game.title}</h1>
+          {game.titleLocal ? <p className="mt-1 text-lg text-ink-3 italic">{game.titleLocal}</p> : null}
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <AreaChip area={game.area} />
+          {game.secondaryAreas.map((a) => (
+            <AreaChip key={a} area={a} />
+          ))}
+          <span className="rounded-full bg-paper-2 px-2.5 py-1 text-xs font-semibold text-ink-2">
+            {game.duration}
+          </span>
+        </div>
+        <details className="group max-w-2xl rounded-2xl bg-card px-4 py-3 shadow-card">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm">
+            <span className="flex items-center gap-2">
+              <EvidenceStars level={game.evidence} note={game.evidenceNote} />
+              <span className="font-semibold text-ink-2">Why it works</span>
+            </span>
+            <ChevronDown className="size-4 text-ink-3 transition group-open:rotate-180" />
+          </summary>
+          <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
+            <Md text={game.why} />
+          </p>
+          <p className="mt-2 text-xs text-ink-3">
+            {evidenceText(game.evidence)}
+            {game.evidenceNote ? ` Note: ${game.evidenceNote}.` : ''}
+          </p>
+        </details>
+      </div>
+    </header>
+  );
+}
+
+function BeforeYouStart({ game, band, childId }: { game: Game; band: BandInfo; childId: string }) {
+  const safetyIsNone = /^none\.?$/i.test(game.safety.trim());
+  return (
+    <Section title="Before you start" icon={<ShieldAlert className="size-4" />} tone="terra">
+      <p className="mb-1 text-sm font-semibold">You need</p>
+      <Checklist
+        items={splitItems(game.materials)}
+        storageKey={`mat-${childId}-${game.id}`}
+        hint="tap when ready"
+      />
+      {game.setup ? (
+        <div className="mt-4">
+          <p className="text-sm font-semibold">Setup</p>
+          <p className="text-[15px] leading-relaxed text-ink-2">
+            <Md text={game.setup} />
+          </p>
+        </div>
+      ) : null}
+      <div className="mt-4 rounded-2xl bg-terra-soft px-4 py-3 text-[15px] leading-relaxed">
+        <p className="font-semibold">⚠ Safety</p>
+        {!safetyIsNone ? (
+          <p className="text-ink-2">
+            <Md text={game.safety} />
+          </p>
+        ) : null}
+        <p className="mt-1 text-ink-2">
+          <Md text={band.standingSafety} />
+        </p>
+      </div>
+    </Section>
+  );
+}
+
 function Section({
   title,
   icon,
@@ -273,7 +378,7 @@ function Section({
   tone?: 'neel' | 'terra';
 }) {
   return (
-    <Card as="section" className="p-5">
+    <Card as="section" className="p-5 md:p-6">
       <h2
         className={cx(
           'mb-3 flex items-center gap-2 text-lg font-semibold',
@@ -295,6 +400,148 @@ function Tip({ label, text }: { label: string; text: string }) {
         <Md text={text} />
       </p>
     </div>
+  );
+}
+
+/* ---------------------------------------------------- Step-by-step player */
+
+function StepPlayer({
+  game,
+  isReplay,
+  onClose,
+  onPhoneDown,
+  onFinish,
+}: {
+  game: Game;
+  isReplay: boolean;
+  onClose: () => void;
+  onPhoneDown: () => void;
+  onFinish: () => void;
+}) {
+  const total = game.steps.length;
+  const [i, setI] = useState(0);
+  const [sayIndex, setSayIndex] = useState(0);
+  const touchX = useRef<number | null>(null);
+  const last = i === total - 1;
+  const next = useCallback(() => setI((v) => Math.min(total - 1, v + 1)), [total]);
+  const prev = useCallback(() => setI((v) => Math.max(0, v - 1)), []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        next();
+      } else if (e.key === 'ArrowLeft') prev();
+      else if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [next, prev, onClose]);
+
+  const say = game.sayThis[sayIndex % Math.max(1, game.sayThis.length)];
+
+  // Portal to <body>: the animated page wrapper would otherwise trap a fixed overlay.
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex flex-col bg-paper"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${game.title}, step by step`}
+      onTouchStart={(e) => {
+        touchX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        const start = touchX.current;
+        const end = e.changedTouches[0]?.clientX;
+        if (start == null || end == null) return;
+        if (end - start < -50) next();
+        if (end - start > 50) prev();
+      }}
+    >
+      <div className="mx-auto flex w-full max-w-3xl items-center gap-4 px-5 pt-5">
+        <button
+          type="button"
+          onClick={onClose}
+          className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
+          aria-label="Close step-by-step"
+        >
+          <X className="size-5" />
+        </button>
+        <div className="flex flex-1 gap-1.5" aria-hidden>
+          {game.steps.map((s, n) => (
+            <span
+              key={s}
+              className={cx('h-1.5 flex-1 rounded-full transition-colors', n <= i ? 'bg-neel' : 'bg-line')}
+            />
+          ))}
+        </div>
+        <span className="text-sm font-semibold text-ink-3 tabular-nums">
+          {i + 1}/{total}
+        </span>
+      </div>
+
+      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-8">
+        <p className="text-sm font-semibold tracking-[0.14em] text-ink-3 uppercase">
+          {game.title} · Step {i + 1}
+        </p>
+        <p
+          key={i}
+          className="animate-slide mt-4 font-display text-[28px] leading-snug font-medium md:text-[40px] md:leading-tight"
+          aria-live="polite"
+        >
+          <Md text={game.steps[i] ?? ''} />
+        </p>
+
+        {say ? (
+          <button
+            type="button"
+            onClick={() => setSayIndex((v) => v + 1)}
+            className="mt-8 max-w-xl self-start rounded-3xl rounded-bl-md bg-haldi-soft px-5 py-4 text-left transition active:scale-[0.99]"
+          >
+            <span className="block text-xs font-semibold tracking-[0.14em] text-terra uppercase">
+              Try saying {game.sayThis.length > 1 ? '· tap for another' : ''}
+            </span>
+            <span className="mt-1 block text-lg leading-relaxed">
+              <Md text={say} />
+            </span>
+          </button>
+        ) : null}
+      </div>
+
+      <div className="safe-bottom mx-auto flex w-full max-w-3xl items-center gap-3 px-5 pb-5">
+        <Button variant="secondary" onClick={prev} disabled={i === 0} aria-label="Previous step">
+          <ArrowLeft className="size-5" />
+        </Button>
+        <Button variant="ghost" onClick={onPhoneDown}>
+          <MoonStar className="size-4" /> <span className="hidden sm:inline">Phone-Down</span>
+        </Button>
+        <div className="flex-1" />
+        {last ? (
+          isReplay ? (
+            <Button onClick={onClose} className="px-8">
+              Done
+            </Button>
+          ) : (
+            <Button variant="haldi" onClick={onFinish} className="px-8">
+              <Check className="size-5" /> We played!
+            </Button>
+          )
+        ) : (
+          <Button onClick={next} className="px-8">
+            Next <ArrowRight className="size-5" />
+          </Button>
+        )}
+      </div>
+      <p className="hidden pb-3 text-center text-xs text-ink-3 md:block">
+        Use ← → arrow keys, or swipe on a phone.
+      </p>
+    </div>,
+    document.body,
   );
 }
 
@@ -340,8 +587,10 @@ function Choice<T extends string>({
             aria-pressed={value === v}
             onClick={() => onChange(v)}
             className={cx(
-              'flex min-h-11 items-center gap-1.5 rounded-2xl border px-3.5 text-sm font-semibold transition',
-              value === v ? 'border-neel bg-neel-soft text-neel' : 'border-line bg-card text-ink-2',
+              'flex min-h-11 items-center gap-1.5 rounded-2xl border px-3.5 text-sm font-semibold transition active:scale-95',
+              value === v
+                ? 'border-neel bg-neel-soft text-neel'
+                : 'border-line bg-card text-ink-2 hover:border-neel/40',
             )}
           >
             {b ? <span className="text-lg">{a}</span> : a}
@@ -369,6 +618,7 @@ function FinishSheet({
   existing?: PlayRow;
 }) {
   const { store, today, refresh } = useFamily();
+  const { celebrate, toast } = useAppUi();
   const navigate = useNavigate();
   const [play, setPlay] = useState<PlayRow | null>(existing ?? null);
   const [who, setWho] = useState<Who | null>(null);
@@ -387,6 +637,7 @@ function FinishSheet({
       const p = await store.logPlay({ childId, day: game.day, gameId: game.id, playedOn: today, version });
       store.track('play_logged', { version, day: game.day });
       setPlay(p);
+      celebrate();
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
     } finally {
@@ -413,6 +664,7 @@ function FinishSheet({
     if (play) {
       // Navigate first: refreshing turns this page into a replay and unmounts the sheet.
       navigate('/today');
+      toast(`Day ${game.day} with ${childName} saved`);
       void refresh();
     }
   };
@@ -458,6 +710,9 @@ function FinishSheet({
         </div>
       ) : (
         <div className="space-y-5">
+          <p className="rounded-2xl bg-leaf-soft px-4 py-3 text-sm font-semibold text-ink">
+            ✓ Day {game.day} is saved. Three quick taps help us make the next games better.
+          </p>
           <Choice label="Did your child enjoy it?" options={JOY} value={joy} onChange={setJoy} />
           <Choice label="The level was…" options={FIT} value={fit} onChange={setFit} />
           <Choice
@@ -482,7 +737,12 @@ function FinishSheet({
             <p className="mt-1 text-right text-xs text-ink-3">{note.length}/280</p>
           </div>
           {error ? <Notice tone="warn">{error}</Notice> : null}
-          <Button size="lg" busy={busy} onClick={saveFeedback}>
+          <Button
+            size="lg"
+            busy={busy}
+            onClick={saveFeedback}
+            disabled={!joy && !fit && !who && !note.trim()}
+          >
             Save
           </Button>
           <button

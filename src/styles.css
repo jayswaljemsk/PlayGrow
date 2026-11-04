@@ -161,3 +161,56 @@ h3,
     animation: none;
   }
 }
+
+/* Celebration burst after a finished day. */
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  opacity: 0;
+  animation-name: confetti-fall;
+  animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  animation-fill-mode: forwards;
+}
+@keyframes confetti-fall {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 100dvh, 0) rotate(var(--spin));
+  }
+}
+
+/* Step player slide-in. */
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-slide {
+  animation: slide-in 0.28s ease-out both;
+}
+
+/* Progress ring. */
+.ring-track {
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+  .animate-slide,
+  .ring-track {
+    animation: none;
+    transition: none;
+  }
+}

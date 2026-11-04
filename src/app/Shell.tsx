@@ -1,9 +1,12 @@
-import { BookHeart, Map as MapIcon, Sun, Users } from 'lucide-react';
+import { BookHeart, LifeBuoy, Map as MapIcon, Plus, Sun, Users, Wind } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Navigate, NavLink, Outlet, useLocation } from 'react-router';
-import { ChildSwitcher } from '../components/ChildSwitcher';
+import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
+import { ChildAvatar, ChildSwitcher } from '../components/ChildSwitcher';
 import { cx, Logo, Spinner } from '../components/ui';
+import { getBand } from '../content';
+import { journeyState } from '../domain/journey';
 import { useFamily } from './family';
+import { AppUiProvider, useAppUi } from './ui';
 
 export function FullPageSpinner() {
   return (
@@ -40,53 +43,253 @@ const TABS = [
   { to: '/family', label: 'Family', icon: Users },
 ];
 
+/**
+ * Responsive shell:
+ * - phone (< md): top bar + bottom tab bar
+ * - tablet (md): slim icon rail on the left
+ * - desktop (lg+): full sidebar with children and quick actions
+ */
 export function AppShell() {
   return (
     <RequireFamily>
-      <div className="flex min-h-dvh flex-col">
-        <DemoBanner />
-        <header className="mx-auto flex w-full max-w-xl items-center justify-between px-5 pt-4 pb-2">
-          <Logo />
-          <ChildSwitcher />
-        </header>
-        <main className="mx-auto w-full max-w-xl flex-1 px-5 pt-2 pb-28">
-          <Outlet />
-        </main>
-        <nav
-          aria-label="Main"
-          className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/90 backdrop-blur-md"
-        >
-          <ul className="mx-auto grid max-w-xl grid-cols-4 px-2 pt-2">
-            {TABS.map(({ to, label, icon: Icon }) => (
-              <li key={to}>
-                <NavLink
-                  to={to}
-                  className={({ isActive }) =>
-                    cx(
-                      'flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition',
-                      isActive ? 'text-neel' : 'text-ink-3 hover:text-ink-2',
-                    )
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <span
-                        className={cx(
-                          'grid h-8 w-14 place-items-center rounded-full transition',
-                          isActive && 'bg-neel-soft',
-                        )}
-                      >
-                        <Icon className="size-[20px]" strokeWidth={isActive ? 2.4 : 2} />
-                      </span>
-                      {label}
-                    </>
-                  )}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+      <AppUiProvider>
+        <div className="min-h-dvh md:grid md:grid-cols-[96px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
+          <Sidebar />
+          <div className="flex min-h-dvh min-w-0 flex-col">
+            <DemoBanner />
+            {/* Top bar: phone and tablet (desktop has the sidebar) */}
+            <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md lg:hidden">
+              <span className="md:hidden">
+                <Logo />
+              </span>
+              <span className="hidden md:block" />
+              <ChildSwitcher />
+            </header>
+            <main className="mx-auto w-full max-w-xl flex-1 px-5 pt-5 pb-28 md:max-w-3xl md:px-8 md:pb-12 lg:max-w-6xl lg:px-10 lg:pt-8">
+              <PageTransition>
+                <Outlet />
+              </PageTransition>
+            </main>
+          </div>
+          <BottomTabs />
+        </div>
+      </AppUiProvider>
     </RequireFamily>
+  );
+}
+
+function PageTransition({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  return (
+    <div key={pathname} className="animate-rise">
+      {children}
+    </div>
+  );
+}
+
+function BottomTabs() {
+  return (
+    <nav
+      aria-label="Main"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/90 backdrop-blur-md md:hidden"
+    >
+      <ul className="mx-auto grid max-w-xl grid-cols-4 px-2 pt-2">
+        {TABS.map(({ to, label, icon: Icon }) => (
+          <li key={to}>
+            <NavLink
+              to={to}
+              className={({ isActive }) =>
+                cx(
+                  'flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition active:scale-95',
+                  isActive ? 'text-neel' : 'text-ink-3 hover:text-ink-2',
+                )
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <span
+                    className={cx(
+                      'grid h-8 w-14 place-items-center rounded-full transition',
+                      isActive && 'bg-neel-soft',
+                    )}
+                  >
+                    <Icon className="size-[20px]" strokeWidth={isActive ? 2.4 : 2} />
+                  </span>
+                  {label}
+                </>
+              )}
+            </NavLink>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function Sidebar() {
+  const { sosUnlocked, calmUnlocked, openSos, openCalm } = useAppUi();
+  const { profile, account } = useFamily();
+  return (
+    <aside className="sticky top-0 hidden h-dvh flex-col border-r border-line/70 bg-paper-2/50 md:flex">
+      <div className="flex h-20 items-center justify-center px-5 lg:justify-start">
+        <Link to="/today" aria-label="PlayGrow home">
+          <span className="lg:hidden">
+            <Logo withWord={false} />
+          </span>
+          <span className="hidden lg:inline">
+            <Logo />
+          </span>
+        </Link>
+      </div>
+
+      <nav aria-label="Main" className="px-3">
+        <ul className="space-y-1">
+          {TABS.map(({ to, label, icon: Icon }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                className={({ isActive }) =>
+                  cx(
+                    'group flex flex-col items-center gap-1 rounded-2xl px-2 py-2.5 text-[11px] font-semibold transition lg:flex-row lg:gap-3 lg:px-4 lg:text-[15px]',
+                    isActive ? 'bg-neel text-on-neel shadow-lift' : 'text-ink-2 hover:bg-card',
+                  )
+                }
+              >
+                <Icon className="size-5 shrink-0" />
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="mt-6 hidden px-3 lg:block">
+        <p className="mb-2 px-4 text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">Children</p>
+        <SidebarChildren />
+      </div>
+
+      {sosUnlocked || calmUnlocked ? (
+        <div className="mt-6 space-y-2 px-3">
+          <p className="mb-2 hidden px-4 text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase lg:block">
+            Right now
+          </p>
+          {sosUnlocked ? (
+            <SideAction
+              icon={<LifeBuoy className="size-5" />}
+              label="Busy Parent SOS"
+              tone="terra"
+              onClick={openSos}
+            />
+          ) : null}
+          {calmUnlocked ? (
+            <SideAction
+              icon={<Wind className="size-5" />}
+              label="Calm Corner"
+              tone="neel"
+              onClick={openCalm}
+            />
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="mt-auto border-t border-line/70 p-3">
+        <Link
+          to="/family"
+          className="flex items-center justify-center gap-3 rounded-2xl p-2 hover:bg-card lg:justify-start lg:px-3"
+          title={account?.email}
+        >
+          <span className="grid size-9 shrink-0 place-items-center rounded-full bg-neel text-sm font-semibold text-on-neel">
+            {(profile?.displayName ?? 'P').slice(0, 1).toUpperCase()}
+          </span>
+          <span className="hidden min-w-0 lg:block">
+            <span className="block truncate text-sm font-semibold">{profile?.displayName}</span>
+            <span className="block truncate text-xs text-ink-3">{account?.email}</span>
+          </span>
+        </Link>
+      </div>
+    </aside>
+  );
+}
+
+function SidebarChildren() {
+  const { children: kids, activeChildId, setActiveChildId, plays, today } = useFamily();
+  return (
+    <ul className="space-y-1">
+      {kids.map((k) => {
+        const s = journeyState(
+          plays.filter((p) => p.childId === k.id),
+          today,
+        );
+        const active = k.id === activeChildId;
+        return (
+          <li key={k.id}>
+            <button
+              type="button"
+              onClick={() => setActiveChildId(k.id)}
+              aria-pressed={active}
+              className={cx(
+                'flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left transition',
+                active ? 'bg-card shadow-card ring-1 ring-neel/30' : 'hover:bg-card',
+              )}
+            >
+              <ChildAvatar child={k} size="sm" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-semibold">{k.nickname}</span>
+                <span className="block truncate text-xs text-ink-3">
+                  {s.complete
+                    ? '20 days done 🎉'
+                    : s.playedToday
+                      ? 'Played today ✓'
+                      : `Day ${s.nextDay} ready · ${getBand(k.band).band.name}`}
+                </span>
+              </span>
+              <span className="text-[11px] font-semibold text-ink-3 tabular-nums">{s.done}/20</span>
+            </button>
+          </li>
+        );
+      })}
+      <li>
+        <Link
+          to="/family"
+          className="flex items-center gap-3 rounded-2xl px-3 py-2 text-sm font-semibold text-ink-3 hover:bg-card hover:text-ink"
+        >
+          <span className="grid size-8 place-items-center rounded-full border border-dashed border-line">
+            <Plus className="size-4" />
+          </span>
+          Add a child
+        </Link>
+      </li>
+    </ul>
+  );
+}
+
+function SideAction({
+  icon,
+  label,
+  tone,
+  onClick,
+}: {
+  icon: ReactNode;
+  label: string;
+  tone: 'terra' | 'neel';
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      title={label}
+      className="flex w-full flex-col items-center gap-1 rounded-2xl px-2 py-2.5 text-[11px] font-semibold text-ink-2 transition hover:bg-card lg:flex-row lg:gap-3 lg:px-4 lg:text-[15px]"
+    >
+      <span
+        className={cx(
+          'grid size-8 shrink-0 place-items-center rounded-xl',
+          tone === 'terra' ? 'bg-terra-soft text-terra' : 'bg-neel-soft text-neel',
+        )}
+      >
+        {icon}
+      </span>
+      <span className="text-center lg:text-left">{label}</span>
+    </button>
   );
 }

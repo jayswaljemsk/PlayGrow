@@ -1,6 +1,6 @@
 // PlayGrow service worker: keeps the app and today's game working on patchy
 // connections. Hand-written (no build plugin) so caching rules stay obvious.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const SHELL = `playgrow-shell-${VERSION}`;
 const ASSETS = `playgrow-assets-${VERSION}`;
 const AUDIO = `playgrow-audio-${VERSION}`;

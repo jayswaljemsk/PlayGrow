@@ -28,8 +28,8 @@ export function Moments() {
       </PageHeader>
 
       {state.complete ? (
-        <Card className="mb-5 overflow-hidden">
-          <div className="bg-print relative bg-neel p-6 text-on-neel">
+        <Card className="mb-6 overflow-hidden">
+          <div className="bg-print relative bg-neel p-6 text-on-neel md:p-10">
             <Award className="size-9 text-haldi" />
             <p className="mt-4 text-xs font-semibold tracking-[0.2em] uppercase opacity-80">PlayGrow</p>
             <h2 className="mt-1 text-[34px] leading-tight font-semibold">20 days of play together</h2>
@@ -44,7 +44,7 @@ export function Moments() {
         </Card>
       ) : null}
 
-      <div className="mb-5 grid grid-cols-2 gap-3">
+      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-3">
         <Card className="p-4">
           <p className="font-display text-4xl font-semibold text-neel">{plays.length}</p>
           <p className="text-sm text-ink-2">days of play together</p>
@@ -54,6 +54,12 @@ export function Moments() {
             {plays.filter((p) => p.enjoyment === 'happy').length}
           </p>
           <p className="text-sm text-ink-2">games {child.nickname} loved</p>
+        </Card>
+        <Card className="col-span-2 p-4 md:col-span-1">
+          <p className="font-display text-4xl font-semibold text-leaf">{people.length}</p>
+          <p className="text-sm text-ink-2">
+            {people.length ? `played: ${people.map((p) => WHO[p]).join(', ')}` : 'family members played'}
+          </p>
         </Card>
       </div>
 
@@ -66,7 +72,7 @@ export function Moments() {
           back together like a story.
         </Card>
       ) : (
-        <ul className="space-y-3">
+        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {[...withNotes].reverse().map((p) => {
             const g = getGame(child.band, p.day);
             return (

@@ -1,5 +1,6 @@
 import { Headphones, Pause, Play as PlayIcon, Wind } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useFamily } from '../app/family';
 import { getBand, SOS_SAFETY, SOS_STARTERS } from '../content';
 import type { BandId, Game } from '../content/types';
@@ -274,7 +275,8 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
 
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
   const ss = String(elapsed % 60).padStart(2, '0');
-  return (
+  // Portal to <body>: the animated page wrapper would otherwise trap a fixed overlay.
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex flex-col items-center justify-between bg-black px-6 py-12 text-[#e9e3d6]"
       role="dialog"
@@ -313,6 +315,7 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
         />
         <span className="relative">Press and hold to come back</span>
       </button>
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -74,3 +74,14 @@ export const SOS_STARTERS: SosStarter[] = [
 ];
 export const SOS_SAFETY =
   'Keep your child in sight. No small items for under-3s. No water play while you’re busy.';
+
+/**
+ * Emoji for a game's artwork. Flag emojis (e.g. 🇮🇳 on Family Days) show as
+ * plain letters on Windows, so they are replaced with a family emoji.
+ */
+export function gameEmoji(game: Pick<Game, 'emoji'>): string {
+  const e = game.emoji?.trim();
+  if (!e || /^[A-Za-z]/.test(e)) return '✨';
+  if (/^[\u{1F1E6}-\u{1F1FF}]{2}$/u.test(e)) return '👨‍👩‍👧';
+  return e;
+}
