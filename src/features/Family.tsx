@@ -13,6 +13,7 @@ export function Family() {
   const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
   const [reminder, setReminder] = useState(profile?.reminderTime ?? '18:30');
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Child | null>(null);
@@ -21,11 +22,14 @@ export function Family() {
 
   async function saveProfile() {
     setBusy(true);
+    setSaveError(null);
     try {
       await store.updateProfile({ displayName: name, language, reminderTime: reminder });
       await refresh();
       setSaved(true);
       setTimeout(() => setSaved(false), 2500);
+    } catch (err) {
+      setSaveError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -134,6 +138,7 @@ export function Family() {
               />
             )}
           </Field>
+          {saveError ? <Notice tone="warn">{saveError}</Notice> : null}
           <Button onClick={saveProfile} busy={busy} disabled={!name.trim()}>
             {saved ? 'Saved ✓' : 'Save'}
           </Button>

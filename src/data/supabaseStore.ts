@@ -149,6 +149,14 @@ export function createSupabaseStore(): Store {
         .update(row)
         .eq('id', await uid());
       friendly(error);
+      // Keep the login account's name in step, so Supabase → Authentication →
+      // Users shows the same name the parent sees in the app.
+      if (patch.displayName !== undefined) {
+        const { error: authError } = await sb.auth.updateUser({
+          data: { display_name: patch.displayName.trim() },
+        });
+        friendly(authError);
+      }
     },
     async hasConsented() {
       const { count, error } = await sb.from('consents').select('id', { count: 'exact', head: true });
