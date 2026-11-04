@@ -6,8 +6,10 @@
 2. Apply the schema: SQL Editor → paste `supabase/migrations/20261104000000_init.sql` → Run. (Or `supabase link` + `supabase db push` with the Supabase CLI.)
 3. Authentication → Providers → Email:
    - Confirm email: **on**
-   - Minimum password length: **10**
-   - Leaked password protection: **on**
+   - Minimum password length: **8** (must match `MIN_PASSWORD` in `src/features/Auth.tsx`)
+   - Password requirements: leave empty (length matters more than symbols)
+   - Secure email change: on · Secure password change: on · Require current password: off
+   - Leaked password protection: on if your plan has it (Pro plan and above)
 4. Authentication → URL configuration: set Site URL to your domain and add `https://<your-domain>/welcome` and `https://<your-domain>/family` as redirect URLs.
 5. Authentication → SMTP: connect a real email sender (e.g. Resend, Amazon SES or Zoho). Supabase's built-in sender is limited to a few emails per hour and is not for real users.
 6. Make yourself a founder (for `/admin`): sign up in the app, then run

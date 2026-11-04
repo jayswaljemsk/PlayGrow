@@ -68,7 +68,7 @@ function friendly(error: { message: string } | null): never | void {
   if (/Email not confirmed/i.test(m))
     throw new UserFacingError('Please confirm your email first. Check your inbox.');
   if (/password/i.test(m) && /characters|weak|short/i.test(m)) {
-    throw new UserFacingError('Please choose a stronger password (at least 10 characters).');
+    throw new UserFacingError('Please choose a stronger password (at least 8 characters).');
   }
   if (/rate limit|too many/i.test(m))
     throw new UserFacingError('Too many tries. Please wait a minute and try again.');
