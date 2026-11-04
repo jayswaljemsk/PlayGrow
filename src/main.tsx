@@ -1,4 +1,6 @@
 import './styles.css';
+// Listen for the browser's one-time install prompt from the very first load.
+import './lib/install';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import type React from 'react';
 import { StrictMode } from 'react';

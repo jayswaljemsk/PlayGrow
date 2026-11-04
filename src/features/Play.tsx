@@ -12,16 +12,17 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
+import { AreaArt } from '../components/AreaArt';
 import { Checklist, splitItems } from '../components/Checklist';
 import { shortName } from '../components/ChildSwitcher';
 import { PhoneDown, VoiceNote } from '../components/Helpers';
 import { AreaChip, Button, Card, cx, EvidenceStars, evidenceText, Md, Notice, Sheet } from '../components/ui';
-import { gameEmoji, getBand, getGame, getMicroLesson } from '../content';
+import { getBand, getGame, getMicroLesson, personalizeGame } from '../content';
 import type { BandInfo, Game } from '../content/types';
 import { type Enjoyment, type LevelFit, type Play as PlayRow, UserFacingError, type Who } from '../data';
 import { dayStatus } from '../domain/journey';
@@ -34,7 +35,14 @@ export function Play() {
   const child = kids.find((c) => c.id === childId);
   const { state, plays } = useChildJourney(child);
   const day = Number(dayParam);
-  const game = child ? getGame(child.band, day) : undefined;
+  const rawGame = child ? getGame(child.band, day) : undefined;
+  const childName = child ? shortName(child.nickname) : '';
+  // Swap the scripts' [Name] placeholder for the child's name (memoised so the
+  // "game viewed" event below fires once per game, not on every render).
+  const game = useMemo(
+    () => (rawGame ? personalizeGame(rawGame, childName) : undefined),
+    [rawGame, childName],
+  );
   const [phoneDown, setPhoneDown] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
   const [stepsOpen, setStepsOpen] = useState(false);
@@ -322,16 +330,9 @@ function Header({
   isReplay: boolean;
   showChild: boolean;
 }) {
-  const emoji = gameEmoji(game);
   return (
     <header className="flex items-start gap-5">
-      <span
-        aria-hidden
-        className="hidden size-24 shrink-0 place-items-center rounded-[1.75rem] text-5xl shadow-card md:grid"
-        style={{ background: `color-mix(in srgb, var(--color-area-${game.area}) 16%, var(--pg-card))` }}
-      >
-        {emoji}
-      </span>
+      <AreaArt area={game.area} className="hidden size-28 shrink-0 rounded-[1.75rem] shadow-card md:block" />
       <div className="min-w-0 flex-1 space-y-3">
         <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
           {showChild ? `${child} · ` : ''}Day {game.day}

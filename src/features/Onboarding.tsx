@@ -1,8 +1,9 @@
-import { Check, Plus, Trash2 } from 'lucide-react';
+import { ArrowRight, Check, Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { useFamily } from '../app/family';
 import { DemoBanner, FullPageSpinner } from '../app/Shell';
+import { ChildAvatar } from '../components/ChildSwitcher';
 import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components/ui';
 import { getBand } from '../content';
 import { type Language, UserFacingError } from '../data';
@@ -31,17 +32,22 @@ function OnboardingSteps({ alreadySetUp, consented }: { alreadySetUp: boolean; c
       <DemoBanner />
       <div className="mx-auto max-w-md px-5 py-6">
         <Logo />
-        <ol className="mt-8 mb-6 flex gap-2" aria-label="Setup progress">
-          {['consent', 'child'].map((s, i) => (
-            <li
-              key={s}
-              className={cx(
-                'h-1.5 flex-1 rounded-full',
-                step === s || (step === 'child' && i === 0) ? 'bg-neel' : 'bg-line',
-              )}
-            />
-          ))}
-        </ol>
+        <div className="mt-8 mb-6">
+          <p className="mb-2 text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
+            Step {step === 'consent' ? 1 : 2} of 2 · {step === 'consent' ? 'Your consent' : 'Your children'}
+          </p>
+          <ol className="flex gap-2" aria-hidden>
+            {['consent', 'child'].map((s, i) => (
+              <li
+                key={s}
+                className={cx(
+                  'h-1.5 flex-1 rounded-full transition-colors',
+                  step === s || (step === 'child' && i === 0) ? 'bg-neel' : 'bg-line',
+                )}
+              />
+            ))}
+          </ol>
+        </div>
         {step === 'consent' ? <ConsentStep /> : <ChildStep />}
       </div>
     </div>
@@ -52,7 +58,7 @@ function ConsentStep() {
   const { store, profile, refresh } = useFamily();
   const [adult, setAdult] = useState(false);
   const [guardian, setGuardian] = useState(false);
-  const [research, setResearch] = useState(true);
+  const [research, setResearch] = useState(false);
   const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -327,28 +333,43 @@ function ChildStep() {
   const { children: kids, store, refresh } = useFamily();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
+  const [addingAnother, setAddingAnother] = useState(false);
+  const hasKids = kids.length > 0;
+
+  async function start() {
+    setBusy(true);
+    store.track('onboarding_completed', { children: kids.length });
+    await refresh();
+    navigate('/today', { replace: true });
+  }
+
   return (
     <div className="animate-rise space-y-5">
       <div>
-        <h1 className="text-[34px] leading-tight font-semibold">Who will you play with?</h1>
+        <h1 className="text-[34px] leading-tight font-semibold">
+          {hasKids ? 'All set!' : 'Who will you play with?'}
+        </h1>
         <p className="mt-2 text-ink-2">
-          Add each child aged 2–5. Siblings get the same game at their own level.
+          {hasKids
+            ? 'Your first game is ready. You can add a brother or sister now or any time later.'
+            : 'Add each child aged 2–5. Siblings get the same game at their own level.'}
         </p>
       </div>
-      {kids.length > 0 ? (
+      {hasKids ? (
         <ul className="space-y-2">
           {kids.map((c) => (
-            <li
-              key={c.id}
-              className="flex items-center justify-between rounded-2xl bg-card px-4 py-3 shadow-card"
-            >
-              <span className="font-semibold">
-                {c.nickname} <span className="font-normal text-ink-3">· {getBand(c.band).band.name}</span>
+            <li key={c.id} className="flex items-center gap-3 rounded-2xl bg-card px-4 py-3 shadow-card">
+              <ChildAvatar child={c} size="sm" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate font-semibold">{c.nickname}</span>
+                <span className="block truncate text-sm text-ink-3">
+                  Age {Math.floor(getBand(c.band).band.months[0] / 12)} · {getBand(c.band).band.name}
+                </span>
               </span>
               <button
                 type="button"
                 aria-label={`Remove ${c.nickname}`}
-                className="rounded-full p-2 text-ink-3 hover:bg-paper-2"
+                className="grid size-10 place-items-center rounded-full text-ink-3 hover:bg-paper-2"
                 onClick={async () => {
                   await store.removeChild(c.id);
                   await refresh();
@@ -360,24 +381,30 @@ function ChildStep() {
           ))}
         </ul>
       ) : null}
-      <Card className="p-5">
-        <ChildForm submitLabel={kids.length ? 'Add another child' : 'Add child'} />
-      </Card>
-      {kids.length > 0 ? (
-        <Button
-          variant="haldi"
-          size="lg"
-          busy={busy}
-          onClick={async () => {
-            setBusy(true);
-            store.track('onboarding_completed', { children: kids.length });
-            await refresh();
-            navigate('/today', { replace: true });
-          }}
-        >
-          Start Day 1
+
+      {hasKids ? (
+        <Button size="lg" busy={busy} onClick={start}>
+          Start Day 1 <ArrowRight className="size-5" />
         </Button>
       ) : null}
+
+      {!hasKids || addingAnother ? (
+        <Card className="p-5">
+          {hasKids ? <p className="mb-4 font-semibold">Add a brother or sister</p> : null}
+          <ChildForm
+            submitLabel={hasKids ? 'Add child' : 'Add child'}
+            onDone={() => setAddingAnother(false)}
+          />
+        </Card>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setAddingAnother(true)}
+          className="flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-neel hover:bg-neel-soft"
+        >
+          <Plus className="size-4" /> Add a brother or sister
+        </button>
+      )}
     </div>
   );
 }

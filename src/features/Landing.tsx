@@ -14,6 +14,7 @@ import {
 import { Link } from 'react-router';
 import { useFamily } from '../app/family';
 import { DemoBanner } from '../app/Shell';
+import { AreaArt } from '../components/AreaArt';
 import { AreaChip, Card, EvidenceStars, evidenceText, LinkButton, Logo } from '../components/ui';
 import { AREA_INFO } from '../content/areas';
 import { AREAS } from '../content/types';
@@ -180,10 +181,13 @@ export function Landing() {
         </p>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {AREAS.map((a) => (
-            <div key={a} className="rounded-3xl border border-line bg-card p-5">
-              <AreaChip area={a} />
-              <p className="mt-3 text-sm text-ink-3 italic">{AREA_INFO[a].hindi}</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{AREA_INFO[a].blurb}</p>
+            <div key={a} className="overflow-hidden rounded-3xl border border-line bg-card">
+              <AreaArt area={a} className="h-28" />
+              <div className="p-5">
+                <AreaChip area={a} />
+                <p className="mt-3 text-sm text-ink-3 italic">{AREA_INFO[a].hindi}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{AREA_INFO[a].blurb}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -268,31 +272,34 @@ function SampleGameCard() {
     <div className="relative mx-auto w-full max-w-sm">
       <div className="absolute -top-4 -right-3 size-24 rounded-full bg-haldi/60 blur-2xl" aria-hidden />
       <div className="absolute -bottom-6 -left-4 size-28 rounded-full bg-terra/30 blur-2xl" aria-hidden />
-      <Card className="relative rotate-[1.5deg] p-6">
-        <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
-            Day 5 · Age 3–4
-          </span>
-          <EvidenceStars level={1} />
-        </div>
-        <h3 className="mt-3 text-3xl font-semibold">Katori Shuffle</h3>
-        <p className="text-ink-3 italic">Katori Ka Jaadu</p>
-        <div className="mt-4 flex flex-wrap gap-2">
-          <AreaChip area="think" />
-          <span className="rounded-full bg-paper-2 px-2.5 py-1 text-xs font-semibold text-ink-2">
-            5–8 min
-          </span>
-        </div>
-        <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
-          Hide a toy under one katori while your child watches. Shuffle slowly… where did it go?
-        </p>
-        <div className="mt-5 flex items-center gap-3 rounded-2xl bg-neel-soft px-4 py-3">
-          <span className="grid size-9 place-items-center rounded-full bg-neel text-on-neel">
-            <Headphones className="size-4" />
-          </span>
-          <div className="text-sm">
-            <p className="font-semibold">Voice note · 40 sec</p>
-            <p className="text-ink-3">Hinglish · English</p>
+      <Card className="relative rotate-[1.5deg] overflow-hidden">
+        <AreaArt area="think" className="h-36" />
+        <div className="p-6">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
+              Day 5 · Age 3–4
+            </span>
+            <EvidenceStars level={1} />
+          </div>
+          <h3 className="mt-3 text-3xl font-semibold">Katori Shuffle</h3>
+          <p className="text-ink-3 italic">Katori Ka Jaadu</p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <AreaChip area="think" />
+            <span className="rounded-full bg-paper-2 px-2.5 py-1 text-xs font-semibold text-ink-2">
+              5–8 min
+            </span>
+          </div>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
+            Hide a toy under one katori while your child watches. Shuffle slowly… where did it go?
+          </p>
+          <div className="mt-5 flex items-center gap-3 rounded-2xl bg-neel-soft px-4 py-3">
+            <span className="grid size-9 place-items-center rounded-full bg-neel text-on-neel">
+              <Headphones className="size-4" />
+            </span>
+            <div className="text-sm">
+              <p className="font-semibold">Voice note · 40 sec</p>
+              <p className="text-ink-3">Hinglish · English</p>
+            </div>
           </div>
         </div>
       </Card>

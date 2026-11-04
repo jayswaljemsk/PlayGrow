@@ -15,7 +15,18 @@
     <link rel="manifest" href="/manifest.webmanifest" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <!-- Shown until the app loads (replaced by React). No inline styles: CSP. -->
+      <div class="grid min-h-dvh place-items-center bg-paper">
+        <svg viewBox="0 0 64 64" class="animate-breathe-soft size-16" aria-label="PlayGrow is loading" role="img">
+          <rect width="64" height="64" rx="18" fill="#31409a" />
+          <path d="M32 50V31" stroke="#f2b33d" stroke-width="5" stroke-linecap="round" />
+          <path d="M32 33c0-9 6-15 15-15 0 9-6 15-15 15Z" fill="#f2b33d" />
+          <path d="M32 37c0-7-5-12-12-12 0 7 5 12 12 12Z" fill="#fdf0d2" />
+          <circle cx="32" cy="52" r="3" fill="#f2b33d" />
+        </svg>
+      </div>
+    </div>
     <noscript>PlayGrow needs JavaScript to run.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

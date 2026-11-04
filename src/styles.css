@@ -87,35 +87,39 @@
   }
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-  -webkit-tap-highlight-color: transparent;
-}
+/* Base element styles live in Tailwind's base layer so component utilities
+   (e.g. an input's own focus ring) can override them. */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-body {
-  background: var(--pg-paper);
-  color: var(--pg-ink);
-  font-family: var(--font-sans);
-  font-feature-settings: "cv11", "ss01";
-  min-height: 100dvh;
-}
+  body {
+    background: var(--pg-paper);
+    color: var(--pg-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    min-height: 100dvh;
+  }
 
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  font-variation-settings:
-    "SOFT" 100,
-    "WONK" 0;
-  letter-spacing: -0.015em;
-}
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-variation-settings:
+      "SOFT" 100,
+      "WONK" 0;
+    letter-spacing: -0.015em;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--pg-haldi);
-  outline-offset: 2px;
-  border-radius: 0.5rem;
+  :focus-visible {
+    outline: 3px solid var(--pg-haldi);
+    outline-offset: 2px;
+    border-radius: 0.5rem;
+  }
 }
 
 /* Soft block-print dots used behind hero sections. */
@@ -230,6 +234,28 @@ h3,
 }
 @media (prefers-reduced-motion: reduce) {
   .animate-fade {
+    animation: none;
+  }
+}
+
+/* Loading screen logo: a gentle pulse. */
+@keyframes breathe-soft {
+  0%,
+  100% {
+    transform: scale(0.94);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-breathe-soft {
+  display: inline-block;
+  animation: breathe-soft 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-breathe-soft {
     animation: none;
   }
 }

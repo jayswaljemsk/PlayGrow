@@ -8,10 +8,18 @@ import { journeyState } from '../domain/journey';
 import { useFamily } from './family';
 import { AppUiProvider, useAppUi } from './ui';
 
+/** Branded loading screen shown while the app or a screen loads. */
 export function FullPageSpinner() {
   return (
-    <div className="grid min-h-dvh place-items-center text-neel">
-      <Spinner className="size-7" />
+    <div className="grid min-h-dvh place-items-center bg-paper" role="status" aria-live="polite">
+      <div className="flex flex-col items-center gap-5">
+        <span className="animate-breathe-soft">
+          <Logo withWord={false} className="[&_svg]:size-16" />
+        </span>
+        <div className="flex items-center gap-2 text-sm font-medium text-ink-3">
+          <Spinner className="size-4 text-neel" /> Getting today’s game ready…
+        </div>
+      </div>
     </div>
   );
 }

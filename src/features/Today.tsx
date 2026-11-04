@@ -15,11 +15,12 @@ import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
+import { AreaArt } from '../components/AreaArt';
 import { Checklist, splitItems } from '../components/Checklist';
 import { ChildAvatar, shortName } from '../components/ChildSwitcher';
+import { HowItWorksCard, InstallCard } from '../components/TodayExtras';
 import { AreaChip, Button, Card, cx, EvidenceStars, LinkButton, Md, Notice, Sheet } from '../components/ui';
-import { gameEmoji, getBand, getGame, getMicroLesson, keepAsideFor } from '../content';
-import type { Game } from '../content/types';
+import { getBand, getGame, getMicroLesson, keepAsideFor, personalizeGame } from '../content';
 import { type Child, type SkipReason, UserFacingError } from '../data';
 import { dayStatus, type JourneyState, PILOT_DAYS } from '../domain/journey';
 
@@ -50,6 +51,8 @@ export function Today() {
 
         <TodayHero key={active.id} child={active} />
 
+        <FirstDayGuide child={active} />
+
         {siblings.length ? (
           <section aria-label="Also today">
             <h2 className="mb-2 text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">Also today</h2>
@@ -75,6 +78,7 @@ function SidePanel({ child }: { child: Child }) {
   return (
     <>
       <WeekCard child={child} />
+      <InstallCard />
       {sosUnlocked || calmUnlocked ? (
         // On tablet and desktop these also live in the sidebar.
         <div className="grid grid-cols-2 gap-3 md:hidden">
@@ -105,22 +109,6 @@ function SidePanel({ child }: { child: Child }) {
 
 /* ------------------------------------------------------------ Hero card */
 
-function GameArt({ game, className }: { game: Game; className?: string }) {
-  const emoji = gameEmoji(game);
-  return (
-    <div
-      className={cx('bg-print relative grid place-items-center overflow-hidden', className)}
-      style={{
-        background: `radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--color-area-${game.area}) 30%, transparent), transparent 60%), color-mix(in srgb, var(--color-area-${game.area}) 14%, var(--pg-card))`,
-      }}
-      aria-hidden
-    >
-      <span className="absolute -right-6 -bottom-8 size-32 rounded-full bg-haldi/25 blur-2xl" />
-      <span className="relative text-7xl drop-shadow-sm md:text-8xl">{emoji}</span>
-    </div>
-  );
-}
-
 function TodayHero({ child }: { child: Child }) {
   const { state, plays } = useChildJourney(child);
   const [skipOpen, setSkipOpen] = useState(false);
@@ -147,7 +135,8 @@ function TodayHero({ child }: { child: Child }) {
   const day = state.nextDay ?? PILOT_DAYS;
   const doneToday = state.playedToday;
   const shownDay = doneToday ? state.done : day;
-  const game = getGame(child.band, shownDay);
+  const rawGame = getGame(child.band, shownDay);
+  const game = rawGame ? personalizeGame(rawGame, shortName(child.nickname)) : undefined;
   if (!game) return null;
   const nextGame = doneToday ? getGame(child.band, day) : undefined;
 
@@ -157,9 +146,9 @@ function TodayHero({ child }: { child: Child }) {
         as="article"
         className="overflow-hidden md:grid md:grid-cols-[220px_minmax(0,1fr)] lg:grid-cols-[260px_minmax(0,1fr)]"
       >
-        <GameArt game={game} className="h-36 md:h-auto" />
+        <AreaArt area={game.area} className="h-28 md:h-auto md:min-h-64" />
         <div className="flex min-w-0 flex-col">
-          <div className="space-y-4 p-5 md:p-7">
+          <div className="space-y-3.5 p-5 md:space-y-4 md:p-7">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
                 {shortName(child.nickname)} · Day {shownDay} of {PILOT_DAYS}
@@ -193,7 +182,8 @@ function TodayHero({ child }: { child: Child }) {
                 <Clock className="size-3.5" /> {game.duration}
               </span>
             </div>
-            <p className="text-[15px] leading-relaxed text-ink-2 md:text-base">
+            {/* Two lines on phones keep "Let's play" above the fold; full text on larger screens. */}
+            <p className="line-clamp-2 text-[15px] leading-relaxed text-ink-2 md:line-clamp-none md:text-base">
               <Md text={game.why} />
             </p>
             <p className="text-sm text-ink-3">
@@ -547,4 +537,11 @@ function SkipSheet({
       )}
     </Sheet>
   );
+}
+
+/** Shown until the first game is played (and hidden once dismissed). */
+function FirstDayGuide({ child }: { child: Child }) {
+  const { state } = useChildJourney(child);
+  if (state.done > 0 || state.playedToday) return null;
+  return <HowItWorksCard />;
 }

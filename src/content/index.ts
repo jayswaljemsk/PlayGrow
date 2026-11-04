@@ -85,3 +85,18 @@ export function gameEmoji(game: Pick<Game, 'emoji'>): string {
   if (/^[\u{1F1E6}-\u{1F1FF}]{2}$/u.test(e)) return '👨‍👩‍👧';
   return e;
 }
+
+/**
+ * Scripts write [Name] where the parent should say the child's name.
+ * Returns a copy of the game with every [Name] replaced.
+ */
+export function personalizeGame(game: Game, name: string): Game {
+  const swap = (v: unknown): unknown => {
+    if (typeof v === 'string') return v.replace(/\[name\]/gi, name);
+    if (Array.isArray(v)) return v.map(swap);
+    if (v && typeof v === 'object')
+      return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, swap(x)]));
+    return v;
+  };
+  return swap(game) as Game;
+}

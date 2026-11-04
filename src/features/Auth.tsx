@@ -1,3 +1,4 @@
+import { Eye, EyeOff } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { useFamily } from '../app/family';
@@ -17,6 +18,7 @@ export function Auth() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
 
   if (account) return <Navigate to="/today" replace />;
 
@@ -130,16 +132,27 @@ export function Auth() {
               }
             >
               {(id) => (
-                <input
-                  id={id}
-                  className={inputClass}
-                  type="password"
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  required
-                  minLength={mode === 'signup' ? MIN_PASSWORD : undefined}
-                  value={form.password}
-                  onChange={set('password')}
-                />
+                <div className="relative">
+                  <input
+                    id={id}
+                    className={`${inputClass} pr-12`}
+                    type={showPassword ? 'text' : 'password'}
+                    autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                    required
+                    minLength={mode === 'signup' ? MIN_PASSWORD : undefined}
+                    value={form.password}
+                    onChange={set('password')}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute inset-y-0 right-1 grid w-11 place-items-center rounded-xl text-ink-3 hover:text-ink"
+                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPassword}
+                  >
+                    {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+                  </button>
+                </div>
               )}
             </Field>
             {error ? <Notice tone="warn">{error}</Notice> : null}

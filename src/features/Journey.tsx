@@ -2,9 +2,10 @@ import { ArrowRight, Check, Clock, Lock, Sun } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
+import { AreaArt } from '../components/AreaArt';
 import { shortName } from '../components/ChildSwitcher';
 import { AreaChip, cx, EvidenceStars, LinkButton, Md, PageHeader, Sheet } from '../components/ui';
-import { AREA_INFO, gameEmoji, getBand } from '../content';
+import { AREA_INFO, getBand } from '../content';
 import { AREAS, type Game } from '../content/types';
 import type { Child, Play } from '../data';
 import { type DayStatus, dayStatus } from '../domain/journey';
@@ -170,7 +171,6 @@ function AreasExplored({ games, done }: { games: Game[]; done: number }) {
 
 function DayTile({ game, status, onOpen }: { game: Game; status: DayStatus; onOpen: () => void }) {
   const open = status === 'done' || status === 'today';
-  const emoji = gameEmoji(game);
   return (
     <button
       type="button"
@@ -185,16 +185,12 @@ function DayTile({ game, status, onOpen }: { game: Game; status: DayStatus; onOp
         status === 'today' && 'ring-2 ring-haldi',
       )}
     >
-      <span
-        className="relative grid h-20 place-items-center text-4xl"
-        style={
-          status === 'locked'
-            ? undefined
-            : { background: `color-mix(in srgb, var(--color-area-${game.area}) 14%, var(--pg-card))` }
-        }
-        aria-hidden
-      >
-        {status === 'locked' ? <Lock className="size-5 text-ink-3" /> : emoji}
+      <span className="relative grid h-20 place-items-center" aria-hidden>
+        {status === 'locked' ? (
+          <Lock className="size-5 text-ink-3" />
+        ) : (
+          <AreaArt area={game.area} className="absolute inset-0" />
+        )}
         <span
           className={cx(
             'absolute top-2 left-2 grid size-7 place-items-center rounded-full text-[11px] font-bold',
