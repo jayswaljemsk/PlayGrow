@@ -41,9 +41,8 @@ beforeAll(async () => {
       $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema public, auth to anon, authenticated;
     grant execute on function auth.uid() to anon, authenticated;
-    -- Supabase grants table privileges to these roles by default; RLS does the rest.
-    alter default privileges in schema public grant all on tables to anon, authenticated;
-    alter default privileges in schema public grant all on sequences to anon, authenticated;
+    -- No default table grants: this mirrors a project with "Automatically expose
+    -- new tables" turned off, so the migration's own grants must be enough.
   `);
   const sql = readFileSync(join(import.meta.dirname, 'migrations', '20261104000000_init.sql'), 'utf8');
   await db.exec(sql);
@@ -147,8 +146,9 @@ describe('database security rules', () => {
     await expect(
       as(A, `insert into events (user_id, name) values ($1, 'child_location')`, [A]),
     ).rejects.toThrow();
-    // Parents can write events but never read them back (no read policy → no rows).
-    expect(await as(A, 'select * from events')).toEqual([]);
+    // Parents can write events but never read them back.
+    await expect(as(A, 'select * from events')).rejects.toThrow(/permission denied/);
+    await expect(as(A, 'select * from admins')).rejects.toThrow(/permission denied/);
   });
 
   it('deletes everything when a parent deletes the account', async () => {

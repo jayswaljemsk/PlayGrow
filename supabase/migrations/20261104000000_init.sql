@@ -152,15 +152,25 @@ create policy "own skips: add" on public.skips for insert to authenticated
 
 create policy "own events: add" on public.events for insert to authenticated with check (user_id = auth.uid());
 
+-- Explicit privileges. Works whether or not the project "automatically exposes
+-- new tables": first remove everything, then grant exactly what the app uses.
+-- Row-level security (above) then limits each grant to the family's own rows.
 -- Column-level limits: parents may only edit feedback on a play, and may only
 -- rename a child (changing birth date/band goes through a fresh profile).
-revoke update on public.plays from authenticated;
-grant update (who, enjoyment, level_fit, note) on public.plays to authenticated;
-revoke update on public.children from authenticated;
-grant update (nickname) on public.children to authenticated;
-revoke update on public.profiles from authenticated;
+grant usage on schema public to authenticated;
+revoke all on public.profiles, public.consents, public.children, public.plays,
+  public.skips, public.events, public.admins from anon, authenticated;
+
+grant select on public.profiles to authenticated;
 grant update (display_name, language, reminder_time, updated_at) on public.profiles to authenticated;
-revoke update, delete on public.consents from authenticated;
+grant select, insert on public.consents to authenticated;
+grant select, insert, delete on public.children to authenticated;
+grant update (nickname) on public.children to authenticated;
+grant select, insert on public.plays to authenticated;
+grant update (who, enjoyment, level_fit, note) on public.plays to authenticated;
+grant select, insert on public.skips to authenticated;
+grant insert on public.events to authenticated;
+-- public.admins: no direct access at all; only pilot_summary() reads it.
 
 -- ---------------------------------------------------------------------------
 -- Pilot rules enforced in the database (the app enforces them too).
