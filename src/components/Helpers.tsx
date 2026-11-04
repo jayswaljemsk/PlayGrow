@@ -5,6 +5,7 @@ import { getBand, SOS_SAFETY, SOS_STARTERS } from '../content';
 import type { BandId, Game } from '../content/types';
 import type { Language } from '../data';
 import { durationMinutes } from '../domain/journey';
+import { config } from '../lib/env';
 import { cx, Md, Notice, Sheet } from './ui';
 
 /* ------------------------------------------------------------------ SOS */
@@ -109,7 +110,7 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
   const [playing, setPlaying] = useState(false);
   const [showText, setShowText] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
-  const src = `/api/audio/${game.id}-${lang}.mp3`;
+  const src = `${config.audioBaseUrl}/${game.id}-${lang}.mp3`;
 
   useEffect(() => {
     let alive = true;

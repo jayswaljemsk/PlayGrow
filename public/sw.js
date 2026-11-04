@@ -1,6 +1,6 @@
 // PlayGrow service worker: keeps the app and today's game working on patchy
 // connections. Hand-written (no build plugin) so caching rules stay obvious.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `playgrow-shell-${VERSION}`;
 const ASSETS = `playgrow-assets-${VERSION}`;
 const AUDIO = `playgrow-audio-${VERSION}`;
@@ -27,6 +27,30 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+
+  // Voice notes (Supabase Storage public bucket, or /api/audio on R2): cache
+  // after the first full play so replays work offline. Range requests (seeking)
+  // and partial responses always go to the network.
+  const isAudio =
+    url.pathname.includes('/storage/v1/object/public/audio/') || url.pathname.startsWith('/api/audio/');
+  if (isAudio) {
+    if (req.headers.has('range')) return;
+    event.respondWith(
+      caches.match(req).then(
+        (hit) =>
+          hit ||
+          fetch(req).then((res) => {
+            if (res.ok && res.status === 200) {
+              const copy = res.clone();
+              caches.open(AUDIO).then((c) => c.put(req, copy));
+            }
+            return res;
+          }),
+      ),
+    );
+    return;
+  }
+
   // Never touch other origins (Supabase API calls go straight to the network).
   if (url.origin !== self.location.origin) return;
 
@@ -60,22 +84,5 @@ self.addEventListener('fetch', (event) => {
       ),
     );
     return;
-  }
-
-  // Voice notes: cache after first play so replays work offline.
-  if (url.pathname.startsWith('/api/audio/') && !req.headers.has('range')) {
-    event.respondWith(
-      caches.match(req).then(
-        (hit) =>
-          hit ||
-          fetch(req).then((res) => {
-            if (res.ok && res.status === 200) {
-              const copy = res.clone();
-              caches.open(AUDIO).then((c) => c.put(req, copy));
-            }
-            return res;
-          }),
-      ),
-    );
   }
 });

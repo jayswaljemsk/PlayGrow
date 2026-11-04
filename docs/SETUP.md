@@ -3,7 +3,7 @@
 ## 1. Supabase (database + login)
 
 1. Create a **new** Supabase project in the **Mumbai (ap-south-1)** region. Do not reuse the old project: its schema, policies and data belong to the retired app.
-2. Apply the schema: SQL Editor → paste `supabase/migrations/20261104000000_init.sql` → Run. (Or `supabase link` + `supabase db push` with the Supabase CLI.)
+2. Apply the schema: SQL Editor → run each file in `supabase/migrations/` in order (`…000000_init.sql`, then `…010000_audio_bucket.sql`). (Or `supabase link` + `supabase db push` with the Supabase CLI.)
 3. Authentication → Providers → Email:
    - Confirm email: **on**
    - Minimum password length: **8** (must match `MIN_PASSWORD` in `src/features/Auth.tsx`)
@@ -20,9 +20,10 @@
 
 ## 2. Cloudflare (hosting + media)
 
+A free Cloudflare account is enough; hosting needs no card. (R2 storage does need a card on file, which is why voice notes use Supabase Storage for now.)
+
 ```bash
 npx wrangler login
-npx wrangler r2 bucket create playgrow-media
 ```
 
 Create `.env.production.local` (never committed):

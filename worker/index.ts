@@ -5,7 +5,8 @@ import { Hono } from 'hono';
 import { SECURITY_HEADERS } from './headers';
 
 export interface Env {
-  MEDIA: R2Bucket;
+  /** Optional R2 bucket for voice notes; unset while audio lives in Supabase Storage. */
+  MEDIA?: R2Bucket;
   ASSETS: Fetcher;
 }
 
@@ -23,7 +24,7 @@ app.get('/api/health', (c) => c.json({ ok: true }, 200, { 'Cache-Control': 'no-s
 
 async function audio(c: { req: { param: (k: string) => string; raw: Request }; env: Env }, head: boolean) {
   const name = c.req.param('name');
-  if (!AUDIO_NAME.test(name)) return new Response('Not found', { status: 404 });
+  if (!AUDIO_NAME.test(name) || !c.env.MEDIA) return new Response('Not found', { status: 404 });
   const key = `audio/${name}`;
   if (head) {
     const meta = await c.env.MEDIA.head(key);

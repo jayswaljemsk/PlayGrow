@@ -10,7 +10,7 @@ This repository is the **20-day community pilot** build: free, no payments, 80 g
 |---|---|---|
 | App | React 19 + TypeScript + Vite, React Router, TanStack Query, Tailwind CSS 4 | Fast on low-end Android, works offline, no lock-in |
 | Hosting + API | Cloudflare Workers (static assets + a small Hono API) | Free tier, edge near India, zero-egress media |
-| Media | Cloudflare R2 (`/api/audio/*`) | Voice notes with no bandwidth bill |
+| Media | Supabase Storage, public `audio` bucket (R2 later, optional) | Voice notes; no extra account needed for the pilot |
 | Database + login | Supabase Postgres + Auth (Mumbai region) | Row-level security: one family can never read another's data |
 | Quality | Biome (lint/format), Vitest, GitHub Actions | Every push is type-checked, linted and tested |
 
@@ -51,13 +51,11 @@ The status line at the top of each band file (`DRAFT` → `REVIEW` → `APPROVED
 
 ## Voice notes
 
-Upload MP3s to the R2 bucket under `audio/`, named as in the script pack: `P-B-09-hi.mp3`, `P-B-09-en.mp3`, `ML01-hi.mp3`.
+Voice notes live in the public `audio` bucket in Supabase Storage (created by `supabase/migrations/20261104010000_audio_bucket.sql`). Upload MP3s in the Supabase dashboard (Storage → audio → Upload), named as in the script pack: `P-B-09-hi.mp3`, `P-B-09-en.mp3`, `ML01-hi.mp3`. Max 2 MB each; the recording guide targets ~300 KB.
 
-```bash
-npx wrangler r2 object put playgrow-media/audio/P-B-09-hi.mp3 --file ./P-B-09-hi.mp3 --remote
-```
+The app shows "recording coming soon" (with the readable script) until a file exists. A voice note played once is cached for offline replays.
 
-The app shows "recording coming soon" (with the readable script) until a file exists.
+Later, to cut bandwidth costs, voice notes can move to Cloudflare R2 (see the comment in `wrangler.jsonc`).
 
 ## Commands
 
