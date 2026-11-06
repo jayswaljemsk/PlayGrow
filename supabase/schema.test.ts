@@ -46,7 +46,9 @@ beforeAll(async () => {
   `);
   const sql = readFileSync(join(import.meta.dirname, 'migrations', '20261104000000_init.sql'), 'utf8');
   await db.exec(sql);
-  await db.exec(readFileSync(join(import.meta.dirname, 'migrations', '20261106000000_pilot_measurement.sql'), 'utf8'));
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261106000000_pilot_measurement.sql'), 'utf8'),
+  );
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
       ('${A}', '{"display_name":"Asha"}'), ('${B}', '{"display_name":"Binod"}');
@@ -169,9 +171,17 @@ describe('pilot measurement', () => {
   const C = '00000000-0000-0000-0000-00000000000c';
   const D = '00000000-0000-0000-0000-00000000000d';
   const consent = (u: string, research: boolean) =>
-    as(u, `insert into consents (user_id, policy_version, is_adult, is_parent_or_guardian, pilot_research) values ($1,'2026-11',true,true,${research})`, [u]);
+    as(
+      u,
+      `insert into consents (user_id, policy_version, is_adult, is_parent_or_guardian, pilot_research) values ($1,'2026-11',true,true,${research})`,
+      [u],
+    );
   const survey = (u: string, kind: string, answers: object) =>
-    as(u, `insert into surveys (user_id, kind, answers) values ($1,$2,$3)`, [u, kind, JSON.stringify(answers)]);
+    as(u, `insert into surveys (user_id, kind, answers) values ($1,$2,$3)`, [
+      u,
+      kind,
+      JSON.stringify(answers),
+    ]);
 
   beforeAll(async () => {
     await db.exec(`insert into auth.users (id) values ('${C}'), ('${D}')`);
@@ -190,11 +200,26 @@ describe('pilot measurement', () => {
 
   it('counts only research opt-ins in survey results, using the latest choice', async () => {
     await survey(C, 'endline', {
-      know_play: 4, ideas_tired: 4, enjoy_play: 5, handover_days: 3,
-      disappointed: 'very', nps: 9, instead_of_phone: 'often',
+      know_play: 4,
+      ideas_tired: 4,
+      enjoy_play: 5,
+      handover_days: 3,
+      disappointed: 'very',
+      nps: 9,
+      instead_of_phone: 'often',
     });
-    await survey(D, 'endline', { know_play: 1, ideas_tired: 1, enjoy_play: 1, handover_days: 7, disappointed: 'not', nps: 1 });
-    const [row] = await as<{ pilot_summary: { surveys: Record<string, unknown> } }>(B, 'select pilot_summary()');
+    await survey(D, 'endline', {
+      know_play: 1,
+      ideas_tired: 1,
+      enjoy_play: 1,
+      handover_days: 7,
+      disappointed: 'not',
+      nps: 1,
+    });
+    const [row] = await as<{ pilot_summary: { surveys: Record<string, unknown> } }>(
+      B,
+      'select pilot_summary()',
+    );
     const s = row?.pilot_summary.surveys;
     expect(s?.endline_total).toBe(1);
     expect(s?.very_disappointed).toBe(1);
@@ -203,14 +228,20 @@ describe('pilot measurement', () => {
 
     // C withdraws: their answers leave the results immediately.
     await consent(C, false);
-    const [after] = await as<{ pilot_summary: { surveys: Record<string, unknown> } }>(B, 'select pilot_summary()');
+    const [after] = await as<{ pilot_summary: { surveys: Record<string, unknown> } }>(
+      B,
+      'select pilot_summary()',
+    );
     expect(after?.pilot_summary.surveys.endline_total).toBe(0);
     await consent(C, true);
   });
 
   it('exports anonymously, and only for founders', async () => {
     await expect(as(D, 'select pilot_export()')).rejects.toThrow(/Not allowed/);
-    const [row] = await as<{ pilot_export: { surveys: Record<string, unknown>[] } }>(B, 'select pilot_export()');
+    const [row] = await as<{ pilot_export: { surveys: Record<string, unknown>[] } }>(
+      B,
+      'select pilot_export()',
+    );
     const text = JSON.stringify(row?.pilot_export);
     expect(row?.pilot_export.surveys.length).toBeGreaterThan(0);
     expect(text).not.toContain(C);
