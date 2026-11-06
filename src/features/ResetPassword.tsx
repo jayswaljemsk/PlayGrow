@@ -1,8 +1,8 @@
 import { Eye, EyeOff } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import { FullPageSpinner } from '../app/chrome';
 import { useFamily } from '../app/family';
-import { FullPageSpinner } from '../app/Shell';
 import { Button, Card, Field, inputClass, Logo, Notice } from '../components/ui';
 import { UserFacingError } from '../data';
 import { MIN_PASSWORD } from './Auth';

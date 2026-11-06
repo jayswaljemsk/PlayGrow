@@ -5,8 +5,8 @@ import bandD from './generated/band-d.json';
 import shared from './generated/shared.json';
 import type { BandContent, BandId, Game, MicroLesson, SharedContent } from './types';
 
-// All four bands together are small (~250 KB raw, ~60 KB gzipped) and the app
-// must work offline on low-end phones, so they ship in the bundle.
+// All four bands together are about 450 KB raw and 135 KB compressed. They load
+// after the landing page and the service worker saves them for offline use.
 const bands: Record<BandId, BandContent> = {
   A: bandA as unknown as BandContent,
   B: bandB as unknown as BandContent,

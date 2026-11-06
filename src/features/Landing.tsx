@@ -12,8 +12,8 @@ import {
   Users,
 } from 'lucide-react';
 import { Link } from 'react-router';
+import { DemoBanner } from '../app/chrome';
 import { useFamily } from '../app/family';
-import { DemoBanner } from '../app/Shell';
 import { AreaArt } from '../components/AreaArt';
 import { AreaChip, Card, EvidenceStars, evidenceText, LinkButton, Logo } from '../components/ui';
 import { AREA_INFO } from '../content/areas';

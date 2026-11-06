@@ -1,8 +1,8 @@
 import { ArrowRight, Check, Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
+import { DemoBanner, FullPageSpinner, LoadFailed } from '../app/chrome';
 import { useFamily } from '../app/family';
-import { DemoBanner, FullPageSpinner, LoadFailed } from '../app/Shell';
 import { ChildAvatar } from '../components/ChildSwitcher';
 import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components/ui';
 import { getBand } from '../content';

@@ -6,8 +6,8 @@ import type React from 'react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router';
+import { FullPageSpinner } from './app/chrome';
 import { FamilyProvider } from './app/family';
-import { AppShell, FullPageSpinner } from './app/Shell';
 import { Logo } from './components/ui';
 import { store } from './data';
 import { ErrorPage } from './features/ErrorPage';
@@ -21,6 +21,7 @@ const app = {
   auth: lazy(() => import('./features/Auth').then((m) => ({ Component: m.Auth }))),
   welcome: lazy(() => import('./features/Onboarding').then((m) => ({ Component: m.Onboarding }))),
   admin: lazy(() => import('./features/Admin').then((m) => ({ Component: m.Admin }))),
+  shell: lazy(() => import('./app/Shell').then((m) => ({ Component: m.AppShell }))),
   today: lazy(() => import('./features/Today').then((m) => ({ Component: m.Today }))),
   journey: lazy(() => import('./features/Journey').then((m) => ({ Component: m.Journey }))),
   moments: lazy(() => import('./features/Moments').then((m) => ({ Component: m.Moments }))),
@@ -52,7 +53,7 @@ const router = createBrowserRouter([
       { path: '/welcome', lazy: app.welcome },
       { path: '/admin', lazy: app.admin },
       {
-        element: <AppShell />,
+        lazy: app.shell,
         children: [
           { path: '/today', lazy: app.today },
           { path: '/journey', lazy: app.journey },

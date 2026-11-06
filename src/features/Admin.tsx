@@ -2,8 +2,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { Link, Navigate } from 'react-router';
+import { DemoBanner, FullPageSpinner } from '../app/chrome';
 import { useFamily } from '../app/family';
-import { DemoBanner, FullPageSpinner } from '../app/Shell';
 import { Button, Card, cx, Logo, Notice, PageHeader } from '../components/ui';
 import { UserFacingError } from '../data';
 import {

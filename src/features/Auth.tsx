@@ -1,8 +1,8 @@
 import { Eye, EyeOff } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
+import { DemoBanner } from '../app/chrome';
 import { useFamily } from '../app/family';
-import { DemoBanner } from '../app/Shell';
 import { Button, Card, Field, inputClass, Logo, Notice } from '../components/ui';
 import { UserFacingError } from '../data';
 

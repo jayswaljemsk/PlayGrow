@@ -1,3 +1,4 @@
+import { gzipSync } from 'node:zlib';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import {
@@ -168,4 +169,24 @@ test('pages send the security headers', async ({ page }) => {
   expect(headers['content-security-policy']).toContain("default-src 'self'");
   expect(headers['x-frame-options']).toBe('DENY');
   expect(headers['x-content-type-options']).toBe('nosniff');
+});
+
+test('the first visit stays small on a weak signal', async ({ page, baseURL }) => {
+  const scripts: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().endsWith('.js') && !r.serviceWorker()) scripts.push(new URL(r.url()).pathname);
+  });
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /One small game a day/ })).toBeVisible();
+
+  // Game content and signed-in screens load only after the landing page.
+  expect(scripts.filter((path) => /\/(content|Today|Play|Shell)-/.test(path))).toEqual([]);
+
+  let compressed = 0;
+  for (const path of scripts) {
+    const body = await (await fetch(`${baseURL}${path}`)).arrayBuffer();
+    compressed += gzipSync(new Uint8Array(body)).byteLength;
+  }
+  // Mostly React and Supabase sign-in. Raise this only on purpose: every KB costs parents on slow networks.
+  expect(compressed / 1024).toBeLessThan(190);
 });
