@@ -28,8 +28,7 @@ import { getBand, getGame, getMicroLesson, personalizeGame } from '../content';
 import type { BandInfo, Game } from '../content/types';
 import { type Play as PlayRow, UserFacingError } from '../data';
 import { dayStatus, levelHint } from '../domain/journey';
-
-const plain = (s: string) => s.replace(/\*\*?(.+?)\*\*?/g, '$1');
+import { gameMessage } from '../domain/messages';
 
 export function Play() {
   const { childId = '', day: dayParam = '' } = useParams();
@@ -64,13 +63,8 @@ export function Play() {
   const hintText = hint === 'easier' ? game.easier : hint === 'harder' ? game.harder : null;
 
   async function share() {
-    if (!game) return;
-    const text = [
-      `Today’s PlayGrow game: ${game.title}${game.titleLocal ? ` (${game.titleLocal})` : ''}`,
-      `You need: ${plain(game.materials)}`,
-      ...game.steps.map((s, i) => `${i + 1}. ${plain(s)}`),
-      `⚠ ${plain(game.safety)}`,
-    ].join('\n');
+    if (!game || !child) return;
+    const text = gameMessage(game, getBand(child.band).band);
     store.track('share_card_sent', { game: game.id });
     if (navigator.share) {
       try {

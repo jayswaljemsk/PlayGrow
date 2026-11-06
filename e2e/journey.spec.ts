@@ -226,3 +226,41 @@ test.describe('family settings', () => {
     expect(leftovers).not.toContain('parent@example.test');
   });
 });
+
+test.describe('founder WhatsApp messages', () => {
+  test('a game copies with its safety line and warns while it is a draft', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await setUpFamily(page);
+    await page.goto('/admin');
+    await expect(page.getByRole('heading', { name: 'WhatsApp messages' })).toBeVisible();
+
+    await page.getByLabel('Age group').selectOption({ index: 2 });
+    await page.getByLabel('Day', { exact: true }).selectOption({ label: 'Day 5' });
+    await expect(page.getByText('Not reviewed yet.')).toBeVisible();
+    await expect(page.getByText('P-C-05-hi.mp3')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Copy message' }).click();
+    await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+    // Windows clipboards turn line feeds into carriage return + line feed.
+    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+    const copied = clipboard.replaceAll('\r\n', '\n');
+    expect(copied).toContain('Today’s PlayGrow game');
+    expect(copied).toContain('⚠ Safety');
+    expect(copied).not.toContain('[Name]');
+    expect(copied).not.toContain('**');
+
+    const link = await page.getByRole('link', { name: 'Open in WhatsApp' }).getAttribute('href');
+    expect(decodeURIComponent(link?.replace('https://wa.me/?text=', '') ?? '')).toBe(copied);
+  });
+
+  test('the keep-aside list covers every age group', async ({ page }) => {
+    await setUpFamily(page);
+    await page.goto('/admin');
+    await page.getByRole('button', { name: 'Keep-aside list' }).click();
+    await page.getByLabel('Week').selectOption({ label: 'Week 2 (send on Day 7)' });
+    const message = page.locator('pre');
+    await expect(message).toContainText('keep-aside list (week 2)');
+    await expect(message).toContainText('For everyone:');
+    await expect(message).toContainText('Under 3: nothing small enough');
+  });
+});

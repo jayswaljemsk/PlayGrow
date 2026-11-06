@@ -11,7 +11,7 @@ The app is the smaller part of this. The plan's rule stands: *no script reaches 
 | When | Engineering | Founders |
 |---|---|---|
 | **6–7 Nov** | ✅ Surveys, offline mode, password reset, late feedback, level suggestions, favourites, calendar reminder, help & safety, Hindi privacy notice, go/no-go dashboard | Run the new SQL migration. Add the `/reset-password` redirect URL. Send the support WhatsApp number. |
-| **8–9 Nov** | ✅ Automated end-to-end tests in CI. Slow-phone and Slow 3G performance pass. Founder tool: copy any day's game and keep-aside list for WhatsApp | Send all 80 scripts to the ECD and safety reviewers. Book Hindi and English voice artists. |
+| **8–9 Nov** | ✅ Automated end-to-end tests in CI. ✅ Slow-phone and Slow 3G performance pass. ✅ Founder tool on the dashboard: copy any day's game and keep-aside list for WhatsApp | Send all 80 scripts to the ECD and safety reviewers. Book Hindi and English voice artists. |
 | **10–11 Nov** | Micro-lesson voice notes and a tips library. Audio file checker. Branded emails | Connect real email sending (needs a domain). Record audio; upload as it's approved. |
 | **12–13 Nov** | Apply reviewer edits to scripts. Full regression on real Android and iPhone | Founders and 2–3 parent testers use the live app for real. Recruit and screen families. |
 | **14–15 Nov** | Fix everything testers find. Freeze changes | Onboarding sessions. Send Week 1 keep-aside list. Set up the WhatsApp community. |

@@ -116,6 +116,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(page).toHaveURL(/\/today$/);
 
       for (const path of SIGNED_IN) await checkPage(page, path, `${path} after playing`);
+      await checkPage(page, '/admin', 'founder dashboard');
 
       await freezeDate(page, DAY_TWO);
       await checkPage(page, '/today', 'next morning');

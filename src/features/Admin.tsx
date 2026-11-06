@@ -14,6 +14,7 @@ import {
   scorecard,
   toCsv,
 } from '../domain/pilot';
+import { FounderMessages } from './FounderMessages';
 
 type Counts = Record<string, number>;
 type Summary = PilotSummary & {
@@ -102,7 +103,12 @@ export function Admin() {
             {q.error instanceof UserFacingError ? q.error.message : 'Could not load the numbers.'}
           </Notice>
         ) : null}
-        {s ? <Dashboard s={s} /> : null}
+        {s ? (
+          <div className="space-y-6">
+            <Dashboard s={s} />
+            <FounderMessages />
+          </div>
+        ) : null}
       </div>
     </div>
   );
