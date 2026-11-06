@@ -2,7 +2,7 @@ import { ArrowRight, Check, Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router';
 import { useFamily } from '../app/family';
-import { DemoBanner, FullPageSpinner } from '../app/Shell';
+import { DemoBanner, FullPageSpinner, LoadFailed } from '../app/Shell';
 import { ChildAvatar } from '../components/ChildSwitcher';
 import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components/ui';
 import { getBand } from '../content';
@@ -12,9 +12,10 @@ import { bandFor } from '../domain/journey';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function Onboarding() {
-  const { account, accountLoading, loading, consented, children: kids, profile } = useFamily();
+  const { account, accountLoading, loading, loadFailed, consented, children: kids, profile } = useFamily();
   if (accountLoading || (account && loading)) return <FullPageSpinner />;
   if (!account) return <Navigate to="/auth" replace />;
+  if (loadFailed) return <LoadFailed />;
   return (
     <OnboardingSteps alreadySetUp={consented && kids.length > 0 && Boolean(profile)} consented={consented} />
   );
@@ -123,7 +124,7 @@ function ConsentStep() {
         <Tick
           checked={research}
           onChange={setResearch}
-          label="Optional: PlayGrow may use my anonymous feedback in its pilot research report."
+          label="Join the pilot research (optional): a few short surveys on Days 0, 7, 14 and 21. Our report uses only combined, anonymous results. You can change this any time."
           optional
         />
       </fieldset>

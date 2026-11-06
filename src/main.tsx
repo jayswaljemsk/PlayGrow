@@ -10,6 +10,7 @@ import { FamilyProvider } from './app/family';
 import { AppShell, FullPageSpinner } from './app/Shell';
 import { Logo } from './components/ui';
 import { store } from './data';
+import { ErrorPage } from './features/ErrorPage';
 import { Landing } from './features/Landing';
 
 // The landing page loads alone; the app screens (and all game content) load
@@ -25,12 +26,16 @@ const app = {
   moments: lazy(() => import('./features/Moments').then((m) => ({ Component: m.Moments }))),
   family: lazy(() => import('./features/Family').then((m) => ({ Component: m.Family }))),
   play: lazy(() => import('./features/Play').then((m) => ({ Component: m.Play }))),
+  survey: lazy(() => import('./features/Survey').then((m) => ({ Component: m.SurveyPage }))),
+  reset: lazy(() => import('./features/ResetPassword').then((m) => ({ Component: m.ResetPassword }))),
 };
 
 const queryClient = new QueryClient({
   defaultOptions: {
     // Refetching on focus would reset half-filled feedback after sharing to WhatsApp.
-    queries: { refetchOnWindowFocus: false, retry: 1, staleTime: 30_000 },
+    // 'always': the offline layer answers from this device, so never pause on no signal.
+    queries: { refetchOnWindowFocus: false, retry: 1, staleTime: 30_000, networkMode: 'always' },
+    mutations: { networkMode: 'always' },
   },
 });
 
@@ -38,10 +43,12 @@ const router = createBrowserRouter([
   {
     // Shown while a lazy screen loads on first visit.
     HydrateFallback: FullPageSpinner,
+    errorElement: <ErrorPage />,
     children: [
       { path: '/', element: <Landing /> },
       { path: '/privacy', lazy: app.privacy },
       { path: '/auth', lazy: app.auth },
+      { path: '/reset-password', lazy: app.reset },
       { path: '/welcome', lazy: app.welcome },
       { path: '/admin', lazy: app.admin },
       {
@@ -52,6 +59,7 @@ const router = createBrowserRouter([
           { path: '/moments', lazy: app.moments },
           { path: '/family', lazy: app.family },
           { path: '/play/:childId/:day', lazy: app.play },
+          { path: '/survey/:kind', lazy: app.survey },
         ],
       },
       { path: '*', element: <Navigate to="/" replace /> },
@@ -92,5 +100,12 @@ createRoot(root).render(
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     void navigator.serviceWorker.register('/sw.js');
+    // Fetch the main screens once while online, so the service worker can serve
+    // them later with no signal, even if the parent never opened them before.
+    const warm = () => {
+      for (const load of [app.today, app.play, app.journey, app.moments, app.family]) void load();
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(warm);
+    else setTimeout(warm, 2000);
   });
 }

@@ -66,4 +66,4 @@ Later, to cut bandwidth costs, voice notes can move to Cloudflare R2 (see the co
 | `npm run build` | Production build into `dist/` |
 | `npm run deploy` | Build and deploy to Cloudflare |
 
-Deployment and Supabase setup: see [docs/SETUP.md](docs/SETUP.md).
+Deployment and Supabase setup: see [docs/SETUP.md](docs/SETUP.md). Launch plan and readiness checklist: see [docs/PILOT_ROLLOUT.md](docs/PILOT_ROLLOUT.md).

@@ -46,6 +46,7 @@ beforeAll(async () => {
   `);
   const sql = readFileSync(join(import.meta.dirname, 'migrations', '20261104000000_init.sql'), 'utf8');
   await db.exec(sql);
+  await db.exec(readFileSync(join(import.meta.dirname, 'migrations', '20261106000000_pilot_measurement.sql'), 'utf8'));
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
       ('${A}', '{"display_name":"Asha"}'), ('${B}', '{"display_name":"Binod"}');
@@ -161,5 +162,59 @@ describe('database security rules', () => {
       (select count(*) from consents where user_id = '${A}') co`);
     expect(left.rows[0]).toEqual({ c: 0, p: 0, pr: 0, co: 0 });
     expect(await as(B, 'select nickname from children')).toEqual([{ nickname: 'Bablu' }]);
+  });
+});
+
+describe('pilot measurement', () => {
+  const C = '00000000-0000-0000-0000-00000000000c';
+  const D = '00000000-0000-0000-0000-00000000000d';
+  const consent = (u: string, research: boolean) =>
+    as(u, `insert into consents (user_id, policy_version, is_adult, is_parent_or_guardian, pilot_research) values ($1,'2026-11',true,true,${research})`, [u]);
+  const survey = (u: string, kind: string, answers: object) =>
+    as(u, `insert into surveys (user_id, kind, answers) values ($1,$2,$3)`, [u, kind, JSON.stringify(answers)]);
+
+  beforeAll(async () => {
+    await db.exec(`insert into auth.users (id) values ('${C}'), ('${D}')`);
+    await consent(C, true);
+    await consent(D, false);
+  });
+
+  it('keeps survey answers private to each family and allows one per kind', async () => {
+    await survey(C, 'baseline', { know_play: 2, ideas_tired: 2, enjoy_play: 2, handover_days: 6 });
+    expect(await as(D, 'select * from surveys')).toEqual([]);
+    expect(await as(C, 'select kind from surveys')).toEqual([{ kind: 'baseline' }]);
+    await expect(survey(C, 'baseline', { know_play: 1 })).rejects.toThrow(/duplicate|unique/);
+    await expect(survey(C, 'made_up', {})).rejects.toThrow();
+    await expect(as(null, 'select * from surveys')).rejects.toThrow(/permission denied/);
+  });
+
+  it('counts only research opt-ins in survey results, using the latest choice', async () => {
+    await survey(C, 'endline', {
+      know_play: 4, ideas_tired: 4, enjoy_play: 5, handover_days: 3,
+      disappointed: 'very', nps: 9, instead_of_phone: 'often',
+    });
+    await survey(D, 'endline', { know_play: 1, ideas_tired: 1, enjoy_play: 1, handover_days: 7, disappointed: 'not', nps: 1 });
+    const [row] = await as<{ pilot_summary: { surveys: Record<string, unknown> } }>(B, 'select pilot_summary()');
+    const s = row?.pilot_summary.surveys;
+    expect(s?.endline_total).toBe(1);
+    expect(s?.very_disappointed).toBe(1);
+    expect(s?.nps_promoters).toBe(1);
+    expect(Number(s?.handover_days_baseline)).toBe(6);
+
+    // C withdraws: their answers leave the results immediately.
+    await consent(C, false);
+    const [after] = await as<{ pilot_summary: { surveys: Record<string, unknown> } }>(B, 'select pilot_summary()');
+    expect(after?.pilot_summary.surveys.endline_total).toBe(0);
+    await consent(C, true);
+  });
+
+  it('exports anonymously, and only for founders', async () => {
+    await expect(as(D, 'select pilot_export()')).rejects.toThrow(/Not allowed/);
+    const [row] = await as<{ pilot_export: { surveys: Record<string, unknown>[] } }>(B, 'select pilot_export()');
+    const text = JSON.stringify(row?.pilot_export);
+    expect(row?.pilot_export.surveys.length).toBeGreaterThan(0);
+    expect(text).not.toContain(C);
+    expect(text).not.toContain('Bablu');
+    expect(text).not.toContain('note');
   });
 });

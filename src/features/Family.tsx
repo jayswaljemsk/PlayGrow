@@ -1,4 +1,17 @@
-import { ChevronRight, Download, LogOut, Pencil, Plus, ShieldCheck, Trash2 } from 'lucide-react';
+import {
+  CalendarPlus,
+  ChevronRight,
+  ClipboardList,
+  Download,
+  LogOut,
+  MessageCircle,
+  Pencil,
+  Phone,
+  Plus,
+  ShieldAlert,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { useFamily } from '../app/family';
@@ -8,6 +21,8 @@ import { Button, Card, cx, Field, inputClass, Notice, PageHeader, Sheet } from '
 import { getBand } from '../content';
 import { type Child, type Language, UserFacingError } from '../data';
 import { journeyState, PILOT_DAYS } from '../domain/journey';
+import { config } from '../lib/env';
+import { downloadReminder } from '../lib/reminder';
 import { ChildForm } from './Onboarding';
 
 /** Settings-style page: children, the parent's details, privacy, account. */
@@ -57,6 +72,8 @@ export function Family() {
           >
             <PrivacyRows />
           </SettingsSection>
+
+          <HelpRows />
 
           <SettingsSection title="Account">
             <AccountRows />
@@ -277,7 +294,7 @@ function DetailsForm() {
           </div>
         </fieldset>
 
-        <Field label="Daily reminder time" hint="At most one reminder a day, never after 8:30 pm.">
+        <Field label="Best time for a game" hint="We use this for your reminder. Please pick before 8:30 pm.">
           {(id) => (
             <input
               id={id}
@@ -290,6 +307,25 @@ function DetailsForm() {
             />
           )}
         </Field>
+
+        <div className="rounded-2xl bg-paper-2/70 p-3">
+          <p className="text-sm font-semibold">Get a daily reminder</p>
+          <p className="mt-0.5 text-sm text-ink-3">
+            Adds a 20-day reminder to your phone’s calendar at this time. You can delete it any time.
+          </p>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="mt-3"
+            onClick={() => {
+              downloadReminder(reminder);
+              store.track('reminder_opened', { source: 'calendar' });
+              toast('Open the file to add it to your calendar');
+            }}
+          >
+            <CalendarPlus className="size-4" /> Add to my calendar
+          </Button>
+        </div>
 
         {error ? <Notice tone="warn">{error}</Notice> : null}
 
@@ -320,8 +356,22 @@ function DetailsForm() {
 /* ------------------------------------------------------------ privacy + account */
 
 function PrivacyRows() {
-  const { store } = useFamily();
+  const { store, researchOptIn, refresh } = useFamily();
   const { toast } = useAppUi();
+  const [busy, setBusy] = useState(false);
+
+  async function toggleResearch() {
+    setBusy(true);
+    try {
+      await store.setResearchOptIn(!researchOptIn);
+      await refresh();
+      toast(researchOptIn ? 'You’re out of the pilot research' : 'Thank you for joining the pilot research');
+    } catch (err) {
+      toast(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function download() {
     const data = await store.exportData();
@@ -344,6 +394,40 @@ function PrivacyRows() {
         <RowText title="Download my data" description="Everything we store about your family, as one file." />
         <ChevronRight className="size-4 shrink-0 text-ink-3" />
       </button>
+      <button
+        type="button"
+        onClick={toggleResearch}
+        disabled={busy}
+        role="switch"
+        aria-checked={researchOptIn}
+        className={rowClass}
+      >
+        <RowIcon tone="ink">
+          <ClipboardList className="size-4" />
+        </RowIcon>
+        <RowText
+          title="Pilot research"
+          description={
+            researchOptIn
+              ? 'On: short surveys, and your anonymous answers count in our report.'
+              : 'Off: no surveys, and your answers stay out of our report.'
+          }
+        />
+        <span
+          aria-hidden
+          className={cx(
+            'relative h-6 w-11 shrink-0 rounded-full transition-colors',
+            researchOptIn ? 'bg-neel' : 'bg-line',
+          )}
+        >
+          <span
+            className={cx(
+              'absolute top-0.5 left-0.5 size-5 rounded-full bg-card shadow-card transition-transform',
+              researchOptIn && 'translate-x-5',
+            )}
+          />
+        </span>
+      </button>
       <Link to="/privacy" className={rowClass}>
         <RowIcon tone="leaf">
           <ShieldCheck className="size-4" />
@@ -352,6 +436,66 @@ function PrivacyRows() {
         <ChevronRight className="size-4 shrink-0 text-ink-3" />
       </Link>
     </Card>
+  );
+}
+
+/** Support and the incident path required by the pilot plan (Doc 08 §11). */
+function HelpRows() {
+  const number = config.supportWhatsApp;
+  const wa = (text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  return (
+    <SettingsSection title="Help & safety">
+      <Card className="divide-y divide-line/70 overflow-hidden">
+        {number ? (
+          <>
+            <a
+              href={wa('Hi PlayGrow, I need some help: ')}
+              target="_blank"
+              rel="noreferrer"
+              className={rowClass}
+            >
+              <RowIcon>
+                <MessageCircle className="size-4" />
+              </RowIcon>
+              <RowText
+                title="Message us on WhatsApp"
+                description="A real person replies, usually within a day."
+              />
+              <ChevronRight className="size-4 shrink-0 text-ink-3" />
+            </a>
+            <a
+              href={wa('Hi PlayGrow, I want to report a safety concern with a game: ')}
+              target="_blank"
+              rel="noreferrer"
+              className={rowClass}
+            >
+              <RowIcon tone="ink">
+                <ShieldAlert className="size-4" />
+              </RowIcon>
+              <RowText
+                title="Report a safety concern"
+                description="If anything in a game felt unsafe, tell us right away."
+              />
+              <ChevronRight className="size-4 shrink-0 text-ink-3" />
+            </a>
+          </>
+        ) : null}
+        <a href="tel:14416" className={rowClass}>
+          <RowIcon tone="leaf">
+            <Phone className="size-4" />
+          </RowIcon>
+          <RowText
+            title="Feeling overwhelmed? Call Tele-MANAS"
+            description="14416. Free mental health support, 24 hours."
+          />
+          <ChevronRight className="size-4 shrink-0 text-ink-3" />
+        </a>
+      </Card>
+      <p className="mt-2 text-xs text-ink-3">
+        PlayGrow doesn’t give medical advice. If you’re worried about your child’s health or development,
+        please talk to your paediatrician.
+      </p>
+    </SettingsSection>
   );
 }
 

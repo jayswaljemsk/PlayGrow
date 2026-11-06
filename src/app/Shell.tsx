@@ -1,8 +1,8 @@
-import { BookHeart, LifeBuoy, Map as MapIcon, Plus, Sun, Users, Wind } from 'lucide-react';
-import { type ReactNode, useEffect } from 'react';
+import { BookHeart, LifeBuoy, Map as MapIcon, Plus, Sun, Users, WifiOff, Wind } from 'lucide-react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { ChildAvatar, ChildSwitcher } from '../components/ChildSwitcher';
-import { cx, Logo, Spinner } from '../components/ui';
+import { Button, cx, Logo, Spinner } from '../components/ui';
 import { getBand } from '../content';
 import { journeyState } from '../domain/journey';
 import { useFamily } from './family';
@@ -36,12 +36,52 @@ export function DemoBanner() {
 
 /** Gate: signed in → consented → at least one child. Otherwise route to the right step. */
 export function RequireFamily({ children }: { children: ReactNode }) {
-  const { account, accountLoading, loading, consented, children: kids, profile } = useFamily();
+  const { account, accountLoading, loading, loadFailed, consented, children: kids, profile } = useFamily();
   const location = useLocation();
   if (accountLoading || (account && loading)) return <FullPageSpinner />;
   if (!account) return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
+  // Without this, a failed load looks like "no children" and restarts onboarding.
+  if (loadFailed) return <LoadFailed />;
   if (!consented || kids.length === 0 || !profile) return <Navigate to="/welcome" replace />;
   return <>{children}</>;
+}
+
+/** Couldn't reach the server and nothing is saved on this device yet. */
+export function LoadFailed() {
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col items-start justify-center gap-5 px-6">
+      <Logo />
+      <h1 className="text-[32px] leading-tight font-semibold">We can’t reach PlayGrow right now</h1>
+      <p className="text-ink-2">
+        Please check your internet connection and try again. Your progress is safe.
+      </p>
+      <Button onClick={() => window.location.reload()}>Try again</Button>
+    </div>
+  );
+}
+
+/** Tells the parent they're offline and that saving will catch up by itself. */
+function OfflineBanner() {
+  const [online, setOnline] = useState(() => navigator.onLine);
+  useEffect(() => {
+    const update = () => setOnline(navigator.onLine);
+    window.addEventListener('online', update);
+    window.addEventListener('offline', update);
+    return () => {
+      window.removeEventListener('online', update);
+      window.removeEventListener('offline', update);
+    };
+  }, []);
+  if (online) return null;
+  return (
+    <div
+      role="status"
+      className="flex items-center justify-center gap-2 bg-ink px-4 py-1.5 text-center text-xs font-medium text-paper"
+    >
+      <WifiOff className="size-3.5" /> You’re offline. Today’s game still works, and we’ll save when you’re
+      back.
+    </div>
+  );
 }
 
 const TABS = [
@@ -64,6 +104,7 @@ export function AppShell() {
         <div className="min-h-dvh md:grid md:grid-cols-[96px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
           <Sidebar />
           <div className="flex min-h-dvh min-w-0 flex-col">
+            <OfflineBanner />
             <DemoBanner />
             {/* Top bar: phone and tablet (desktop has the sidebar) */}
             <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md lg:hidden">
@@ -111,8 +152,8 @@ function PageTransition({ children }: { children: ReactNode }) {
 
 function BottomTabs() {
   const { pathname } = useLocation();
-  // A game page is a focus mode: its own action bar owns the bottom of the screen.
-  if (pathname.startsWith('/play/')) return null;
+  // Game and survey pages are focus modes: tabs would only distract.
+  if (pathname.startsWith('/play/') || pathname.startsWith('/survey/')) return null;
   return (
     <nav
       aria-label="Main"

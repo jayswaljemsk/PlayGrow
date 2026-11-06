@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { bandFor, dayStatus, durationMinutes, journeyState, localDate } from './journey';
+import {
+  bandFor,
+  dayStatus,
+  durationMinutes,
+  journeyState,
+  levelHint,
+  localDate,
+  surveyDue,
+} from './journey';
 
 describe('bandFor', () => {
   const on = new Date(2026, 10, 4); // 4 Nov 2026
@@ -53,5 +61,45 @@ describe('helpers', () => {
     expect(durationMinutes('5–8 min')).toBe(5);
     expect(durationMinutes('15 min')).toBe(15);
     expect(durationMinutes('soon')).toBe(5);
+  });
+});
+
+describe('surveyDue', () => {
+  const base = {
+    researchOptIn: true,
+    answered: [] as string[],
+    maxDone: 0,
+    firstPlayedOn: null,
+    today: '2026-11-30',
+  };
+  it('never asks parents who did not opt in', () => {
+    expect(surveyDue({ ...base, researchOptIn: false })).toBeNull();
+    expect(surveyDue({ ...base, researchOptIn: false, maxDone: 20 })).toBeNull();
+  });
+  it('asks baseline only before any play', () => {
+    expect(surveyDue(base)).toBe('baseline');
+    expect(surveyDue({ ...base, answered: ['baseline'] })).toBeNull();
+    expect(surveyDue({ ...base, maxDone: 1, firstPlayedOn: '2026-11-29' })).toBeNull();
+  });
+  it('offers the weekly check-ins at day 7 and day 14', () => {
+    expect(surveyDue({ ...base, maxDone: 7, firstPlayedOn: '2026-11-20' })).toBe('week1');
+    expect(surveyDue({ ...base, maxDone: 7, firstPlayedOn: '2026-11-20', answered: ['week1'] })).toBeNull();
+    expect(surveyDue({ ...base, maxDone: 15, firstPlayedOn: '2026-11-15' })).toBe('week2');
+  });
+  it('opens the endline at day 20, or 21 days after starting for families who stopped', () => {
+    expect(surveyDue({ ...base, maxDone: 20, firstPlayedOn: '2026-11-10' })).toBe('endline');
+    expect(surveyDue({ ...base, maxDone: 5, firstPlayedOn: '2026-11-09' })).toBe('endline');
+    expect(
+      surveyDue({ ...base, maxDone: 20, firstPlayedOn: '2026-11-10', answered: ['endline'] }),
+    ).toBeNull();
+  });
+});
+
+describe('levelHint', () => {
+  it('suggests the easier or harder version from the last rating', () => {
+    expect(levelHint('hard')).toBe('easier');
+    expect(levelHint('easy')).toBe('harder');
+    expect(levelHint('right')).toBeNull();
+    expect(levelHint(null)).toBeNull();
   });
 });

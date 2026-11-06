@@ -120,7 +120,7 @@ export function Landing() {
             {
               icon: HandHeart,
               t: 'Three taps',
-              d: 'Did you play? Did your child enjoy it? Was it too easy or too hard? The next games adjust.',
+              d: 'Did you play? Did your child enjoy it? Was it too easy or too hard? Next time we suggest the right way to play.',
             },
           ].map(({ icon: Icon, t, d }, i) => (
             <Card key={t} className="p-6">

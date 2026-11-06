@@ -1,5 +1,6 @@
 import { config, isSupabaseConfigured } from '../lib/env';
 import { createDemoStore } from './demoStore';
+import { withOffline } from './offline';
 import { createSupabaseStore } from './supabaseStore';
 import type { Store } from './types';
 
@@ -10,7 +11,7 @@ import type { Store } from './types';
 export const store: Store | null = config.demoMode
   ? createDemoStore()
   : isSupabaseConfigured
-    ? createSupabaseStore()
+    ? withOffline(createSupabaseStore())
     : null;
 
 export * from './types';

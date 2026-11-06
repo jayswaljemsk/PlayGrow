@@ -2,6 +2,7 @@ import {
   ArrowRight,
   CalendarCheck2,
   Check,
+  ClipboardList,
   Clock,
   Heart,
   LifeBuoy,
@@ -18,11 +19,13 @@ import { useAppUi } from '../app/ui';
 import { AreaArt } from '../components/AreaArt';
 import { Checklist, splitItems } from '../components/Checklist';
 import { ChildAvatar, shortName } from '../components/ChildSwitcher';
+import { FeedbackForm, hasFeedback } from '../components/Feedback';
 import { HowItWorksCard, InstallCard } from '../components/TodayExtras';
 import { AreaChip, Button, Card, cx, EvidenceStars, LinkButton, Md, Notice, Sheet } from '../components/ui';
 import { getBand, getGame, getMicroLesson, keepAsideFor, personalizeGame } from '../content';
+import { SURVEYS } from '../content/surveys';
 import { type Child, type SkipReason, UserFacingError } from '../data';
-import { dayStatus, type JourneyState, PILOT_DAYS } from '../domain/journey';
+import { dayStatus, type JourneyState, levelHint, PILOT_DAYS, surveyDue } from '../domain/journey';
 
 function greeting() {
   const h = new Date().getHours();
@@ -49,7 +52,14 @@ export function Today() {
           </h1>
         </header>
 
+        {/* The baseline only counts before the first game, so it comes first. */}
+        <SurveyCard placement="above" />
+
         <TodayHero key={active.id} child={active} />
+
+        <FeedbackPrompt child={active} />
+
+        <SurveyCard placement="below" />
 
         <FirstDayGuide child={active} />
 
@@ -182,6 +192,12 @@ function TodayHero({ child }: { child: Child }) {
                 <Clock className="size-3.5" /> {game.duration}
               </span>
             </div>
+            {!doneToday && levelHint(plays.at(-1)?.levelFit) ? (
+              <p className="rounded-2xl bg-haldi-soft px-3 py-2 text-sm font-medium text-ink">
+                Last game felt too {plays.at(-1)?.levelFit === 'hard' ? 'hard' : 'easy'}. We’ll suggest{' '}
+                {plays.at(-1)?.levelFit === 'hard' ? 'an easier' : 'a harder'} way inside.
+              </p>
+            ) : null}
             {/* Two lines on phones keep "Let's play" above the fold; full text on larger screens. */}
             <p className="line-clamp-2 text-[15px] leading-relaxed text-ink-2 md:line-clamp-none md:text-base">
               <Md text={game.why} />
@@ -544,4 +560,84 @@ function FirstDayGuide({ child }: { child: Child }) {
   const { state } = useChildJourney(child);
   if (state.done > 0 || state.playedToday) return null;
   return <HowItWorksCard />;
+}
+
+/** Offers feedback for the latest game if it was skipped earlier. Easy to wave away. */
+function FeedbackPrompt({ child }: { child: Child }) {
+  const { plays } = useChildJourney(child);
+  const { refresh } = useFamily();
+  const { toast } = useAppUi();
+  const [open, setOpen] = useState(false);
+  const latest = plays.at(-1);
+  const key = latest ? `playgrow-feedback-later-${latest.id}` : '';
+  const [hidden, setHidden] = useState(() => {
+    try {
+      return key ? localStorage.getItem(key) === '1' : false;
+    } catch {
+      return false;
+    }
+  });
+  if (!latest || hasFeedback(latest) || hidden) return null;
+  const hide = () => {
+    setHidden(true);
+    try {
+      localStorage.setItem(key, '1');
+    } catch {
+      /* ignore */
+    }
+  };
+  return (
+    <Card className="flex flex-wrap items-center gap-3 p-4">
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">How did Day {latest.day} go?</span>
+        <span className="block text-sm text-ink-3">
+          Three quick taps. It helps us suggest the right level.
+        </span>
+      </span>
+      <div className="flex items-center gap-1">
+        <Button size="sm" onClick={() => setOpen(true)}>
+          Tell us
+        </Button>
+        <Button size="sm" variant="ghost" onClick={hide}>
+          Not now
+        </Button>
+      </div>
+      <Sheet open={open} onClose={() => setOpen(false)} title={`How did Day ${latest.day} go?`}>
+        <FeedbackForm
+          play={latest}
+          onSaved={() => {
+            setOpen(false);
+            toast('Thanks for telling us');
+            void refresh();
+          }}
+        />
+      </Sheet>
+    </Card>
+  );
+}
+
+/** Offers the survey that's due now (Doc 08 §6). Only for parents who opted in to research. */
+function SurveyCard({ placement }: { placement: 'above' | 'below' }) {
+  const { researchOptIn, surveysAnswered, plays, children: kids, today } = useFamily();
+  const maxDone = Math.max(0, ...kids.map((k) => plays.filter((p) => p.childId === k.id).length));
+  const firstPlayedOn = plays.map((p) => p.playedOn).sort()[0] ?? null;
+  const due = surveyDue({ researchOptIn, answered: surveysAnswered, maxDone, firstPlayedOn, today });
+  if (!due || (due === 'baseline') !== (placement === 'above')) return null;
+  const survey = SURVEYS[due];
+  return (
+    <Card className="flex flex-wrap items-center gap-3 border-neel/30 bg-neel-soft p-4">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-card text-neel">
+        <ClipboardList className="size-5" />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold">{survey.title}</span>
+        <span className="block text-sm text-ink-2">
+          About {survey.minutes} min. It helps decide what PlayGrow becomes.
+        </span>
+      </span>
+      <LinkButton to={`/survey/${due}`} size="sm">
+        Answer
+      </LinkButton>
+    </Card>
+  );
 }

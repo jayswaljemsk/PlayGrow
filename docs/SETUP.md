@@ -3,14 +3,14 @@
 ## 1. Supabase (database + login)
 
 1. Create a **new** Supabase project in the **Mumbai (ap-south-1)** region. Do not reuse the old project: its schema, policies and data belong to the retired app.
-2. Apply the schema: SQL Editor → run each file in `supabase/migrations/` in order (`…000000_init.sql`, then `…010000_audio_bucket.sql`). (Or `supabase link` + `supabase db push` with the Supabase CLI.)
+2. Apply the schema: SQL Editor → run each file in `supabase/migrations/` in order (`…04000000_init.sql`, `…04010000_audio_bucket.sql`, then `…06000000_pilot_measurement.sql`). (Or `supabase link` + `supabase db push` with the Supabase CLI.)
 3. Authentication → Providers → Email:
    - Confirm email: **on**
    - Minimum password length: **8** (must match `MIN_PASSWORD` in `src/features/Auth.tsx`)
    - Password requirements: leave empty (length matters more than symbols)
    - Secure email change: on · Secure password change: on · Require current password: off
    - Leaked password protection: on if your plan has it (Pro plan and above)
-4. Authentication → URL configuration: set Site URL to your domain and add `https://<your-domain>/welcome` and `https://<your-domain>/family` as redirect URLs.
+4. Authentication → URL configuration: set Site URL to your domain and add `https://<your-domain>/welcome` and `https://<your-domain>/family` and `https://<your-domain>/reset-password` as redirect URLs.
 5. Authentication → SMTP: connect a real email sender (e.g. Resend, Amazon SES or Zoho). Supabase's built-in sender is limited to a few emails per hour and is not for real users.
 6. Make yourself a founder (for `/admin`): sign up in the app, then run
    ```sql
@@ -31,6 +31,7 @@ Create `.env.production.local` (never committed):
 ```
 VITE_SUPABASE_URL=https://<project>.supabase.co
 VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_...
+VITE_SUPPORT_WHATSAPP=91XXXXXXXXXX
 ```
 
 Deploy:

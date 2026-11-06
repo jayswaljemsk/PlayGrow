@@ -19,6 +19,7 @@ interface DemoFamily {
   children: Child[];
   plays: Play[];
   skips: { childId: string; skippedOn: string; reason: string }[];
+  surveys?: Record<string, Record<string, unknown>>;
 }
 
 interface DemoDb {
@@ -113,8 +114,28 @@ export function createDemoStore(): Store {
       Object.assign(family().profile, patch);
       commit();
     },
-    async hasConsented() {
-      return (current()?.consents.length ?? 0) > 0;
+    async updatePassword() {
+      await delay();
+    },
+    async getConsentState() {
+      const c = current()?.consents ?? [];
+      return { consented: c.length > 0, researchOptIn: c[c.length - 1]?.pilotResearch ?? false };
+    },
+    async setResearchOptIn(optIn) {
+      family().consents.push({
+        policyVersion: POLICY_VERSION,
+        pilotResearch: optIn,
+        acceptedAt: new Date().toISOString(),
+      });
+      commit();
+    },
+    async listSurveys() {
+      return Object.keys(current()?.surveys ?? {});
+    },
+    async submitSurvey(kind, answers) {
+      const f = family();
+      f.surveys = { ...f.surveys, [kind]: answers };
+      commit();
     },
     async recordConsent({ pilotResearch }) {
       family().consents.push({
@@ -168,7 +189,7 @@ export function createDemoStore(): Store {
         throw new UserFacingError('Today’s new game is already done. Come back tomorrow!');
       if (input.day !== state.nextDay) throw new UserFacingError(`Day ${input.day} is not open yet.`);
       const play: Play = {
-        id: crypto.randomUUID(),
+        id: input.id ?? crypto.randomUUID(),
         who: null,
         enjoyment: null,
         levelFit: null,
@@ -203,6 +224,15 @@ export function createDemoStore(): Store {
       db.currentEmail = null;
       commit();
       emit();
+    },
+    async pilotExport() {
+      const fams = Object.values(db.families);
+      return {
+        plays: fams.flatMap((f) => f.plays) as unknown as Record<string, unknown>[],
+        surveys: fams.flatMap((f) =>
+          Object.entries(f.surveys ?? {}).map(([kind, answers]) => ({ kind, answers })),
+        ),
+      };
     },
     async pilotSummary() {
       const fams = Object.values(db.families);

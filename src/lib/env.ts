@@ -6,6 +6,8 @@ export const config = {
   supabaseUrl,
   supabaseKey: (env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ?? '',
   demoMode: env.VITE_DEMO_MODE === 'true',
+  /** WhatsApp support number with country code, digits only (e.g. 9198XXXXXXXX). Empty hides the links. */
+  supportWhatsApp: ((env.VITE_SUPPORT_WHATSAPP as string | undefined) ?? '').replace(/\D/g, ''),
   /**
    * Where voice notes live. Default: the public "audio" bucket in Supabase
    * Storage. Set VITE_AUDIO_BASE_URL=/api/audio to serve them from Cloudflare

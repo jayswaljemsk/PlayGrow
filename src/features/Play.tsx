@@ -20,12 +20,14 @@ import { useAppUi } from '../app/ui';
 import { AreaArt } from '../components/AreaArt';
 import { Checklist, splitItems } from '../components/Checklist';
 import { shortName } from '../components/ChildSwitcher';
+import { Favourites } from '../components/Favourites';
+import { FeedbackForm } from '../components/Feedback';
 import { PhoneDown, VoiceNote } from '../components/Helpers';
 import { AreaChip, Button, Card, cx, EvidenceStars, evidenceText, Md, Notice, Sheet } from '../components/ui';
 import { getBand, getGame, getMicroLesson, personalizeGame } from '../content';
 import type { BandInfo, Game } from '../content/types';
-import { type Enjoyment, type LevelFit, type Play as PlayRow, UserFacingError, type Who } from '../data';
-import { dayStatus } from '../domain/journey';
+import { type Play as PlayRow, UserFacingError } from '../data';
+import { dayStatus, levelHint } from '../domain/journey';
 
 const plain = (s: string) => s.replace(/\*\*?(.+?)\*\*?/g, '$1');
 
@@ -56,6 +58,10 @@ export function Play() {
   if (status === 'locked' || status === 'waiting') return <Navigate to="/journey" replace />;
   const isReplay = status === 'done';
   const band = getBand(child.band).band;
+  // The only per-child logic (Doc 09 §2): suggest a level from the last rating.
+  const lastRated = plays.filter((p) => p.levelFit && p.day < day).at(-1)?.levelFit;
+  const hint = isReplay ? null : levelHint(lastRated);
+  const hintText = hint === 'easier' ? game.easier : hint === 'harder' ? game.harder : null;
 
   async function share() {
     if (!game) return;
@@ -121,6 +127,28 @@ export function Play() {
         </aside>
 
         <div className="mt-4 space-y-4 lg:order-1 lg:mt-0">
+          {hint && hintText ? (
+            <div className="rounded-3xl bg-haldi-soft p-4">
+              <p className="text-xs font-semibold tracking-[0.14em] text-terra uppercase">
+                {hint === 'easier' ? 'Last game felt too hard' : 'Last game felt too easy'}
+              </p>
+              <p className="mt-1 text-[15px] leading-relaxed">
+                <span className="font-semibold">
+                  Try this {hint === 'easier' ? 'easier' : 'harder'} way:{' '}
+                </span>
+                <Md text={hintText} />
+              </p>
+            </div>
+          ) : null}
+
+          {game.day === 14 || game.day === 20 ? (
+            <Favourites
+              child={child}
+              title="Favourites to choose from"
+              hint="Show these to your child and let them pick."
+            />
+          ) : null}
+
           <Section title="How to play" icon={<Sparkles className="size-4" />}>
             <ol className="space-y-3">
               {game.steps.map((s, i) => (
@@ -593,61 +621,6 @@ function StepPlayer({
 
 /* ---------------------------------------------------- 3-tap feedback */
 
-const WHO: [Who, string][] = [
-  ['mummy', 'Mummy'],
-  ['papa', 'Papa'],
-  ['grandparent', 'Dadi / Nani'],
-  ['sibling', 'Sibling'],
-  ['other', 'Other'],
-];
-const JOY: [Enjoyment, string, string][] = [
-  ['happy', '😀', 'Loved it'],
-  ['neutral', '😐', 'Okay'],
-  ['sad', '☹️', 'Not really'],
-];
-const FIT: [LevelFit, string, string][] = [
-  ['easy', '😴', 'Too easy'],
-  ['right', '😊', 'Just right'],
-  ['hard', '😣', 'Too hard'],
-];
-
-function Choice<T extends string>({
-  options,
-  value,
-  onChange,
-  label,
-}: {
-  options: [T, string, string?][];
-  value: T | null;
-  onChange: (v: T) => void;
-  label: string;
-}) {
-  return (
-    <fieldset>
-      <legend className="mb-2 text-sm font-semibold text-ink-2">{label}</legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map(([v, a, b]) => (
-          <button
-            key={v}
-            type="button"
-            aria-pressed={value === v}
-            onClick={() => onChange(v)}
-            className={cx(
-              'flex min-h-11 items-center gap-1.5 rounded-2xl border px-3.5 text-sm font-semibold transition active:scale-95',
-              value === v
-                ? 'border-neel bg-neel-soft text-neel'
-                : 'border-line bg-card text-ink-2 hover:border-neel/40',
-            )}
-          >
-            {b ? <span className="text-lg">{a}</span> : a}
-            {b ? <span>{b}</span> : null}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
-
 function FinishSheet({
   open,
   onClose,
@@ -667,10 +640,6 @@ function FinishSheet({
   const { celebrate, toast } = useAppUi();
   const navigate = useNavigate();
   const [play, setPlay] = useState<PlayRow | null>(existing ?? null);
-  const [who, setWho] = useState<Who | null>(null);
-  const [joy, setJoy] = useState<Enjoyment | null>(null);
-  const [fit, setFit] = useState<LevelFit | null>(null);
-  const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
@@ -684,20 +653,6 @@ function FinishSheet({
       store.track('play_logged', { version, day: game.day });
       setPlay(p);
       celebrate();
-    } catch (err) {
-      setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function saveFeedback() {
-    if (!play) return;
-    setBusy(true);
-    try {
-      await store.saveFeedback(play.id, { who, enjoyment: joy, levelFit: fit, note: note.trim() || null });
-      store.track('feedback_submitted', { day: game.day });
-      setSaved(true);
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
     } finally {
@@ -757,47 +712,9 @@ function FinishSheet({
       ) : (
         <div className="space-y-5">
           <p className="rounded-2xl bg-leaf-soft px-4 py-3 text-sm font-semibold text-ink">
-            ✓ Day {game.day} is saved. Three quick taps help us make the next games better.
+            ✓ Day {game.day} is saved. Three quick taps help us suggest the right level next time.
           </p>
-          <Choice label="Did your child enjoy it?" options={JOY} value={joy} onChange={setJoy} />
-          <Choice label="The level was…" options={FIT} value={fit} onChange={setFit} />
-          <Choice
-            label="Who played?"
-            options={WHO.map(([v, l]) => [v, l] as [Who, string])}
-            value={who}
-            onChange={setWho}
-          />
-          <div>
-            <label htmlFor="moment" className="mb-2 block text-sm font-semibold text-ink-2">
-              Moment Note <span className="font-normal text-ink-3">(optional, only you can see it)</span>
-            </label>
-            <textarea
-              id="moment"
-              maxLength={280}
-              rows={3}
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-              placeholder="What did you notice today?"
-              className="block w-full rounded-2xl border border-line bg-card p-3 text-[15px] focus:border-neel focus:outline-none focus:ring-4 focus:ring-neel/15"
-            />
-            <p className="mt-1 text-right text-xs text-ink-3">{note.length}/280</p>
-          </div>
-          {error ? <Notice tone="warn">{error}</Notice> : null}
-          <Button
-            size="lg"
-            busy={busy}
-            onClick={saveFeedback}
-            disabled={!joy && !fit && !who && !note.trim()}
-          >
-            Save
-          </Button>
-          <button
-            type="button"
-            className="w-full text-center text-sm font-semibold text-ink-3"
-            onClick={close}
-          >
-            Skip for now
-          </button>
+          <FeedbackForm play={play} onSaved={() => setSaved(true)} onSkip={close} />
         </div>
       )}
     </Sheet>

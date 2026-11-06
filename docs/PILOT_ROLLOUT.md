@@ -1,0 +1,68 @@
+# Pilot rollout plan
+
+Goal: **app ready for pilot families by 16 Nov 2026.** Based on research Doc 08 (§8 timeline, §11 readiness checklist) and Doc 09 (§9 governance).
+
+The app is the smaller part of this. The plan's rule stands: *no script reaches a family until it is signed off.* Reviews, recordings and recruitment have their own lead time, and the plan gave them about three weeks.
+
+**Recommendation:** treat 16 Nov as a **soft launch with 5–10 families** using whichever scripts are signed off, then open to the full 50 when all 80 are reviewed.
+
+## Who does what
+
+| When | Engineering | Founders |
+|---|---|---|
+| **6–7 Nov** | ✅ Surveys, offline mode, password reset, late feedback, level suggestions, favourites, calendar reminder, help & safety, Hindi privacy notice, go/no-go dashboard | Run the new SQL migration. Add the `/reset-password` redirect URL. Send the support WhatsApp number. |
+| **8–9 Nov** | Automated end-to-end tests in CI. Slow-phone and Slow 3G performance pass. Founder tool: copy any day's game and keep-aside list for WhatsApp | Send all 80 scripts to the ECD and safety reviewers. Book Hindi and English voice artists. |
+| **10–11 Nov** | Micro-lesson voice notes and a tips library. Audio file checker. Branded emails | Connect real email sending (needs a domain). Record audio; upload as it's approved. |
+| **12–13 Nov** | Apply reviewer edits to scripts. Full regression on real Android and iPhone | Founders and 2–3 parent testers use the live app for real. Recruit and screen families. |
+| **14–15 Nov** | Fix everything testers find. Freeze changes | Onboarding sessions. Send Week 1 keep-aside list. Set up the WhatsApp community. |
+| **16 Nov** | Launch-day monitoring | **Day 1 for the first families.** |
+
+## Readiness checklist (Doc 08 §11)
+
+**App**
+- [x] 20 games × 4 levels in the app, validated at build time
+- [x] Phone-Down Mode, 3-tap feedback, Busy Parent SOS, Calm Corner, Moment Notes
+- [x] Baseline, Day 7, Day 14 and endline surveys
+- [x] Monitoring dashboard: daily plays, feedback, drop-offs by band, go/no-go scorecard
+- [x] Anonymous data export
+- [x] Works with poor or no internet; finished games sync later
+- [x] Password reset, data download, account deletion
+- [x] Security: per-family database rules with tests, no secrets in code, security headers
+
+**Founders (only you can do these)**
+- [ ] **All 80 scripts reviewed:** ECD expert, safety, language, then 2–3 parent tests. All are still marked DRAFT.
+- [ ] **Audio recorded** for all scripts in Hindi and English. The app shows the written script until then.
+- [ ] Consent form, screener and interview guide finalised
+- [ ] **Incident owner named** (see below)
+- [ ] Real email sending connected. Supabase's built-in email sends only a few messages an hour, which will block sign-ups beyond the first few families.
+- [ ] Privacy notice reviewed by a lawyer; Hindi version checked by a native reviewer
+- [ ] Decision memo template ready
+
+## Safety incident process (draft for your approval)
+
+1. **Report arrives** through Family → Help & safety, or the support number.
+2. **Within 24 hours:** the named owner replies to the family and records it in the incident log (date, game, band, what happened, outcome). No child's name in the log.
+3. **If a game could hurt a child:** pause it the same day. Edit the script, redeploy (about a minute), and log the change.
+4. **Weekly:** review the log. Any incident is reported against H10 (target: zero) and triggers the "Red" review in Doc 08 §7.
+
+Medical emergencies are never handled through PlayGrow: tell the family to call a doctor or emergency services first.
+
+## Data handling (Doc 09 §2.2)
+
+| What | Where | When deleted |
+|---|---|---|
+| Accounts, children, plays, notes | Supabase (Mumbai), per-family access rules | Immediately when a parent deletes; otherwise when the account closes |
+| Consent records | Supabase | Kept while the law requires |
+| Survey answers | Supabase, research opt-ins only | Identifiable answers within 12 months of the pilot ending |
+| Copy for offline use | The parent's own phone | On sign-out |
+| Exports | Founders' computers; anonymous family codes, no names or notes | Delete after analysis |
+
+**Access:** only founders listed in the `admins` table see the dashboard, and it shows totals only. Protect the Supabase and Cloudflare accounts with strong passwords and two-factor sign-in.
+
+## Known limits for the pilot
+
+- **Reminders** are a calendar event on the parent's phone, plus your WhatsApp messages. Push notifications are not built: they need more infrastructure and don't work on iPhone unless the app is installed.
+- **Consent** records a parent's declaration. The verifiable method under DPDP Rule 10 needs a lawyer's advice before core obligations apply (around May 2027).
+- **App screens are in English.** Game talk lines and voice notes are Hinglish or English. The privacy notice is in both English and Hindi.
+- **H5 is partly measured:** the app counts Phone-Down starts per play, but not time-in-app per play.
+- **H9** (price range) is analysed from the survey export, not on the dashboard.

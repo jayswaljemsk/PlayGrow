@@ -56,7 +56,7 @@ export function HowItWorksCard() {
     {
       icon: <Check className="size-5" />,
       title: 'Three quick taps',
-      text: 'Tell us how it went. The next games adjust to your child.',
+      text: 'Tell us how it went. We suggest an easier or harder way next time.',
     },
   ];
   return (

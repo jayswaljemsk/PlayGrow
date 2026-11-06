@@ -69,6 +69,11 @@ export interface NewChild {
   band: BandId;
 }
 
+export interface ConsentState {
+  consented: boolean;
+  researchOptIn: boolean;
+}
+
 export interface ConsentInput {
   isAdult: true;
   isParentOrGuardian: true;
@@ -87,12 +92,20 @@ export interface Store {
   }): Promise<{ needsEmailConfirm: boolean }>;
   signIn(input: { email: string; password: string }): Promise<void>;
   sendPasswordReset(email: string): Promise<void>;
+  /** Sets a new password for the signed-in parent (used after a reset link). */
+  updatePassword(password: string): Promise<void>;
   signOut(): Promise<void>;
 
   getProfile(): Promise<Profile | null>;
   updateProfile(patch: Partial<Omit<Profile, 'id'>>): Promise<void>;
-  hasConsented(): Promise<boolean>;
+  getConsentState(): Promise<ConsentState>;
   recordConsent(input: ConsentInput): Promise<void>;
+  /** Appends a new consent row with the parent's latest research choice. */
+  setResearchOptIn(optIn: boolean): Promise<void>;
+
+  /** Which surveys this parent has already answered. */
+  listSurveys(): Promise<string[]>;
+  submitSurvey(kind: string, answers: Record<string, unknown>): Promise<void>;
 
   listChildren(): Promise<Child[]>;
   addChild(input: NewChild): Promise<Child>;
@@ -101,6 +114,8 @@ export interface Store {
 
   listPlays(): Promise<Play[]>;
   logPlay(input: {
+    /** Optional client-made id, so a game finished offline keeps its id when synced. */
+    id?: string;
     childId: string;
     day: number;
     gameId: string;
@@ -115,6 +130,8 @@ export interface Store {
   deleteAccount(): Promise<void>;
   /** Aggregate pilot numbers. Founders only (checked in the database). */
   pilotSummary(): Promise<Record<string, unknown>>;
+  /** Anonymous plays and surveys of research opt-ins. Founders only. */
+  pilotExport(): Promise<{ plays: Record<string, unknown>[]; surveys: Record<string, unknown>[] }>;
 }
 
 export class UserFacingError extends Error {}

@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { type Account, type Child, type Play, type Profile, type Store, store } from '../data';
+import { SYNCED_EVENT } from '../data/offline';
 import { journeyState, localDate } from '../domain/journey';
 
 interface FamilyValue {
@@ -9,6 +10,9 @@ interface FamilyValue {
   accountLoading: boolean;
   profile: Profile | null;
   consented: boolean;
+  researchOptIn: boolean;
+  surveysAnswered: string[];
+  loadFailed: boolean;
   children: Child[];
   plays: Play[];
   loading: boolean;
@@ -75,9 +79,22 @@ export function FamilyProvider({ children: node }: { children: ReactNode }) {
   const profileQ = useQuery({ queryKey: ['family', uid, 'profile'], queryFn: () => s.getProfile(), enabled });
   const consentQ = useQuery({
     queryKey: ['family', uid, 'consent'],
-    queryFn: () => s.hasConsented(),
+    queryFn: () => s.getConsentState(),
     enabled,
   });
+  // Not part of the loading gate: a survey hiccup must never block today's game.
+  const surveysQ = useQuery({
+    queryKey: ['family', uid, 'surveys'],
+    queryFn: () => s.listSurveys(),
+    enabled,
+    retry: false,
+  });
+  // Games finished offline have now reached the server: show the true state.
+  useEffect(() => {
+    const onSynced = () => void qc.invalidateQueries({ queryKey: ['family'] });
+    window.addEventListener(SYNCED_EVENT, onSynced);
+    return () => window.removeEventListener(SYNCED_EVENT, onSynced);
+  }, [qc]);
   const childrenQ = useQuery({
     queryKey: ['family', uid, 'children'],
     queryFn: () => s.listChildren(),
@@ -94,7 +111,11 @@ export function FamilyProvider({ children: node }: { children: ReactNode }) {
       account,
       accountLoading: accountQ.isPending,
       profile: profileQ.data ?? null,
-      consented: consentQ.data ?? false,
+      consented: consentQ.data?.consented ?? false,
+      researchOptIn: consentQ.data?.researchOptIn ?? false,
+      surveysAnswered: surveysQ.data ?? [],
+      // A failed load (no internet and nothing saved) is not the same as "no children yet".
+      loadFailed: Boolean(childrenQ.isError || consentQ.isError || profileQ.isError || playsQ.isError),
       children: kids,
       plays: playsQ.data ?? [],
       loading:
@@ -116,6 +137,8 @@ export function FamilyProvider({ children: node }: { children: ReactNode }) {
       accountQ.isPending,
       profileQ,
       consentQ,
+      surveysQ.data,
+      childrenQ.isError,
       kids,
       playsQ,
       enabled,

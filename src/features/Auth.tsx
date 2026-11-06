@@ -7,7 +7,7 @@ import { Button, Card, Field, inputClass, Logo, Notice } from '../components/ui'
 import { UserFacingError } from '../data';
 
 // Must match Supabase → Authentication → Email → Minimum password length.
-const MIN_PASSWORD = 8;
+export const MIN_PASSWORD = 8;
 
 export function Auth() {
   const { store, account, refresh } = useFamily();

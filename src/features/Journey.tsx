@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
 import { AreaArt } from '../components/AreaArt';
 import { shortName } from '../components/ChildSwitcher';
+import { FeedbackForm, hasFeedback } from '../components/Feedback';
 import { AreaChip, cx, EvidenceStars, LinkButton, Md, PageHeader, Sheet } from '../components/ui';
 import { AREA_INFO, getBand } from '../content';
 import { AREAS, type Game } from '../content/types';
@@ -154,7 +155,7 @@ function AreasExplored({ games, done }: { games: Game[]; done: number }) {
             style={
               n
                 ? {
-                    color: `var(--color-area-${a})`,
+                    color: `color-mix(in srgb, var(--color-area-${a}) 60%, var(--pg-ink))`,
                     background: `color-mix(in srgb, var(--color-area-${a}) 13%, transparent)`,
                   }
                 : undefined
@@ -264,11 +265,42 @@ function DayPreview({
               <p className="mt-1 font-display text-lg">“{play.note}”</p>
             </div>
           ) : null}
+          {play ? <PlayFeedback play={play} /> : null}
           <LinkButton to={`/play/${child.id}/${game.day}`} size="lg">
             {status === 'done' ? 'Replay this game' : 'Play today’s game'} <ArrowRight className="size-4" />
           </LinkButton>
         </div>
       ) : null}
     </Sheet>
+  );
+}
+
+/** Add or change feedback for a day that's already played. */
+function PlayFeedback({ play }: { play: Play }) {
+  const { refresh } = useFamily();
+  const [open, setOpen] = useState(false);
+  if (open) {
+    return (
+      <div className="rounded-3xl border border-line bg-card p-4">
+        <FeedbackForm
+          play={play}
+          onSaved={() => {
+            setOpen(false);
+            void refresh();
+          }}
+          onSkip={() => setOpen(false)}
+          skipLabel="Cancel"
+        />
+      </div>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={() => setOpen(true)}
+      className="text-sm font-semibold text-neel hover:underline"
+    >
+      {hasFeedback(play) ? 'Change how it went' : 'Tell us how it went'}
+    </button>
   );
 }

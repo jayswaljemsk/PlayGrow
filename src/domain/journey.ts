@@ -86,3 +86,41 @@ export function durationMinutes(duration: string): number {
   const n = Number(duration.match(/\d+/)?.[0]);
   return Number.isFinite(n) && n > 0 ? n : 5;
 }
+
+export type SurveyDue = 'baseline' | 'week1' | 'week2' | 'endline';
+
+/**
+ * Which survey (if any) to offer now (Doc 08: Day 0, Day 7, Day 14, Day 21).
+ * Baseline only makes sense before any play. The endline opens when a child
+ * finishes, or 21 days after the first play for families who stopped early.
+ */
+export function surveyDue(input: {
+  researchOptIn: boolean;
+  answered: string[];
+  /** Most days played by any child in the family. */
+  maxDone: number;
+  firstPlayedOn: string | null;
+  today: string;
+}): SurveyDue | null {
+  const { researchOptIn, answered, maxDone, firstPlayedOn, today } = input;
+  if (!researchOptIn) return null;
+  const open = (k: SurveyDue) => !answered.includes(k);
+  const daysSinceFirst = firstPlayedOn
+    ? Math.floor((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${firstPlayedOn}T00:00:00Z`)) / 86_400_000)
+    : 0;
+  if (maxDone === 0) return open('baseline') ? 'baseline' : null;
+  if ((maxDone >= PILOT_DAYS || daysSinceFirst >= 21) && open('endline')) return 'endline';
+  if (maxDone >= PILOT_DAYS) return null;
+  if (maxDone >= 14 && open('week2')) return 'week2';
+  if (maxDone >= 7 && maxDone < 14 && open('week1')) return 'week1';
+  return null;
+}
+
+/** Suggestion from the last rating (the only per-child logic, per Doc 09 §2). */
+export function levelHint(
+  lastRating: 'easy' | 'right' | 'hard' | null | undefined,
+): 'easier' | 'harder' | null {
+  if (lastRating === 'hard') return 'easier';
+  if (lastRating === 'easy') return 'harder';
+  return null;
+}

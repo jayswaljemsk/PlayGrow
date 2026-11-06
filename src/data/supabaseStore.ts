@@ -118,7 +118,7 @@ export function createSupabaseStore(): Store {
     },
     async sendPasswordReset(email) {
       const { error } = await sb.auth.resetPasswordForEmail(email.trim(), {
-        redirectTo: `${location.origin}/family`,
+        redirectTo: `${location.origin}/reset-password`,
       });
       friendly(error);
     },
@@ -158,10 +158,42 @@ export function createSupabaseStore(): Store {
         friendly(authError);
       }
     },
-    async hasConsented() {
-      const { count, error } = await sb.from('consents').select('id', { count: 'exact', head: true });
+    async updatePassword(password) {
+      const { error } = await sb.auth.updateUser({ password });
       friendly(error);
-      return (count ?? 0) > 0;
+    },
+    async getConsentState() {
+      // Consents are append-only, so the newest row holds the current choice.
+      const { data, error } = await sb
+        .from('consents')
+        .select('pilot_research')
+        .order('accepted_at', { ascending: false })
+        .order('id', { ascending: false })
+        .limit(1);
+      friendly(error);
+      const latest = data?.[0];
+      return { consented: Boolean(latest), researchOptIn: Boolean(latest?.pilot_research) };
+    },
+    async setResearchOptIn(optIn) {
+      const { error } = await sb.from('consents').insert({
+        user_id: await uid(),
+        policy_version: POLICY_VERSION,
+        is_adult: true,
+        is_parent_or_guardian: true,
+        pilot_research: optIn,
+      });
+      friendly(error);
+    },
+    async listSurveys() {
+      const { data, error } = await sb.from('surveys').select('kind');
+      friendly(error);
+      return (data ?? []).map((r) => r.kind as string);
+    },
+    async submitSurvey(kind, answers) {
+      const { error } = await sb.from('surveys').insert({ user_id: await uid(), kind, answers });
+      // Already answered (e.g. a double tap or a second device) counts as done.
+      if (error?.code === '23505') return;
+      friendly(error);
     },
     async recordConsent({ pilotResearch }) {
       const { error } = await sb.from('consents').insert({
@@ -216,6 +248,7 @@ export function createSupabaseStore(): Store {
       const { data, error } = await sb
         .from('plays')
         .insert({
+          ...(input.id ? { id: input.id } : {}),
           user_id: await uid(),
           child_id: input.childId,
           day: input.day,
@@ -289,6 +322,14 @@ export function createSupabaseStore(): Store {
       const { error } = await sb.rpc('delete_my_account');
       friendly(error);
       await sb.auth.signOut({ scope: 'local' });
+    },
+    async pilotExport() {
+      const { data, error } = await sb.rpc('pilot_export');
+      if (error && /Not allowed/.test(error.message)) {
+        throw new UserFacingError('This page is for PlayGrow founders only.');
+      }
+      friendly(error);
+      return data as { plays: Record<string, unknown>[]; surveys: Record<string, unknown>[] };
     },
     async pilotSummary() {
       const { data, error } = await sb.rpc('pilot_summary');

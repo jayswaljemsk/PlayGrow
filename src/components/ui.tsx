@@ -88,7 +88,8 @@ export function AreaChip({ area, className }: { area: AreaId; className?: string
         className,
       )}
       style={{
-        color: `var(--color-area-${area})`,
+        // Mixed with the text colour: readable (at least 4.5:1) for all areas in both themes.
+        color: `color-mix(in srgb, var(--color-area-${area}) 60%, var(--pg-ink))`,
         background: `color-mix(in srgb, var(--color-area-${area}) 13%, transparent)`,
       }}
     >

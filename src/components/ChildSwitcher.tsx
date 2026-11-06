@@ -79,7 +79,6 @@ export function ChildSwitcher() {
         type="button"
         onClick={() => setOpen(true)}
         className="flex min-w-0 items-center gap-2.5 rounded-2xl border border-line bg-card py-1.5 pr-2.5 pl-1.5 text-left shadow-card transition hover:bg-paper-2 active:scale-[0.98]"
-        aria-label={`Playing with ${active.nickname}. ${kids.length > 1 ? 'Switch child' : 'Manage children'}`}
       >
         <ChildAvatar child={active} size="sm" />
         <span className="min-w-0 leading-tight">
@@ -96,7 +95,8 @@ export function ChildSwitcher() {
             +{kids.length - 1}
           </span>
         ) : null}
-        <ChevronDown className="size-4 shrink-0 text-ink-3" />
+        <ChevronDown className="size-4 shrink-0 text-ink-3" aria-hidden />
+        <span className="sr-only">{kids.length > 1 ? ', switch child' : ', manage children'}</span>
       </button>
 
       <Sheet open={open} onClose={() => setOpen(false)} title="Who are you playing with?">
