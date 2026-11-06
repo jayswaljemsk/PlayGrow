@@ -59,6 +59,18 @@ Medical emergencies are never handled through PlayGrow: tell the family to call 
 
 **Access:** only founders listed in the `admins` table see the dashboard, and it shows totals only. Protect the Supabase and Cloudflare accounts with strong passwords and two-factor sign-in.
 
+## Measured speed (live site, 6 Nov)
+
+First visit on a phone-sized screen, with the processor slowed 4× to imitate a budget Android phone.
+
+| Connection | First content | Main content |
+|---|---|---|
+| Slow 4G (5 runs) | 1.7–2.8s | 3.8–5.1s, median 4.2s |
+| Slow 3G (1 run, before font preloading) | 5.1s | 9.1s |
+| Repeat visit, Slow 4G (1 run) | 0.6s | 1.1s |
+
+These are lab figures. Check them on a real budget phone during the 12–13 Nov regression.
+
 ## Known limits for the pilot
 
 - **Reminders** are a calendar event on the parent's phone, plus your WhatsApp messages. Push notifications are not built: they need more infrastructure and don't work on iPhone unless the app is installed.
