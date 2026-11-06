@@ -62,8 +62,10 @@
   color-scheme: light;
 }
 
+/* Dark appears twice on purpose: once for devices set to dark, unless the parent
+   chose Light, and once for a parent who chose Dark. A test keeps them identical. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --pg-paper: #14171c;
     --pg-paper-2: #1b1f26;
     --pg-card: #20252d;
@@ -91,6 +93,35 @@
     --color-area-bond: #c39be0;
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --pg-paper: #14171c;
+  --pg-paper-2: #1b1f26;
+  --pg-card: #20252d;
+  --pg-ink: #f2ede4;
+  --pg-ink-2: #c3bfb6;
+  --pg-ink-3: #a5a29b;
+  --pg-line: #2f3540;
+  --pg-neel: #8f9cf2;
+  --pg-neel-soft: #262c4d;
+  --pg-on-neel: #12152b;
+  --pg-haldi: #f5c35f;
+  --pg-haldi-soft: #3a3020;
+  --pg-terra: #ec8a63;
+  --pg-terra-soft: #3d261e;
+  --pg-leaf: #74c596;
+  --pg-leaf-soft: #1d3326;
+  --pg-on-terra: #2a120a;
+  --pg-on-leaf: #0f2418;
+  --color-area-talk: #9aa6f5;
+  --color-area-think: #5cc8c8;
+  --color-area-move: #f0916b;
+  --color-area-feel: #ec8db0;
+  --color-area-create: #f0c35a;
+  --color-area-habits: #7fc99c;
+  --color-area-bond: #c39be0;
+  color-scheme: dark;
 }
 
 /* Base element styles live in Tailwind's base layer so component utilities

@@ -12,6 +12,9 @@ const ASSETS = `playgrow-assets-${VERSION}`;
 // lose saved recordings every time we ship. Also named in src/lib/audioCache.ts.
 const AUDIO = 'playgrow-audio-v1';
 
+// Small files every page uses. theme.js holds up the first paint, so it must never wait on the network.
+const SHELL_FILES = ['/theme.js', '/manifest.webmanifest', '/icon.svg'];
+
 // On a weak signal a page can hang for a long time without ever failing.
 const NAVIGATION_TIMEOUT_MS = 3000;
 
@@ -21,9 +24,7 @@ self.addEventListener('install', (event) => {
       // 'reload' skips the browser's HTTP cache, so the saved page always matches this version.
       caches
         .open(SHELL)
-        .then((c) =>
-          c.addAll(['/', '/manifest.webmanifest', '/icon.svg'].map((u) => new Request(u, { cache: 'reload' }))),
-        ),
+        .then((c) => c.addAll(['/', ...SHELL_FILES].map((u) => new Request(u, { cache: 'reload' })))),
       // All or nothing: a failed install keeps the previous working copy and retries on the next visit.
       caches
         .open(ASSETS)
@@ -120,6 +121,11 @@ self.addEventListener('fetch', (event) => {
 
   if (req.mode === 'navigate') {
     event.respondWith(navigationResponse(event));
+    return;
+  }
+
+  if (SHELL_FILES.includes(url.pathname)) {
+    event.respondWith(caches.match(req).then((hit) => hit || fetch(req)));
     return;
   }
 

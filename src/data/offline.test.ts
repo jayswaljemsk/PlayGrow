@@ -170,4 +170,14 @@ describe('offline layer', () => {
     expect(localStorage.getItem('other-app')).toBe('keep');
     clearLocalData();
   });
+
+  it('keeps the theme choice on sign-out, because it belongs to the device', async () => {
+    const { store } = setup();
+    await store.listChildren();
+    localStorage.setItem('playgrow-theme', 'dark');
+    await store.signOut();
+    expect(localStorage.getItem('playgrow-offline-children')).toBeNull();
+    expect(localStorage.getItem('playgrow-theme')).toBe('dark');
+    clearLocalData();
+  });
 });

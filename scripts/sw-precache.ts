@@ -50,6 +50,7 @@ export function swPrecache(): Plugin {
           .update(source)
           .update(files.join('\n'))
           .update(readFileSync(join(dir, 'index.html')))
+          .update(readFileSync(join(dir, 'theme.js')))
           .digest('hex')
           .slice(0, 12);
         writeFileSync(path, stampServiceWorker(source, version, files));

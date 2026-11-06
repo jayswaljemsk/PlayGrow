@@ -5,11 +5,14 @@ import {
   Download,
   LogOut,
   MessageCircle,
+  Monitor,
+  Moon,
   Pencil,
   Phone,
   Plus,
   ShieldAlert,
   ShieldCheck,
+  Sun,
   Trash2,
 } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
@@ -23,6 +26,7 @@ import { type Child, type Language, UserFacingError } from '../data';
 import { journeyState, PILOT_DAYS } from '../domain/journey';
 import { config } from '../lib/env';
 import { downloadReminder } from '../lib/reminder';
+import { getThemeChoice, setThemeChoice, type ThemeChoice } from '../lib/theme';
 import { ChildForm } from './Onboarding';
 
 /** Settings-style page: children, the parent's details, privacy, account. */
@@ -62,6 +66,10 @@ export function Family() {
             description="Used for your greeting, voice notes and reminders."
           >
             <DetailsForm />
+          </SettingsSection>
+
+          <SettingsSection title="Appearance" description="Applies straight away, on this device.">
+            <ThemePicker />
           </SettingsSection>
         </div>
 
@@ -349,6 +357,45 @@ function DetailsForm() {
           </Button>
         </div>
       </form>
+    </Card>
+  );
+}
+
+/* ------------------------------------------------------------ appearance */
+
+const THEMES: [ThemeChoice, string, typeof Sun][] = [
+  ['system', 'System default', Monitor],
+  ['light', 'Light', Sun],
+  ['dark', 'Dark', Moon],
+];
+
+function ThemePicker() {
+  const [choice, setChoice] = useState<ThemeChoice>(getThemeChoice);
+  return (
+    <Card className="p-2">
+      <fieldset className="grid grid-cols-3 gap-1">
+        <legend className="sr-only">Theme</legend>
+        {THEMES.map(([value, label, Icon]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={choice === value}
+            onClick={() => {
+              setChoice(value);
+              setThemeChoice(value);
+            }}
+            className={cx(
+              'flex min-h-20 flex-col items-center justify-center gap-1.5 rounded-2xl border px-1 py-2 text-center text-sm font-semibold transition',
+              choice === value
+                ? 'border-neel bg-neel-soft text-neel'
+                : 'border-transparent text-ink-2 hover:bg-paper-2',
+            )}
+          >
+            <Icon className="size-5" aria-hidden />
+            {label}
+          </button>
+        ))}
+      </fieldset>
     </Card>
   );
 }

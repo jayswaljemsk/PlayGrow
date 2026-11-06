@@ -147,6 +147,21 @@ test('a voice note played once replays with no signal', async ({ page }) => {
   expect(part).toEqual({ status: 206, range: `bytes 10-19/${SILENT_MP3.length}`, size: 10 });
 });
 
+test('a chosen theme still applies with no signal', async ({ page }) => {
+  const site = await startSite();
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto(site.url);
+  await waitForOfflineReady(page);
+  expect(await savedFiles(page)).toContain('/theme.js');
+  await page.evaluate(() => localStorage.setItem('playgrow-theme', 'dark'));
+
+  await site.stop();
+
+  await page.goto(site.url);
+  await expect(page.getByRole('heading', { name: /One small game a day/ })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe('dark');
+});
+
 test('a server error does not break or replace the saved app', async ({ page }) => {
   const site = await startSite();
   await page.goto(site.url);

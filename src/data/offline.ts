@@ -34,11 +34,14 @@ function write(key: string, value: unknown) {
   }
 }
 
+/** Not family data: demo mode has its own store, and the theme belongs to the device. */
+const KEEP_ON_SIGN_OUT = ['playgrow-demo-v1', 'playgrow-theme'];
+
 /** Removes everything this device stored for the signed-in family. */
 export function clearLocalData() {
   try {
     for (const k of Object.keys(localStorage)) {
-      if (k.startsWith(PREFIX) && k !== 'playgrow-demo-v1') localStorage.removeItem(k);
+      if (k.startsWith(PREFIX) && !KEEP_ON_SIGN_OUT.includes(k)) localStorage.removeItem(k);
     }
   } catch {
     /* ignore */
