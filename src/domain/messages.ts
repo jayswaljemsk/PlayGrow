@@ -8,9 +8,20 @@ const plain = (s: string) => s.replace(/\*\*?(.+?)\*\*?/g, '$1');
 
 export const UNDER_THREE_WARNING = 'Under 3: nothing small enough to fit through a toilet-paper roll.';
 
+/** For messages going to many families: the parent says their own child's name here. */
+export const NAME_BLANK = '[child’s name]';
+
+/**
+ * False only when a script says there is nothing beyond the age group's standing
+ * rule. Exact wordings on purpose: "None. Keep stories gentle…" is a real safety
+ * line and must always be shown.
+ */
+export const hasOwnSafetyLine = (safety: string) =>
+  !/^none( beyond the standing rule)?\.?$/i.test(safety.trim());
+
 export function gameMessage(game: Game, band: Pick<BandInfo, 'standingSafety'>): string {
   const title = `${game.title}${game.titleLocal ? ` (${game.titleLocal})` : ''}`;
-  const safety = /^none\.?$/i.test(game.safety.trim()) ? [] : [plain(game.safety)];
+  const safety = hasOwnSafetyLine(game.safety) ? [plain(game.safety)] : [];
   return [
     `*Today’s PlayGrow game: ${title}*`,
     `About ${game.duration}`,

@@ -28,7 +28,7 @@ import { getBand, getGame, getMicroLesson, personalizeGame } from '../content';
 import type { BandInfo, Game } from '../content/types';
 import { type Play as PlayRow, UserFacingError } from '../data';
 import { dayStatus, levelHint } from '../domain/journey';
-import { gameMessage } from '../domain/messages';
+import { gameMessage, hasOwnSafetyLine } from '../domain/messages';
 
 export function Play() {
   const { childId = '', day: dayParam = '' } = useParams();
@@ -395,7 +395,6 @@ function Header({
 }
 
 function BeforeYouStart({ game, band, childId }: { game: Game; band: BandInfo; childId: string }) {
-  const safetyIsNone = /^none\.?$/i.test(game.safety.trim());
   return (
     <Section title="Before you start" icon={<ShieldAlert className="size-4" />} tone="terra">
       <p className="mb-1 text-sm font-semibold">You need</p>
@@ -421,7 +420,7 @@ function BeforeYouStart({ game, band, childId }: { game: Game; band: BandInfo; c
       ) : null}
       <div className="mt-4 rounded-2xl bg-terra-soft px-4 py-3 text-[15px] leading-relaxed">
         <p className="font-semibold">⚠ Safety</p>
-        {!safetyIsNone ? (
+        {hasOwnSafetyLine(game.safety) ? (
           <p className="text-ink-2">
             <Md text={game.safety} />
           </p>

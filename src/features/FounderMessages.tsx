@@ -4,7 +4,7 @@ import { Button, Card, cx, Field, inputClass, Notice } from '../components/ui';
 import { getBand, keepAsideFor, personalizeGame } from '../content';
 import type { BandId } from '../content/types';
 import { PILOT_DAYS } from '../domain/journey';
-import { gameMessage, keepAsideMessage } from '../domain/messages';
+import { gameMessage, keepAsideMessage, NAME_BLANK } from '../domain/messages';
 
 const BANDS: BandId[] = ['A', 'B', 'C', 'D'];
 const bandNames = Object.fromEntries(BANDS.map((id) => [id, getBand(id).band.name])) as Record<
@@ -31,7 +31,7 @@ export function FounderMessages() {
   const message =
     kind === 'game'
       ? game
-        ? gameMessage(personalizeGame(game, 'your child'), content.band)
+        ? gameMessage(personalizeGame(game, NAME_BLANK), content.band)
         : ''
       : week
         ? keepAsideMessage(week, bandNames)
