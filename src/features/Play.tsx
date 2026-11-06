@@ -591,7 +591,7 @@ function StepPlayer({
         <Button variant="secondary" onClick={prev} disabled={i === 0} aria-label="Previous step">
           <ArrowLeft className="size-5" />
         </Button>
-        <Button variant="ghost" onClick={onPhoneDown}>
+        <Button variant="ghost" onClick={onPhoneDown} aria-label="Phone-Down Mode">
           <MoonStar className="size-4" /> <span className="hidden sm:inline">Phone-Down</span>
         </Button>
         <div className="flex-1" />

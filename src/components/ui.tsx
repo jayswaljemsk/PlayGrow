@@ -14,7 +14,7 @@ const variants: Record<Variant, string> = {
   haldi: 'bg-haldi text-[#2a1d02] shadow-card hover:brightness-105 active:brightness-95',
   secondary: 'bg-card text-ink border border-line shadow-card hover:bg-paper-2',
   ghost: 'text-ink-2 hover:bg-paper-2',
-  danger: 'bg-terra text-white hover:brightness-110',
+  danger: 'bg-terra text-on-terra hover:brightness-110',
 };
 const base =
   'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none';

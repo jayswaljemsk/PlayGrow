@@ -1,0 +1,171 @@
+import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+import {
+  addChild,
+  createAccount,
+  DAY_TWO,
+  expect,
+  freezeDate,
+  giveConsent,
+  openTodaysGame,
+  saveTheGame,
+  setUpFamily,
+  test,
+} from './helpers';
+
+const SIGNED_OUT = ['/', '/auth', '/auth?mode=signup', '/privacy'];
+const SIGNED_IN = ['/today', '/journey', '/moments', '/family'];
+
+const settled = (page: Page) =>
+  // Let entrance animations finish, so colour checks see the final colours.
+  page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+
+/** Soft checks: one run reports every problem on every screen, not just the first. */
+async function expectAccessible(page: Page, name: string) {
+  await settled(page);
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  const summary = violations.flatMap((v) =>
+    v.nodes.map((n) => {
+      const d = n.any[0]?.data as { fgColor?: string; bgColor?: string; contrastRatio?: number } | null;
+      const colours = d?.contrastRatio ? ` ${d.fgColor} on ${d.bgColor} = ${d.contrastRatio}` : '';
+      return `${name}: ${v.id}${colours} :: ${n.html.slice(0, 100)}`;
+    }),
+  );
+  expect.soft(summary).toEqual([]);
+}
+
+async function expectNoSidewaysScroll(page: Page, name: string) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect.soft(overflow, `${name} scrolls sideways by ${overflow}px`).toBeLessThanOrEqual(0);
+}
+
+async function checkPage(page: Page, path: string, name = path) {
+  await page.goto(path);
+  await expect(page.locator('h1').first()).toBeVisible();
+  await expectNoSidewaysScroll(page, name);
+  await expectAccessible(page, name);
+}
+
+// These walk many screens, each with a full accessibility scan.
+test.describe.configure({ timeout: 120_000 });
+
+test.beforeEach(async ({ page }) => {
+  await freezeDate(page);
+});
+
+for (const colorScheme of ['light', 'dark'] as const) {
+  test.describe(`${colorScheme} theme`, () => {
+    test.beforeEach(async ({ page }) => {
+      await page.emulateMedia({ colorScheme });
+    });
+
+    test('signed-out pages are accessible and fit', async ({ page }) => {
+      for (const path of SIGNED_OUT) await checkPage(page, path);
+    });
+
+    test('a new family: every screen is accessible and fits', async ({ page }) => {
+      await createAccount(page);
+      await expectAccessible(page, 'consent step');
+      await giveConsent(page, { research: true });
+      await expectAccessible(page, 'add child step');
+      await addChild(page, 'Chiku');
+      await expectAccessible(page, 'children added');
+      await page.getByRole('button', { name: 'Start Day 1' }).click();
+      await expect(page).toHaveURL(/\/today$/);
+
+      for (const path of SIGNED_IN) await checkPage(page, path);
+
+      await page.goto('/survey/baseline');
+      await expectAccessible(page, 'survey intro');
+      await page.getByRole('button', { name: 'Start' }).click();
+      await expectAccessible(page, 'survey question');
+
+      await page.goto('/today');
+      await page.getByRole('button', { name: 'Not today' }).click();
+      await expectAccessible(page, 'not today sheet');
+      await page.keyboard.press('Escape');
+
+      // Phones and tablets switch children from the header; desktop lists them in the sidebar.
+      const switcher = page.getByRole('button', { name: /Playing with/ });
+      if (await switcher.isVisible()) {
+        await switcher.click();
+        await expectAccessible(page, 'child switcher');
+        await page.keyboard.press('Escape');
+      }
+
+      await page.goto('/family');
+      await page.getByRole('button', { name: 'Delete my account' }).click();
+      await expectAccessible(page, 'delete sheet');
+    });
+
+    test('after playing: every screen is accessible and fits', async ({ page }) => {
+      await setUpFamily(page);
+      const childId = await openTodaysGame(page);
+      await checkPage(page, `/play/${childId}/1`, 'game page');
+
+      await saveTheGame(page);
+      await expectAccessible(page, 'feedback sheet');
+      await page.getByRole('button', { name: 'Too hard' }).click();
+      await page.getByLabel(/Moment Note/).fill('She laughed the whole time');
+      await page.getByRole('button', { name: 'Save' }).click();
+      await expectAccessible(page, 'thank-you sheet');
+      await page.getByRole('button', { name: 'See you tomorrow' }).click();
+      await expect(page).toHaveURL(/\/today$/);
+
+      for (const path of SIGNED_IN) await checkPage(page, path, `${path} after playing`);
+
+      await freezeDate(page, DAY_TWO);
+      await checkPage(page, '/today', 'next morning');
+      await checkPage(page, `/play/${childId}/2`, 'game with level hint');
+      await page
+        .getByRole('button', { name: /Step-by-step/ })
+        .first()
+        .click();
+      await expectAccessible(page, 'step-by-step player');
+    });
+  });
+}
+
+test('very long names and emails do not break the smallest phones', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone layout only');
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const path of SIGNED_OUT) {
+    await page.goto(path);
+    await expectNoSidewaysScroll(page, `${path} at 320px`);
+  }
+
+  const parent = 'W'.repeat(60);
+  await createAccount(
+    page,
+    parent,
+    `${'long.parent.address'.repeat(3)}@a-very-long-domain-name.example.test`,
+  );
+  await expectNoSidewaysScroll(page, 'consent at 320px');
+  await giveConsent(page);
+  await addChild(page, 'W'.repeat(30));
+  await expectNoSidewaysScroll(page, 'children added at 320px');
+  await page.getByRole('button', { name: 'Start Day 1' }).click();
+  await expect(page).toHaveURL(/\/today$/);
+
+  for (const path of SIGNED_IN) {
+    await page.goto(path);
+    await expect(page.locator('h1').first()).toBeVisible();
+    await expectNoSidewaysScroll(page, `${path} at 320px`);
+  }
+  await page.goto('/today');
+  const childId = await openTodaysGame(page);
+  await expectNoSidewaysScroll(page, 'game page at 320px');
+  await page.goto(`/play/${childId}/1`);
+  await saveTheGame(page);
+  await expectNoSidewaysScroll(page, 'feedback at 320px');
+});
+
+test('pages send the security headers', async ({ page }) => {
+  const response = await page.goto('/');
+  const headers = response?.headers() ?? {};
+  expect(headers['content-security-policy']).toContain("default-src 'self'");
+  expect(headers['x-frame-options']).toBe('DENY');
+  expect(headers['x-content-type-options']).toBe('nosniff');
+});

@@ -53,7 +53,7 @@ export function Moments() {
         </Card>
       ) : null}
 
-      <div className="mb-6 grid gap-3 md:grid-cols-3">
+      <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-3">
         <div className="grid grid-cols-2 gap-3 md:col-span-2">
           <Stat value={`${plays.length}`} suffix={`/${PILOT_DAYS}`} label="Days played" tone="text-neel" />
           <Stat value={`${loved}`} label={`${name} loved it`} tone="text-terra" />

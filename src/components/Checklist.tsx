@@ -64,7 +64,7 @@ export function Checklist({
                 <span
                   className={cx(
                     'mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 transition',
-                    on ? 'border-leaf bg-leaf text-white' : 'border-ink-3',
+                    on ? 'border-leaf bg-leaf text-on-leaf' : 'border-ink-3',
                   )}
                 >
                   {on ? <Check className="size-3.5" strokeWidth={3} /> : null}

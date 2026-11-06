@@ -39,7 +39,7 @@ export function Family() {
         Your children, your details and your privacy choices.
       </PageHeader>
 
-      <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
         <div className="space-y-8">
           <SettingsSection
             title="Children"

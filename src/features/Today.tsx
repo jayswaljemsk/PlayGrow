@@ -160,7 +160,7 @@ function TodayHero({ child }: { child: Child }) {
         <div className="flex min-w-0 flex-col">
           <div className="space-y-3.5 p-5 md:space-y-4 md:p-7">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
+              <p className="min-w-0 text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">
                 {shortName(child.nickname)} · Day {shownDay} of {PILOT_DAYS}
                 {game.dayKind ? ` · ${game.dayKind}` : ''}
               </p>
@@ -322,7 +322,7 @@ function WeekDay({ day, child, state }: { day: number; child: Child; state: Jour
     <span
       className={cx(
         'flex aspect-square flex-col items-center justify-center rounded-2xl text-xs font-bold transition md:aspect-auto md:h-14 lg:aspect-square lg:h-auto',
-        status === 'done' && 'bg-leaf text-white',
+        status === 'done' && 'bg-leaf text-on-leaf',
         status === 'today' && 'bg-haldi text-[#2a1d02] ring-4 ring-haldi/30',
         status === 'waiting' && 'bg-haldi-soft text-ink-2',
         status === 'locked' && 'bg-paper-2 text-ink-3',

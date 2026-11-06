@@ -118,7 +118,7 @@ function DayNode({ status, day }: { status: DayStatus; day: number }) {
     <span
       className={cx(
         'relative z-10 grid size-8 shrink-0 place-items-center rounded-full text-xs font-bold ring-4 ring-paper',
-        status === 'done' && 'bg-leaf text-white',
+        status === 'done' && 'bg-leaf text-on-leaf',
         status === 'today' && 'bg-haldi text-[#2a1d02]',
         status === 'waiting' && 'bg-haldi-soft text-ink-2',
         status === 'locked' && 'bg-paper-2 text-ink-3',
@@ -195,7 +195,7 @@ function DayTile({ game, status, onOpen }: { game: Game; status: DayStatus; onOp
         <span
           className={cx(
             'absolute top-2 left-2 grid size-7 place-items-center rounded-full text-[11px] font-bold',
-            status === 'done' && 'bg-leaf text-white',
+            status === 'done' && 'bg-leaf text-on-leaf',
             status === 'today' && 'bg-haldi text-[#2a1d02]',
             status === 'waiting' && 'bg-haldi-soft text-ink-2',
             status === 'locked' && 'bg-card text-ink-3',

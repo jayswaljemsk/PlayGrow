@@ -97,15 +97,9 @@ createRoot(root).render(
 );
 
 // Offline support in production only, so development never serves stale code.
+// The service worker saves every screen when it installs (see scripts/sw-precache.ts).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     void navigator.serviceWorker.register('/sw.js');
-    // Fetch the main screens once while online, so the service worker can serve
-    // them later with no signal, even if the parent never opened them before.
-    const warm = () => {
-      for (const load of [app.today, app.play, app.journey, app.moments, app.family]) void load();
-    };
-    if ('requestIdleCallback' in window) requestIdleCallback(warm);
-    else setTimeout(warm, 2000);
   });
 }

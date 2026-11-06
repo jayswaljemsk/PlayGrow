@@ -12,7 +12,7 @@ This repository is the **20-day community pilot** build: free, no payments, 80 g
 | Hosting + API | Cloudflare Workers (static assets + a small Hono API) | Free tier, edge near India, zero-egress media |
 | Media | Supabase Storage, public `audio` bucket (R2 later, optional) | Voice notes; no extra account needed for the pilot |
 | Database + login | Supabase Postgres + Auth (Mumbai region) | Row-level security: one family can never read another's data |
-| Quality | Biome (lint/format), Vitest, GitHub Actions | Every push is type-checked, linted and tested |
+| Quality | Biome (lint/format), Vitest, Playwright + axe, GitHub Actions | Every push is type-checked, linted, unit-tested and run through the real app in a browser |
 
 There are no production keys in the code. The browser talks to Supabase with the public key only; every rule is enforced by the database itself (`supabase/migrations`). The Worker holds no database secrets.
 
@@ -37,6 +37,7 @@ src/data/             Store interface + Supabase and demo implementations
 src/features/         Screens: Landing, Auth, Onboarding, Today, Play, Journey, Moments, Family, Privacy, Admin
 src/components/       Design system (ui.tsx) + SOS, Calm Corner, voice note, Phone-Down Mode
 worker/               Cloudflare Worker API + security headers
+e2e/                  Browser tests: parent journeys, accessibility, layout, offline
 supabase/migrations/  Database schema, row-level security and pilot rules (tested in supabase/schema.test.ts)
 public/               Icons, manifest, service worker, generated _headers
 ```
@@ -53,7 +54,7 @@ The status line at the top of each band file (`DRAFT` → `REVIEW` → `APPROVED
 
 Voice notes live in the public `audio` bucket in Supabase Storage (created by `supabase/migrations/20261104010000_audio_bucket.sql`). Upload MP3s in the Supabase dashboard (Storage → audio → Upload), named as in the script pack: `P-B-09-hi.mp3`, `P-B-09-en.mp3`, `ML01-hi.mp3`. Max 2 MB each; the recording guide targets ~300 KB.
 
-The app shows "recording coming soon" (with the readable script) until a file exists. A voice note played once is cached for offline replays.
+The app shows "recording coming soon" (with the readable script) until a file exists. A voice note played once is saved on the phone and replays with no signal.
 
 Later, to cut bandwidth costs, voice notes can move to Cloudflare R2 (see the comment in `wrangler.jsonc`).
 
@@ -62,8 +63,15 @@ Later, to cut bandwidth costs, voice notes can move to Cloudflare R2 (see the co
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local dev server (app + Worker) |
-| `npm run check` | Content build, type-check, lint, all tests |
+| `npm run check` | Content build, type-check, lint, unit and database tests |
+| `npm run e2e` | Browser tests against a demo-mode production build (Brave locally, Chromium in CI). First run in CI style: `npx playwright install chromium` |
 | `npm run build` | Production build into `dist/` |
 | `npm run deploy` | Build and deploy to Cloudflare |
 
 Deployment and Supabase setup: see [docs/SETUP.md](docs/SETUP.md). Launch plan and readiness checklist: see [docs/PILOT_ROLLOUT.md](docs/PILOT_ROLLOUT.md).
+
+## Offline behaviour
+
+`public/sw.js` is stamped at build time with the exact list of app files and a version (`scripts/sw-precache.ts`), so one online visit saves every screen. Nothing needs bumping by hand on a deploy.
+
+To test it, stop a real server as `e2e/offline.spec.ts` does. Browser "offline" emulation blocks the page but not the service worker, so it passes even when nothing was saved.

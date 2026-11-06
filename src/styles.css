@@ -24,6 +24,8 @@
   --color-leaf: var(--pg-leaf);
   --color-leaf-soft: var(--pg-leaf-soft);
   --color-on-neel: var(--pg-on-neel);
+  --color-on-terra: var(--pg-on-terra);
+  --color-on-leaf: var(--pg-on-leaf);
 
   --color-area-talk: #3b4cc0;
   --color-area-think: #0f8282;
@@ -44,17 +46,19 @@
   --pg-card: #ffffff;
   --pg-ink: #1f252d;
   --pg-ink-2: #4b5260;
-  --pg-ink-3: #646a78;
+  --pg-ink-3: #5c6270;
   --pg-line: #e8dfcf;
   --pg-neel: #31409a;
   --pg-neel-soft: #e6e9fb;
   --pg-on-neel: #ffffff;
   --pg-haldi: #f2b33d;
   --pg-haldi-soft: #fdf0d2;
-  --pg-terra: #c4532c;
+  --pg-terra: #ad431e;
   --pg-terra-soft: #fbe4da;
-  --pg-leaf: #2f7a50;
+  --pg-leaf: #2a7148;
   --pg-leaf-soft: #e0f1e6;
+  --pg-on-terra: #ffffff;
+  --pg-on-leaf: #ffffff;
   color-scheme: light;
 }
 
@@ -65,7 +69,7 @@
     --pg-card: #20252d;
     --pg-ink: #f2ede4;
     --pg-ink-2: #c3bfb6;
-    --pg-ink-3: #8f8c86;
+    --pg-ink-3: #a5a29b;
     --pg-line: #2f3540;
     --pg-neel: #8f9cf2;
     --pg-neel-soft: #262c4d;
@@ -76,6 +80,8 @@
     --pg-terra-soft: #3d261e;
     --pg-leaf: #74c596;
     --pg-leaf-soft: #1d3326;
+    --pg-on-terra: #2a120a;
+    --pg-on-leaf: #0f2418;
     --color-area-talk: #9aa6f5;
     --color-area-think: #5cc8c8;
     --color-area-move: #f0916b;
@@ -101,6 +107,8 @@
     font-family: var(--font-sans);
     font-feature-settings: "cv11", "ss01";
     min-height: 100dvh;
+    /* A long name or email with no spaces must wrap, not push the page sideways. */
+    overflow-wrap: break-word;
   }
 
   h1,

@@ -6,6 +6,7 @@ import { getBand, SOS_SAFETY, SOS_STARTERS } from '../content';
 import type { BandId, Game } from '../content/types';
 import type { Language } from '../data';
 import { durationMinutes } from '../domain/journey';
+import { isAudioSaved, saveAudio } from '../lib/audioCache';
 import { config } from '../lib/env';
 import { cx, Md, Notice, Sheet } from './ui';
 
@@ -110,6 +111,7 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
   const [available, setAvailable] = useState<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
   const [showText, setShowText] = useState(false);
+  const [playFailed, setPlayFailed] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
   const src = `${config.audioBaseUrl}/${game.id}-${lang}.mp3`;
 
@@ -117,8 +119,15 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
     let alive = true;
     setAvailable(null);
     setPlaying(false);
-    fetch(src, { method: 'HEAD' })
-      .then((r) => alive && setAvailable(r.ok && (r.headers.get('content-type') ?? '').startsWith('audio/')))
+    setPlayFailed(false);
+    // A saved note plays with no signal, so only ask the server about the others.
+    isAudioSaved(src)
+      .then(async (saved) => {
+        if (saved) return true;
+        const r = await fetch(src, { method: 'HEAD' });
+        return r.ok && (r.headers.get('content-type') ?? '').startsWith('audio/');
+      })
+      .then((ok) => alive && setAvailable(ok))
       .catch(() => alive && setAvailable(false));
     return () => {
       alive = false;
@@ -130,7 +139,9 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
     const a = audio.current;
     if (!a) return;
     if (a.paused) {
-      void a.play();
+      setPlayFailed(false);
+      a.play().catch(() => setPlayFailed(true));
+      void saveAudio(src);
       store.track('audio_played', { game: game.id, lang });
     } else a.pause();
   };
@@ -159,9 +170,11 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
         <div className="min-w-0 flex-1">
           <p className="font-semibold">Voice note</p>
           <p className="text-sm text-ink-2">
-            {available === false
-              ? 'Recording coming soon. Tap to read it instead.'
-              : 'About 40 seconds. Listen, then play.'}
+            {playFailed
+              ? 'Couldn’t play this just now. You can read it below instead.'
+              : available === false
+                ? 'Recording coming soon. Tap to read it instead.'
+                : 'About 40 seconds. Listen, then play.'}
           </p>
         </div>
         <fieldset
@@ -186,6 +199,7 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
         <audio
           ref={audio}
           src={src}
+          crossOrigin="anonymous"
           preload="none"
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
