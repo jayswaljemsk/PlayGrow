@@ -30,10 +30,12 @@ import { type Play as PlayRow, UserFacingError } from '../data';
 import { dayStatus, levelHint } from '../domain/journey';
 import { gameMessage, hasOwnSafetyLine } from '../domain/messages';
 import { shareWasCancelled } from '../domain/shareApp';
+import { useDialogFocus } from '../lib/useDialogFocus';
 
 export function Play() {
   const { childId = '', day: dayParam = '' } = useParams();
   const { children: kids, profile, store } = useFamily();
+  const { toast } = useAppUi();
   const child = kids.find((c) => c.id === childId);
   const { state, plays } = useChildJourney(child);
   const day = Number(dayParam);
@@ -76,7 +78,18 @@ export function Play() {
         if (shareWasCancelled(err)) return;
       }
     }
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    const opened = window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+    if (opened) {
+      opened.opener = null;
+      return;
+    }
+    // Some in-app browsers block new tabs, so the parent still gets something to send.
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Game copied. Paste it in WhatsApp or any chat.');
+    } catch {
+      toast('Couldn’t share from this browser. Try opening PlayGrow in Chrome.');
+    }
   }
 
   const actionProps: ActionProps = {
@@ -491,13 +504,17 @@ function StepPlayer({
   const [i, setI] = useState(0);
   const [sayIndex, setSayIndex] = useState(0);
   const touchX = useRef<number | null>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  useDialogFocus(dialog);
   const last = i === total - 1;
   const next = useCallback(() => setI((v) => Math.min(total - 1, v + 1)), [total]);
   const prev = useCallback(() => setI((v) => Math.max(0, v - 1)), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight' || e.key === ' ') {
+      // Space on a focused button must press that button, not skip ahead.
+      const onButton = e.key === ' ' && e.target instanceof HTMLElement && e.target.closest('button');
+      if (e.key === 'ArrowRight' || (e.key === ' ' && !onButton)) {
         e.preventDefault();
         next();
       } else if (e.key === 'ArrowLeft') prev();
@@ -517,7 +534,9 @@ function StepPlayer({
   // Portal to <body>: the animated page wrapper would otherwise trap a fixed overlay.
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex flex-col bg-paper"
+      ref={dialog}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 flex h-dvh flex-col bg-paper outline-none"
       role="dialog"
       aria-modal="true"
       aria-label={`${game.title}, step by step`}
@@ -532,7 +551,7 @@ function StepPlayer({
         if (end - start > 50) prev();
       }}
     >
-      <div className="mx-auto flex w-full max-w-3xl items-center gap-4 px-5 pt-5">
+      <div className="mx-auto flex w-full max-w-3xl shrink-0 items-center gap-4 px-5 pt-5 [@media(max-height:600px)]:pt-2">
         <button
           type="button"
           onClick={onClose}
@@ -554,35 +573,38 @@ function StepPlayer({
         </span>
       </div>
 
-      <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-6 py-8">
-        <p className="text-sm font-semibold tracking-[0.14em] text-ink-3 uppercase">
-          {game.title} · Step {i + 1}
-        </p>
-        <p
-          key={i}
-          className="animate-slide mt-4 font-display text-[28px] leading-snug font-medium md:text-[40px] md:leading-tight"
-          aria-live="polite"
-        >
-          <Md text={game.steps[i] ?? ''} />
-        </p>
-
-        {say ? (
-          <button
-            type="button"
-            onClick={() => setSayIndex((v) => v + 1)}
-            className="mt-8 max-w-xl self-start rounded-3xl rounded-bl-md bg-haldi-soft px-5 py-4 text-left transition active:scale-[0.99]"
+      {/* Long steps scroll here, so the buttons below always stay on screen. */}
+      <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col overflow-y-auto px-6 py-8 [@media(max-height:600px)]:py-3">
+        <div className="my-auto flex flex-col">
+          <p className="text-sm font-semibold tracking-[0.14em] text-ink-3 uppercase">
+            {game.title} · Step {i + 1}
+          </p>
+          <p
+            key={i}
+            className="animate-slide mt-4 font-display text-[28px] leading-snug font-medium md:text-[40px] md:leading-tight [@media(max-height:600px)]:mt-2 [@media(max-height:600px)]:text-[22px]!"
+            aria-live="polite"
           >
-            <span className="block text-xs font-semibold tracking-[0.14em] text-terra uppercase">
-              Try saying {game.sayThis.length > 1 ? '· tap for another' : ''}
-            </span>
-            <span className="mt-1 block text-lg leading-relaxed">
-              <Md text={say} />
-            </span>
-          </button>
-        ) : null}
+            <Md text={game.steps[i] ?? ''} />
+          </p>
+
+          {say ? (
+            <button
+              type="button"
+              onClick={() => setSayIndex((v) => v + 1)}
+              className="mt-8 max-w-xl self-start rounded-3xl rounded-bl-md bg-haldi-soft px-5 py-4 text-left transition active:scale-[0.99] [@media(max-height:600px)]:mt-3 [@media(max-height:600px)]:py-2.5"
+            >
+              <span className="block text-xs font-semibold tracking-[0.14em] text-terra uppercase">
+                Try saying {game.sayThis.length > 1 ? '· tap for another' : ''}
+              </span>
+              <span className="mt-1 block text-lg leading-relaxed [@media(max-height:600px)]:text-base">
+                <Md text={say} />
+              </span>
+            </button>
+          ) : null}
+        </div>
       </div>
 
-      <div className="safe-bottom mx-auto flex w-full max-w-3xl items-center gap-3 px-5 pb-5">
+      <div className="safe-bottom mx-auto flex w-full max-w-3xl shrink-0 items-center gap-3 px-5 pb-5 [@media(max-height:600px)]:pb-2">
         <Button variant="secondary" onClick={prev} disabled={i === 0} aria-label="Previous step">
           <ArrowLeft className="size-5" />
         </Button>
@@ -606,7 +628,7 @@ function StepPlayer({
           </Button>
         )}
       </div>
-      <p className="hidden pb-3 text-center text-xs text-ink-3 md:block">
+      <p className="hidden shrink-0 pb-3 text-center text-xs text-ink-3 md:block [@media(max-height:600px)]:hidden!">
         Use ← → arrow keys, or swipe on a phone.
       </p>
     </div>,
@@ -701,7 +723,7 @@ function FinishSheet({
             The full game
           </Button>
           <Button size="lg" variant="secondary" busy={busy} onClick={() => log('short')}>
-            The 5-minute version
+            The short version
           </Button>
           <p className="text-center text-xs text-ink-3">Both count. Short days are real days.</p>
           {error ? <Notice tone="warn">{error}</Notice> : null}

@@ -5,8 +5,11 @@ import { useFamily } from '../app/family';
 import { Button, Card, Field, inputClass, Logo, Notice, PasswordInput } from '../components/ui';
 import { MIN_PASSWORD, UserFacingError } from '../data';
 import { ACCOUNT_EXISTS, EMAIL_NOT_CONFIRMED, WRONG_LOGIN } from '../data/friendlyError';
+import { looksLikeEmail } from '../domain/names';
 import { config } from '../lib/env';
 import { inAppBrowserNow } from '../lib/inAppBrowser';
+
+const EMAIL_LOOKS_WRONG = 'That email doesn’t look right. Please check it, like name@gmail.com.';
 
 /** A parent who joined with Google has no password, so a password error needs this pointer. */
 function withGoogleHint(message: string) {
@@ -127,6 +130,10 @@ export function Auth() {
     e.preventDefault();
     setError(null);
     setInfo(null);
+    if (form.email.trim() && !looksLikeEmail(form.email)) {
+      setError(EMAIL_LOOKS_WRONG);
+      return;
+    }
     if (mode === 'signup' && form.password.length < MIN_PASSWORD) {
       setError(`Please use at least ${MIN_PASSWORD} characters for your password.`);
       return;
@@ -170,6 +177,10 @@ export function Auth() {
       setError('Type your email first, then tap “Send a new confirmation email”.');
       return;
     }
+    if (!looksLikeEmail(form.email)) {
+      setError(EMAIL_LOOKS_WRONG);
+      return;
+    }
     setBusy(true);
     try {
       await store.resendConfirmation(form.email);
@@ -184,6 +195,10 @@ export function Auth() {
   async function forgot() {
     if (!form.email) {
       setError('Type your email first, then tap “Forgot password”.');
+      return;
+    }
+    if (!looksLikeEmail(form.email)) {
+      setError(EMAIL_LOOKS_WRONG);
       return;
     }
     setBusy(true);
@@ -284,7 +299,7 @@ export function Auth() {
               type="button"
               onClick={resend}
               disabled={busy}
-              className="mt-3 w-full text-center text-sm font-semibold text-neel hover:underline"
+              className="tap mt-3 w-full text-center text-sm font-semibold text-neel hover:underline"
             >
               Send a new confirmation email
             </button>
@@ -293,7 +308,7 @@ export function Auth() {
             <button
               type="button"
               onClick={forgot}
-              className="mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink"
+              className="tap mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink"
             >
               Forgot password?
             </button>
@@ -303,7 +318,7 @@ export function Auth() {
           {mode === 'signup' ? 'Already have an account?' : 'New to PlayGrow?'}{' '}
           <button
             type="button"
-            className="font-semibold text-neel hover:underline"
+            className="tap font-semibold text-neel hover:underline"
             onClick={() => {
               setError(null);
               setInfo(null);

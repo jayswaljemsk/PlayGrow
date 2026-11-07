@@ -62,7 +62,7 @@ export function Journey() {
                 {g.dayKind ? ` · ${g.dayKind}` : ''}
                 {status === 'today' ? ' · Today' : status === 'waiting' ? ' · Tomorrow' : ''}
               </p>
-              <p className={cx('truncate font-semibold', status === 'locked' ? 'text-ink-3' : 'text-ink')}>
+              <p className={cx('font-semibold', status === 'locked' ? 'text-ink-3' : 'text-ink')}>
                 {status === 'locked' ? 'Opens soon' : g.title}
               </p>
               <div className="mt-1">

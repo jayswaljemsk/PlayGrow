@@ -128,7 +128,7 @@ export function FeedbackForm({
       {onSkip ? (
         <button
           type="button"
-          className="w-full text-center text-sm font-semibold text-ink-3"
+          className="tap w-full text-center text-sm font-semibold text-ink-3"
           onClick={onSkip}
         >
           {skipLabel}

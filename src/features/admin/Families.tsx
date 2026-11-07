@@ -74,7 +74,7 @@ export function Families() {
             <input
               type="search"
               aria-label="Search families"
-              placeholder="Search by name, email, number or child"
+              placeholder="Name, email, number, child"
               className={cx(inputClass, 'pl-12')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -105,7 +105,7 @@ export function Families() {
           {shown.length === 0 ? (
             <Card className="p-6 text-center text-ink-3">No families match.</Card>
           ) : (
-            <ul className="grid gap-3 lg:grid-cols-2">
+            <ul className="grid grid-cols-1 gap-3 lg:grid-cols-2">
               {shown.map((f) => (
                 <li key={f.id}>
                   <button

@@ -26,6 +26,7 @@ import { AreaChip, Button, Card, cx, EvidenceStars, LinkButton, Md, Notice, Shee
 import { getBand, getGame, getMicroLesson, keepAsideFor, personalizeGame } from '../content';
 import { SURVEYS } from '../content/surveys';
 import { type Child, type SkipReason, UserFacingError } from '../data';
+import { firstSentence } from '../domain/firstSentence';
 import { dayStatus, type JourneyState, levelHint, PILOT_DAYS, surveyDue } from '../domain/journey';
 
 function greeting() {
@@ -67,7 +68,7 @@ export function Today() {
         {siblings.length ? (
           <section aria-label="Also today">
             <h2 className="mb-2 text-xs font-semibold tracking-[0.14em] text-ink-3 uppercase">Also today</h2>
-            <div className="grid gap-2 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
               {siblings.map((k) => (
                 <SiblingRow key={k.id} child={k} onSwitch={() => setActiveChildId(k.id)} />
               ))}
@@ -199,9 +200,14 @@ function TodayHero({ child }: { child: Child }) {
                 {plays.at(-1)?.levelFit === 'hard' ? 'an easier' : 'a harder'} way inside.
               </p>
             ) : null}
-            {/* Two lines on phones keep "Let's play" above the fold; full text on larger screens. */}
-            <p className="line-clamp-2 text-[15px] leading-relaxed text-ink-2 md:line-clamp-none md:text-base">
-              <Md text={game.why} />
+            {/* One whole sentence on phones keeps "Let's play" above the fold; full text on larger screens. */}
+            <p className="text-[15px] leading-relaxed text-ink-2 md:text-base">
+              <span className="md:hidden">
+                <Md text={firstSentence(game.why)} />
+              </span>
+              <span className="hidden md:inline">
+                <Md text={game.why} />
+              </span>
             </p>
             <p className="text-sm text-ink-3">
               <span className="font-semibold text-ink-2">You need: </span>
@@ -219,7 +225,10 @@ function TodayHero({ child }: { child: Child }) {
               </LinkButton>
             ) : (
               <>
-                <LinkButton to={`/play/${child.id}/${day}`} className="flex-1 md:flex-none md:px-8">
+                <LinkButton
+                  to={`/play/${child.id}/${day}`}
+                  className="flex-1 whitespace-nowrap md:flex-none md:px-8"
+                >
                   Let’s play <ArrowRight className="size-4" />
                 </LinkButton>
                 <Button variant="ghost" size="sm" onClick={() => setSkipOpen(true)}>
@@ -307,7 +316,7 @@ function WeekCard({ child }: { child: Child }) {
       </ol>
       <Link
         to="/journey"
-        className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-neel hover:underline"
+        className="tap mt-4 inline-flex items-center gap-1 text-sm font-semibold text-neel hover:underline"
       >
         See all 20 days <ArrowRight className="size-3.5" />
       </Link>
@@ -384,7 +393,7 @@ function TipAndKeepAside({ child }: { child: Child }) {
           <h3 className="mt-2 text-xl font-semibold">{lesson.title}</h3>
           <p className="mt-1 text-ink-3 italic">“{lesson.lineHi}”</p>
           <details className="group mt-2">
-            <summary className="cursor-pointer list-none text-sm font-semibold text-neel">
+            <summary className="tap cursor-pointer list-none text-sm font-semibold text-neel">
               <span className="group-open:hidden">Read the 1-minute tip</span>
               <span className="hidden group-open:inline">Hide</span>
             </summary>
@@ -393,7 +402,7 @@ function TipAndKeepAside({ child }: { child: Child }) {
             </p>
           </details>
           <LessonVoice lessonId={lesson.id} language={profile?.language ?? 'hi'} />
-          <Link to="/moments" className="mt-3 block text-sm font-semibold text-neel hover:underline">
+          <Link to="/moments" className="tap mt-3 block text-sm font-semibold text-neel hover:underline">
             All your tips
           </Link>
         </Card>
@@ -438,11 +447,11 @@ function SiblingRow({ child, onSwitch }: { child: Child; onSwitch: () => void })
       <ChildAvatar child={child} />
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{child.nickname}</span>
-        <span className="block truncate text-sm text-ink-3">
+        <span className="block text-sm text-ink-3">
           {getBand(child.band).band.name} · {label}
         </span>
       </span>
-      <span className="text-sm font-semibold text-neel">Switch</span>
+      <span className="shrink-0 text-sm font-semibold text-neel">Switch</span>
     </button>
   );
 }
@@ -550,7 +559,7 @@ function SkipSheet({
           {error ? <Notice tone="warn">{error}</Notice> : null}
           <p className="pt-2 text-center text-xs text-ink-3">
             Or just close this.{' '}
-            <Link to="/journey" className="underline">
+            <Link to="/journey" className="tap underline">
               Replay an old favourite
             </Link>{' '}
             instead.
@@ -594,7 +603,8 @@ function FeedbackPrompt({ child }: { child: Child }) {
   };
   return (
     <Card className="flex flex-wrap items-center gap-3 p-4">
-      <span className="min-w-0 flex-1">
+      {/* The minimum width sends the buttons to their own line on a narrow phone. */}
+      <span className="min-w-[14rem] flex-1">
         <span className="block font-semibold">How did Day {latest.day} go?</span>
         <span className="block text-sm text-ink-3">
           Three quick taps. It helps us suggest the right level.

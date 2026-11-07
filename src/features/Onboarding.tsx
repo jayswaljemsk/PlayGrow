@@ -167,9 +167,7 @@ function ConsentStep() {
         />
       </fieldset>
       <fieldset className="space-y-1.5">
-        <legend className="mb-1.5 block text-sm font-semibold text-ink-2">
-          Voice notes and play lines in
-        </legend>
+        <legend className="mb-1.5 block text-sm font-semibold text-ink-2">Voice notes in</legend>
         <div className="grid grid-cols-2 gap-2">
           {(
             [
@@ -191,6 +189,10 @@ function ConsentStep() {
             </button>
           ))}
         </div>
+        <p className="text-xs text-ink-3">
+          Game steps and talk lines stay the same whichever you choose: simple English with easy Hinglish
+          lines to say.
+        </p>
       </fieldset>
       <PhoneField value={phone} onChange={setPhone} error={phoneError} />
       {error ? <Notice tone="warn">{error}</Notice> : null}

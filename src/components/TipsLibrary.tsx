@@ -1,4 +1,4 @@
-import { ChevronDown, Heart } from 'lucide-react';
+import { ChevronDown, Lightbulb } from 'lucide-react';
 import { useState } from 'react';
 import { useFamily } from '../app/family';
 import { getMicroLessons } from '../content';
@@ -48,14 +48,14 @@ export function TipsLibrary() {
   return (
     <section className="mb-8" aria-label="Tips for you">
       <h2 className="mb-3 flex items-center gap-2 text-xl font-semibold">
-        <Heart className="size-5 text-terra" aria-hidden /> Tips for you
+        <Lightbulb className="size-5 text-terra" aria-hidden /> Tips for you
       </h2>
       {tips.length === 0 ? (
         <Card className="p-5 text-[15px] leading-relaxed text-ink-2">
           Your first one-minute tip arrives after Day 1’s game. Each one stays here to read again.
         </Card>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
           {tips.map((lesson) => (
             <Tip key={lesson.id} lesson={lesson} language={profile?.language ?? 'hi'} />
           ))}

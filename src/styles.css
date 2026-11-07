@@ -298,3 +298,13 @@
     animation: none;
   }
 }
+
+/* Makes a small text link easier to hit with a thumb without moving anything on the page. */
+.tap {
+  position: relative;
+}
+.tap::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+}

@@ -117,10 +117,10 @@ export function ChildSwitcher() {
                   <ChildAvatar child={k} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold">{k.nickname}</span>
-                    <span className="block truncate text-sm text-ink-3">
+                    <span className="block text-sm text-ink-3">
                       Age {Math.floor(getBand(k.band).band.months[0] / 12)} · {getBand(k.band).band.name}
                     </span>
-                    <span className={cx('block truncate text-sm font-semibold', status(k).tone)}>
+                    <span className={cx('block text-sm font-semibold', status(k).tone)}>
                       {status(k).text}
                     </span>
                   </span>

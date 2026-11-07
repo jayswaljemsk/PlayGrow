@@ -74,7 +74,7 @@ export function ResetPassword() {
             <p className="text-ink-2">
               Reset links work once and last an hour. Go to sign in and tap “Forgot password?” for a new one.
             </p>
-            <Link to="/auth" className="inline-block font-semibold text-neel underline">
+            <Link to="/auth" className="tap inline-block font-semibold text-neel underline">
               Go to sign in
             </Link>
           </div>

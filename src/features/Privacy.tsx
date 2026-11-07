@@ -156,7 +156,7 @@ export function Privacy() {
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-ink-2"
+          className="tap inline-flex items-center gap-1 text-sm font-semibold text-ink-2"
         >
           <ArrowLeft className="size-4" /> Back
         </button>
@@ -176,6 +176,7 @@ export function Privacy() {
                 aria-pressed={lang === v}
                 onClick={() => setLang(v)}
                 className={cx(
+                  'tap',
                   'rounded-full px-4 py-1.5',
                   lang === v ? 'bg-card text-ink shadow-card' : 'text-ink-3',
                 )}

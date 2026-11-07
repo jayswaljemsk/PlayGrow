@@ -21,3 +21,8 @@ export function formatName(name: string): string {
 }
 
 export const formatEmail = (email: string) => email.trim().toLowerCase();
+
+/** A quick shape check so a typing slip gets a clear message before anything is sent. */
+export function looksLikeEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+}

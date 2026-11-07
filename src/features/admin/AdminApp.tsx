@@ -91,7 +91,7 @@ export function AdminApp() {
         <DemoBanner />
         <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md md:hidden">
           <Logo />
-          <Link to="/welcome?as=parent" className="text-sm font-semibold text-ink-2">
+          <Link to="/welcome?as=parent" className="tap text-sm font-semibold text-ink-2">
             Parent app
           </Link>
         </header>

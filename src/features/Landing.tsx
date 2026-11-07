@@ -261,7 +261,7 @@ export function Landing() {
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
           <Logo className="opacity-80" />
           <nav className="flex gap-5">
-            <Link to="/privacy" className="hover:text-ink">
+            <Link to="/privacy" className="tap hover:text-ink">
               Privacy
             </Link>
           </nav>

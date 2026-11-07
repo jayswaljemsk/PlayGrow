@@ -93,7 +93,7 @@ export function Moments() {
           back together like a story.
         </Card>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
           {[...withNotes].reverse().map((p) => {
             const g = getGame(child.band, p.day);
             return (

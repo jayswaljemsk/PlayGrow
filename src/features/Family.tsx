@@ -200,7 +200,7 @@ function ChildRow({ child, onEdit, onRemove }: { child: Child; onEdit: () => voi
       <ChildAvatar child={child} />
       <div className="min-w-0 flex-1">
         <p className="truncate font-semibold">{child.nickname}</p>
-        <p className="truncate text-sm text-ink-3">
+        <p className="text-sm text-ink-3">
           Age {Math.floor(band.months[0] / 12)} · {band.name}
         </p>
         <div className="mt-2 flex items-center gap-2">
@@ -291,7 +291,7 @@ function DetailsForm() {
         </span>
         <span className="min-w-0">
           <span className="block text-xs text-ink-3">Signed in as</span>
-          <span className="block truncate text-sm font-semibold">{account?.email}</span>
+          <span className="block text-sm font-semibold break-words">{account?.email}</span>
         </span>
       </div>
 
@@ -316,7 +316,7 @@ function DetailsForm() {
         </Field>
 
         <fieldset>
-          <legend className="mb-1.5 text-sm font-semibold text-ink-2">Voice notes and talk lines</legend>
+          <legend className="mb-1.5 text-sm font-semibold text-ink-2">Voice notes</legend>
           <div className="grid grid-cols-2 gap-1 rounded-2xl bg-paper-2 p-1">
             {(
               [
@@ -338,6 +338,10 @@ function DetailsForm() {
               </button>
             ))}
           </div>
+          <p className="mt-1.5 text-xs text-ink-3">
+            Game steps and talk lines stay the same whichever you choose: simple English with easy Hinglish
+            lines to say.
+          </p>
         </fieldset>
 
         <Field label="Best time for a game" hint="We use this for your reminder. Please pick before 8:30 pm.">
@@ -827,7 +831,7 @@ function ChangePasswordSheet({ onClose }: { onClose: () => void }) {
         type="button"
         onClick={forgot}
         disabled={busy}
-        className="mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink"
+        className="tap mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink"
       >
         Forgot your current password?
       </button>

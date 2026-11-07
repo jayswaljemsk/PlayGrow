@@ -107,7 +107,7 @@ export function Overview() {
             </p>
           ) : null}
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Bars
               title="How far families have come"
               note="Each step counts everyone who reached it. The percentage is of everyone who joined."
@@ -149,7 +149,7 @@ export function Overview() {
 
           <Scorecard s={s} />
 
-          <div className="grid gap-4 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Columns title="Games played, last 14 days" rows={lastTwoWeeks(s.plays_by_date, today)} />
             <Columns
               title="Games played by pilot day"

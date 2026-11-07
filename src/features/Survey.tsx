@@ -158,7 +158,7 @@ export function SurveyPage() {
 
 const pick = (on: boolean) =>
   cx(
-    'rounded-2xl border text-left font-semibold transition active:scale-[0.98]',
+    'rounded-2xl border font-semibold transition active:scale-[0.98]',
     on ? 'border-neel bg-neel-soft text-neel' : 'border-line bg-card text-ink-2 hover:border-neel/40',
   );
 
@@ -172,7 +172,7 @@ function Input({ q, value, onChange }: { q: Question; value: unknown; onChange: 
             type="button"
             aria-pressed={value === v}
             onClick={() => onChange(v)}
-            className={cx(pick(value === v), 'min-h-12 px-4 py-3')}
+            className={cx(pick(value === v), 'min-h-12 px-4 py-3 text-left')}
           >
             {label}
           </button>
@@ -199,7 +199,7 @@ function Input({ q, value, onChange }: { q: Question; value: unknown; onChange: 
               aria-pressed={on}
               disabled={!on && full}
               onClick={() => onChange(on ? list.filter((x) => x !== v) : [...list, v])}
-              className={cx(pick(on), 'min-h-12 px-4 py-3 disabled:opacity-40')}
+              className={cx(pick(on), 'min-h-12 px-4 py-3 text-left disabled:opacity-40')}
             >
               {label}
             </button>

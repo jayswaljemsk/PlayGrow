@@ -83,6 +83,19 @@ const router = createBrowserRouter([
   },
 ]);
 
+// A new page opens at its top. Back and Forward keep the browser's own scroll position,
+// and a link to a section of a page still goes to that section.
+let lastPage = router.state.location.pathname;
+router.subscribe((state) => {
+  if (state.navigation.state !== 'idle') return;
+  const page = state.location.pathname;
+  if (page === lastPage) return;
+  lastPage = page;
+  if (state.historyAction === 'PUSH' && !state.location.hash) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+});
+
 function SetupError() {
   return (
     <div className="mx-auto max-w-md px-5 py-16">

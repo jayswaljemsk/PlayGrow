@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { formatEmail, formatName } from './names';
+import { formatEmail, formatName, looksLikeEmail } from './names';
+
+describe('looksLikeEmail', () => {
+  it.each(['priya@gmail.com', ' a.b+c@mail.example.in '])('accepts %s', (email) => {
+    expect(looksLikeEmail(email)).toBe(true);
+  });
+
+  it.each(['not-an-email', 'priya@gmail', '@gmail.com', 'pri ya@gmail.com', 'a@b@c.com'])(
+    'rejects %s',
+    (email) => {
+      expect(looksLikeEmail(email)).toBe(false);
+    },
+  );
+});
 
 describe('formatName', () => {
   it.each([
