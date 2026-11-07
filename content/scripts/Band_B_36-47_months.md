@@ -31,7 +31,7 @@
 **⚠ Safety:** keep silly actions safe (no jumping off furniture).
 **Inclusion:** gestures and single words count; a picture card of actions can help.
 **Why it works:** Back-and-forth talk, where your child speaks *and* listens, builds language skills more than just hearing lots of words.
-**Bonus moment:** count the stairs up and down (R10).
+**Bonus moment:** count the stairs up and down.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
 **🎧 Audio — Hinglish:** "Namaste! Aaj aap commentator hain! Phone ulta rakhiye, bachche ke paas baithiye, aur teen minute tak jo bhi woh kar raha hai, cricket commentary ki tarah boliye. Phir ek chammach ko mic banaiye aur bachche ko dijiye: 'Ab tum commentator!' Aap kuch funny kijiye: ek pair pe kood, robot chaal. Bachcha batayega aap kya kar rahe ho. Uske words ko thoda bada karke wapas boliye. Show shuru!"
@@ -64,7 +64,7 @@
 **⚠ Safety:** clear floor, no socks on slippery tiles, no running near sharp corners.
 **Inclusion:** seated arm-and-head version; small space: move on the spot.
 **Why it works:** Changing speed and copying moves builds body control and attention, plus energy-burning fun towards the daily activity children need.
-**Bonus moment:** body parts game at bath time (R1).
+**Bonus moment:** body parts game at bath time.
 
 **🎧 Audio — Hinglish:** "Aaj Tez-Dheere Jungle! Pehle haathi, khargosh aur saanp. Phir ek kachhua ban ke dheere-dheere kamre ke us paar… aur cheetah ban ke TEZ wapas! Phir aap koi janwar ki tarah chaliye, bina naam bataye, aur bachcha guess karega! Agla janwar bachcha chunega. Aakhir mein billi ki tarah stretch karke so jaiye. Floor saaf rakhiye, phisalna nahi!"
 **🎧 Audio — English:** "Today it's Fast-Slow Jungle! Start with an elephant, a rabbit and a snake. Then be a tortoise crossing the room very slowly… and a cheetah racing back, fast! Then move like an animal without saying its name, and your child guesses! Your child picks the next animal. Finish as a cat stretching and curling up to sleep. Keep the floor clear so nobody slips!"
@@ -96,7 +96,7 @@
 **⚠ Safety:** count small items (peas pods, biscuits) out and back.
 **Inclusion:** use larger objects; your child can push items towards you.
 **Why it works:** "Give me three" helps children understand that the last number they say tells *how many*, a big step in early maths.
-**Bonus moment:** count the pressure-cooker whistles (R8).
+**Bonus moment:** count the pressure-cooker whistles.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
 **🎧 Audio — Hinglish:** "Aaj khelenge 'Mujhe Do!' Paanch chammach rakhiye. Boliye: 'Mujhe teen chammach do!' Bachcha gin ke dega. Phir saath mein check kijiye: ek, do, teen! Phir chaar, paanch. Phir bachcha aapse maangega, aur aap kabhi-kabhi jaan-boojh ke galti kijiye, taaki woh check kare! Aakhir mein do plate: kis mein zyada? Ginti ka maza!"
@@ -129,7 +129,7 @@
 **⚠ Safety:** none.
 **Inclusion:** use emoji-style drawings or picture cards if words are hard.
 **Why it works:** Children who have words for feelings can tell you what's wrong instead of only showing it, the first step towards calming down.
-**Bonus moment:** "Aaj ka best part?" at bedtime (R23).
+**Bonus moment:** "Aaj ka best part?" at bedtime.
 **📘 Micro-lesson today:** ML3, Praise the effort, not the child.
 
 **🎧 Audio — Hinglish:** "Aaj ka khel: Meri Feeling Batao! Aamne-saamne baithiye. Ek chehra banaiye, bina bataye: khush, udaas, gussa, darr ya hairaan. Bachcha guess karega! Phir bachcha chehra banayega, aur aap guess kariye. Kabhi galat guess kijiye, hasi aayegi! Phir ek sawaal: 'Tum kab khush hote ho?' Bachcha jo bhi bataye, pyaar se suniye."
@@ -162,7 +162,7 @@
 **⚠ Safety:** toy bigger than a toilet-roll opening if your child mouths objects.
 **Inclusion:** use a toy that rattles; shake each katori as a clue.
 **Why it works:** Following a hidden toy through a swap makes your child hold and update a picture in mind. That's working memory practice.
-**Bonus moment:** "I spy something round" on a walk (R12).
+**Bonus moment:** "I spy something round" on a walk.
 
 **🎧 Audio — Hinglish:** "Aaj Katori Ka Jaadu! Teen katori ulti rakhiye. Bachche ke saamne ek ke neeche khilona chhupaiye. Phir dheere se us katori ko doosri se swap kijiye: 'Ab kahan hai?' Bachcha batayega! Aasan lage to do baar swap. Galat ho to koi baat nahi, phir se dheere. Phir bachcha jaadugar banega aur aapke saath khelega!"
 **🎧 Audio — English:** "Today: the magic bowl trick! Put three bowls upside down. While your child watches, hide a toy under one. Then slowly swap that bowl with another: 'Where is it now?' Your child points! When it's easy, do two swaps. A wrong guess? No problem, try again slowly. Then your child becomes the magician and plays with you!"
@@ -192,9 +192,9 @@
 **Harder:** make laddoos in a row: big–small–big–small (a pattern!).
 **Notice:** can your child roll a ball between their palms? Count their laddoos?
 **⚠ Safety:** discourage eating raw dough; just a pinch of salt; check for wheat allergy.
-**Inclusion:** warm, soft dough is easier; a bottle can be the roller.
+**Inclusion:** warm, soft dough is easier; a plastic bottle can be the roller.
 **Why it works:** Rolling dough builds hand strength for drawing and writing, and counting real things makes numbers meaningful.
-**Bonus moment:** set the spoons for dinner (R20).
+**Bonus moment:** set the spoons for dinner.
 
 **🎧 Audio — Hinglish:** "Aaj banayenge clay ke laddoo! Aate ka naram gola lijiye, chahe to thodi haldi milake peela kar lijiye. Hatheliyon mein ghuma ke gol laddoo banaiye, plate pe rakhiye, aur giniye! Bade laddoo, chhote laddoo. Phir mithai ki dukaan khelo: 'Bhaiya, do laddoo dena!' Teddy ko bhi ek dijiye. Bas, kachcha aata khaana nahi!"
 **🎧 Audio — English:** "Today we make clay laddoos! Take a soft ball of dough. Add a pinch of turmeric for a yellow colour if you like. Roll little balls between your palms, put them on a plate, and count them! Big laddoos, small laddoos. Then play sweet shop: 'Two laddoos, please!' Give one to teddy too. Just no eating raw dough!"
@@ -259,7 +259,7 @@
 **⚠ Safety:** none.
 **Inclusion:** pointing and gestures count as answers; use real objects for children with language delays.
 **Why it works:** Asking questions about a book and building on your child's answers (dialogic reading) has strong research support for growing vocabulary.
-**Bonus moment:** a book at bedtime tonight (GH4).
+**Bonus moment:** a book at bedtime tonight.
 **📘 Micro-lesson today:** ML5, PEER & CROWD.
 
 **🎧 Audio — Hinglish:** "Aaj kitaab se baatein! Bachche ko kitaab chunne dijiye. Har page pe ek sawaal: kaun hai? Kya kar raha hai? Kahan ja raha hai? Bachcha jawab de toh 'Haan!' boliye, aur do words jodiye: 'Haan, bandar ped pe chadh raha hai!' Phir saath mein boliye. Sawaal ke baad paanch second rukiye. Ek-do 'adhoori line' bhi: 'Aur bandar ne kela…' aur bachcha poora karega!"
@@ -271,12 +271,12 @@
 `P-B-09` · TH4-L2 · Think & Solve (numbers) · ⏱ 10–15 min · ★★★
 
 **Skills:** counting on · reading numbers 1–10 · comparing (which is more) · taking turns
-**You need:** a long paper strip or chalk; a pen; 1 coin (heads = 1, tails = 2) **or** 2 paper chits marked "1" and "2" in a katori; 2 game pieces (small toys).
+**You need:** a long paper strip or chalk; a pen; 2 paper chits marked "1" and "2" in a katori **or** 1 coin that you toss yourself (heads = 1, tails = 2); 2 game pieces (small toys).
 **Setup:** draw **10 boxes in a straight line**, numbered **1 to 10**. (This is the research version: a straight line, numbers in every box, no snakes or ladders yet.)
 
 **How to play:**
 1. Both pieces start just before box 1.
-2. Take turns tossing the coin (or picking a chit): 1 or 2.
+2. Take turns picking a chit (or you toss the coin): 1 or 2.
 3. Move your piece **saying the number of each box you land on**: "…**four, five**!" (not "one, two").
 4. First to 10 wins. Then play again; each game takes about 3 minutes.
 5. Play **3 games** today. Between moves ask: "Kaun aage hai? Kitne aur chahiye 10 tak?"
@@ -289,10 +289,10 @@
 **Easier:** use chits with only "1"; count each square together.
 **Harder:** your child reads each number before moving; ask "5 bada hai ya 8?"
 **Notice:** does your child say the box numbers as they move? Can they tell who's ahead?
-**⚠ Safety:** count the game pieces in and out if they're small.
+**⚠ Safety:** count the game pieces in and out if they're small; if you use a coin, you toss it and keep it afterwards.
 **Inclusion:** a big floor path lets your child jump instead of moving a piece; a child with motor difficulties can point while you move.
 **Why it works:** In research studies, preschoolers who played a simple 1–10 number board game for about an hour in total improved their counting, number reading and sense of "bigger/smaller". Saanp-Seedhi is an Indian game!
-**Dose:** please play again on Day 14 and Day 19.
+**Play it again:** on Day 14 and Day 19.
 **📘 Micro-lesson today:** ML6, Say the numbers as you move.
 
 **🎧 Audio — Hinglish:** "Aaj ka khel bahut khaas hai: Number Path! Kaagaz pe ek line mein das box banaiye, ek se das tak number likhiye. Ek sikka uchhaliye: head matlab ek, tail matlab do. Ab apna mohra aage badhaiye, aur jis box pe aaye, uska number boliye: 'chaar, paanch!' Shuru se 'ek, do' nahi, box ka number! Pehle das tak pahunchne wala jeetega. Aaj teen baar kheliye, aur is hafte phir se!"
@@ -325,7 +325,7 @@
 **⚠ Safety:** no socks on smooth floors; clear sharp corners.
 **Inclusion:** use hand signals for children with hearing differences; seated "arms only" version.
 **Why it works:** Stop-go games are a fun way to practise self-control: stopping your body even when it wants to keep going.
-**Bonus moment:** "Papa says" in a waiting line (R14).
+**Bonus moment:** "Papa says" in a waiting line.
 
 **🎧 Audio — Hinglish:** "Aaj Tez-Dheere-Statue! Teen signal sikhaiye: tez taali matlab jagah pe tez daudo, dheere taali matlab slow motion, aur taali band matlab… Statue! Pehle har ek practice kijiye, phir mix kijiye. Kabhi lamba ruk ke surprise do! Phir bachcha taali bajayega aur aap kheloge, aur thoda hil ke drama zaroor kariye!"
 **🎧 Audio — English:** "Today: Fast, Slow, Statue! Teach three signals: fast claps mean run on the spot, slow claps mean slow motion, and no claps mean… Statue! Practise each one, then mix them up. Add a long surprise pause! Then let your child be the clapper while you play, and be a wobbly, dramatic statue!"
@@ -385,7 +385,7 @@
 **Say this:**
 - "Is baar rule hai: *rang*."
 - "Ab rule badal gaya: *size*! Yeh laal mozaa kahan jayega?" *(wait)*
-- "Tumne rule badalne pe bhi sahi socha. Bahut flexible dimaag!"
+- "Rule badla aur tumne bhi soch badli. Dhyaan se socha!"
 
 **Easier:** one rule only (colour); fewer items.
 **Harder:** your child decides the rule, and you guess it.
@@ -393,7 +393,7 @@
 **⚠ Safety:** big items for children who still mouth things.
 **Inclusion:** use strongly contrasting colours or textures; your child can point to the basket.
 **Why it works:** Switching from one sorting rule to another trains flexible thinking, which children use to adapt when plans change.
-**Bonus moment:** sort the laundry: Papa's, Mummy's, mine (R9).
+**Bonus moment:** sort the laundry: Papa's, Mummy's, mine.
 
 **🎧 Audio — Hinglish:** "Aaj Rang Phir Size! Laal aur neele mozey mila dijiye: bade aur chhote. Pehla rule: rang! Laal ek basket, neela doosri. Phir sab mila ke naya rule: size! Bade yahan, chhote wahan. Dekhiye, wahi mozaa ab doosri basket mein! Aur maze ke liye silly sort: bade cheezein chhoti basket mein! Galti ho toh hasiye aur phir se."
 **🎧 Audio — English:** "Today: Colour, then Size! Mix red and blue socks, big ones and small ones. First rule: colour! Red in one basket, blue in the other. Then mix them up for a new rule: size! Big here, small there. Look, the same sock goes to a different basket now! For fun, try a silly sort: big things in the small basket! Mistakes? Laugh and try again."
@@ -422,7 +422,7 @@
 **Easier:** just name the foods and colours.
 **Harder:** "Yeh kahan se aaya?" (wheat → atta → roti).
 **Notice:** how long did the meal last without the phone? What new food words came up?
-**⚠ Safety:** small bites only, child seated upright; no eyes-closed tasting of hot foods; avoid whole nuts/grapes/hard sweets; check allergies; **never force-feed**.
+**⚠ Safety:** small, soft bites only, child seated upright; no eyes-closed tasting of hot foods; avoid whole nuts/grapes/hard sweets; check allergies; **never force-feed**.
 **Inclusion:** follow any feeding advice from your doctor or therapist; keep it relaxed.
 **Why it works:** Mealtime talk is a great language moment. Swapping the phone for a game, one meal at a time, makes eating together enjoyable.
 **📘 Micro-lesson today:** ML8, Replacing the mealtime phone, gently.
@@ -515,7 +515,7 @@
 - "Tumne dono kadam yaad rakhe!"
 
 **Easier:** one step; point while you say the word.
-**Harder:** three steps; add "left/right" with a ribbon tied on one wrist.
+**Harder:** three steps; add "left/right" with a ribbon tied loosely on one wrist (take it off after).
 **Notice:** which position words does your child understand and use?
 **⚠ Safety:** no hiding spots on high shelves, in heavy cupboards, near stairs, balconies or the stove.
 **Inclusion:** gestures for each word; search on the floor level only.
@@ -552,7 +552,7 @@
 **⚠ Safety:** adult within arm's reach during water play; empty the water afterwards; pegs can pinch, so show how.
 **Inclusion:** big "hair clips" or a sponge squeeze are easier alternatives.
 **Why it works:** Pinching pegs and pouring build the finger strength and control children later need for holding a pencil and dressing themselves.
-**Bonus moment:** smell the spices while cooking (R7).
+**Bonus moment:** smell the spices while cooking.
 
 **🎧 Audio — Hinglish:** "Aaj Clip Aur Paani! Kapde ki clips lijiye, chutki se kholiye aur katori ke kinare pe lagaiye. Bachcha saari clips lagaye, phir nikale, aur giniye! Phir towel pe do steel ke glass, ek mein thoda paani. Dheere-dheere doosre mein daaliye. Gire toh koi baat nahi, saath mein pochhiye. Paani ke khel mein aap haath bhar ki doori pe rahiye!"
 **🎧 Audio — English:** "Today: Pegs and Pour! Show how to pinch a clothes peg open and clip it on the edge of a bowl. Your child clips them all on, takes them off, and counts them! Then put two steel glasses on a towel, with a little water in one. Pour slowly into the other. Spills? No problem, wipe together. Stay within arm's reach during water play!"
@@ -613,13 +613,13 @@
 **Easier:** clap patterns instead of instruments; 2 beats only.
 **Harder:** 4-beat patterns; loud–soft patterns ("THAK-thak").
 **Notice:** can your child copy 2–3 beats? Wait until you finish before playing?
-**⚠ Safety:** no glass; sealed shakers only; keep spoons away from faces.
+**⚠ Safety:** no glass and no cut-open tins (sharp edges); sealed shakers only; keep spoons away from faces.
 **Inclusion:** feel the beat by tapping on your child's back or hand; soft drums for noise-sensitive children.
 **Why it works:** Copying rhythms means listening, remembering and waiting your turn. That's memory and self-control, through music.
 **Optional rematch:** Number Path (Day 9). One more game makes 3+ sessions.
 
 **🎧 Audio — Hinglish:** "Aaj Meri Taal Copy Karo! Steel ki plate, dabba aur chammach le lijiye. Pehle thoda free bajaiye. Phir aap bajaiye 'thak-thak' aur bachcha copy karega! Phir teen beat: 'thak… thak-thak'. Plate aur dabba mila ke bhi! Phir bachcha taal banayega aur aap copy kariye. Aakhir mein band baaja parade! Aur haan, aaj Number Path ka ek rematch bhi ho jaaye?"
-**🎧 Audio — English:** "Today: Copy My Beat! Take steel plates, a tin and spoons. Play freely for a minute. Then play 'tap-tap' and your child copies! Then three beats: 'tap… tap-tap'. Mix the plate and the tin! Then your child makes a beat and you copy it. Finish with a band parade! And how about a Number Path rematch today?"
+**🎧 Audio — English:** "Today: Copy My Beat! Take steel plates, a steel box and spoons. Play freely for a minute. Then play 'tap-tap' and your child copies! Then three beats: 'tap… tap-tap'. Mix the plate and the box! Then your child makes a beat and you copy it. Finish with a band parade! And how about a Number Path rematch today?"
 
 ---
 

@@ -1,10 +1,13 @@
 # Pilot rollout plan
 
-Goal: **app ready for pilot families by 16 Nov 2026.** Based on research Doc 08 (§8 timeline, §11 readiness checklist) and Doc 09 (§9 governance).
+Goal: **launch to pilot families between 16 and 20 Nov 2026** (founders' decision, 7 Nov). Based on research Doc 08 (§8 timeline, §11 readiness checklist) and Doc 09 (§9 governance).
 
-The app is the smaller part of this. The plan's rule stands: *no script reaches a family until it is signed off.* Reviews, recordings and recruitment have their own lead time, and the plan gave them about three weeks.
+**Decided on 7 Nov:**
+- Sign-ups are open: anyone with the link can join, with no invite code.
+- The app's day starts at 3 am India time for everyone.
+- Launch window is 16–20 Nov. Start small if you can, because it's easier to help a few families well in the first days.
 
-**Recommendation:** treat 16 Nov as a **soft launch with 5–10 families** using whichever scripts are signed off, then open to the full 50 when all 80 are reviewed.
+**Scripts:** Claude read all 80 for safety and clarity and fixed what it found ([SCRIPT_CHANGES.md](SCRIPT_CHANGES.md)). They stay marked DRAFT, because this isn't expert sign-off. The research plan's rule was *no script reaches a family until it is signed off*. Going ahead without expert review is the founders' decision to make. **Recommendation:** at minimum, have one paediatrician or early-childhood expert read Band A (ages 2–3) before launch.
 
 ## Who does what
 
@@ -73,6 +76,7 @@ These are lab figures. Check them on a real budget phone during the 12–13 Nov 
 
 ## Known limits for the pilot
 
+- **Open sign-ups:** the dashboard counts everyone who joins, including people who weren't screened, so its numbers may not match the families you recruited. Anyone can also use up the email limit until real email sending is connected.
 - **Reminders** are a calendar event on the parent's phone, plus your WhatsApp messages. Push notifications are not built: they need more infrastructure and don't work on iPhone unless the app is installed.
 - **Consent** records a parent's declaration. The verifiable method under DPDP Rule 10 needs a lawyer's advice before core obligations apply (around May 2027).
 - **App screens are in English.** Game talk lines and voice notes are Hinglish or English. The privacy notice is in both English and Hindi.

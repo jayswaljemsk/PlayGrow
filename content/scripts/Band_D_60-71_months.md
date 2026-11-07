@@ -31,7 +31,7 @@
 **⚠ Safety:** reporting from the kitchen happens at a safe distance from the stove.
 **Inclusion:** picture prompts for who/what/where/when; gestures and short answers are fine.
 **Why it works:** Talking in turns, organising ideas and answering questions builds the language skills that predict later reading and learning.
-**Bonus moment:** count the stairs in 2s (R10).
+**Bonus moment:** count the stairs in 2s.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
 **🎧 Audio — Hinglish:** "Namaste! Aaj aapka bachcha banega reporter: Live Khabar! Chammach ka mic aur dabbe ka camera banaiye, asli phone nahi. Ghar ki koi khabar chuniye: khana ban raha hai, baarish, Didi ki drawing. Bachcha batayega: kaun, kya, kahan, kab! Aap anchor banke ek sawaal poochiye: 'Aage kya hoga?' Phir Dadi ka interview! Aakhir mein: 'Yeh thi aaj ki khabar, dhanyavaad!'"
@@ -64,7 +64,7 @@
 **⚠ Safety:** clear floor; bear and crab walks on a dari or carpet; no socks on tiles.
 **Inclusion:** seated arm-dance version; small space: moves on the spot.
 **Why it works:** Planning and remembering movement sequences works memory and coordination together, and helps children reach the daily activity they need.
-**Bonus moment:** a bath-time body-part quiz in English and Hindi (R1).
+**Bonus moment:** a bath-time body-part quiz in English and Hindi.
 
 **🎧 Audio — Hinglish:** "Aaj Janwar Relay! Do chappal se start aur finish banaiye. Kekda ban ke jao, kangaroo ban ke wapas aao, aur ginti boliye! Agli baar apni hi ginti se jaldi? Phir bhaalu chaal aur ek pair pe flamingo! Aakhir mein bachcha chaar steps ka Janwar Dance banayega, aur aapko sikhayega! Poore parivaar ke saamne performance!"
 **🎧 Audio — English:** "Today: the Animal Relay! Use two slippers as start and finish. Go there as a crab, come back as a kangaroo, and count out loud! Can you beat your own count next time? Then a bear walk and one-leg flamingo hops! Finally, your child designs a four-move animal dance and teaches it to you! Perform it for the whole family!"
@@ -96,7 +96,7 @@
 **⚠ Safety:** count small items back; check for allergies if using food.
 **Inclusion:** bigger items; let your child draw dots instead of moving objects.
 **Why it works:** Solving real-life story problems with objects builds the number sense that school maths is built on.
-**Bonus moment:** count pressure-cooker whistles and predict how many more (R8).
+**Bonus moment:** count pressure-cooker whistles and predict how many more.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
 **🎧 Audio — Hinglish:** "Aaj Jodo Aur Baanto! Das chhoti cheezein lijiye. Kahani wale sawaal: 'Paanch kele the, Papa ne do kha liye, kitne bache?' Bachcha cheezon se karke dikhayega! Phir baantna: chhe biscuit, aap, bachcha aur teddy, sabko barabar! Phir jooton ke jodon se do-do ki ginti: do, chaar, chhe! Aakhir mein bachcha aapse ek kahani wala sawaal poochega!"
@@ -129,7 +129,7 @@
 **⚠ Safety:** keep it light. If your child shares a real worry, pause the game and listen.
 **Inclusion:** emoji drawings on chits; pointing to answer.
 **Why it works:** Understanding feelings in yourself and others, including mixed feelings, is a key part of emotional development and friendships.
-**Bonus moment:** bedtime: "Aaj ki ek achhi baat aur ek mushkil baat?" (R23)
+**Bonus moment:** bedtime: "Aaj ki ek achhi baat aur ek mushkil baat?"
 **📘 Micro-lesson today:** ML3, Praise the effort, not the child.
 
 **🎧 Audio — Hinglish:** "Aaj Feelings Ka Natak! Chiton pe feelings likhiye ya draw kariye: khush, udaas, gussa, darr, garv, chinta, utsaah. Baari-baari chit uthao, bina bole chehre aur sharir se natak karo, baaki guess karenge! Phir poochiye: 'Yeh feeling kab aati hai?' Aur ek khaas baat: kabhi do feelings ek saath bhi aati hain, jaise school ke pehle din utsaah aur darr. Bachcha apni koi baat bataye, toh dhyaan se suniye."
@@ -162,7 +162,7 @@
 **⚠ Safety:** no hiding places on high shelves, in cupboards with heavy items, near the stove, balconies or stairs.
 **Inclusion:** sound clues (clap faster when closer) for children with low vision; search one room only.
 **Why it works:** Searching with clues and remembering where you've looked practises working memory and planning, and giving clues makes children think about what others know.
-**Bonus moment:** "I spy something that starts with *m*" (R12).
+**Bonus moment:** "I spy something that starts with *m*".
 
 **🎧 Audio — Hinglish:** "Aaj Garam-Thanda Khazana! Bachcha aankhein band karke tees tak gine, aap teen khazane chhupaiye. Phir clue: door ho toh 'thanda', paas ho toh 'garam', bahut paas toh 'BAHUT GARAM!' Bachcha yaad rakhe ki kahan-kahan dekh liya. Phir role badlo: bachcha chhupaye aur aapko clue de! Teesre round mein sirf jagah wale clue: 'parde ke peeche, neeche ki taraf.'"
 **🎧 Audio — English:** "Today: the Hot-Cold Treasure Hunt! Your child closes their eyes and counts to thirty while you hide three treasures. Then give clues: far away is 'cold', close is 'warm', very close is 'HOT!' Your child remembers where they've already looked. Then swap: your child hides and gives you clues! In round three, use place words only: 'behind the curtain, near the bottom.'"
@@ -194,7 +194,7 @@
 **⚠ Safety:** no eating raw dough; a pinch of salt only; wheat allergy check; wash hands after outdoor twigs and leaves.
 **Inclusion:** warm, soft clay; your child can direct while you shape.
 **Why it works:** Planning a creation and telling a structured story about it practises thinking ahead, and builds the storytelling skills that support reading and writing.
-**Bonus moment:** set the table for everyone, counting plates and spoons (R20).
+**Bonus moment:** set the table for everyone, counting plates and spoons.
 
 **🎧 Audio — Hinglish:** "Aaj Clay Ki Duniya! Pehle bachcha plan kare: kya banayenge? Khet, zoo, ya tyohaar ki thali? Phir paanch ya zyada cheezein banaiye: janwar, ghar, ped, khana! Plate pe sajaiye. Phir bachcha us duniya ki kahani sunaye: shuruaat, ek problem, aur ant! Kahani ka naam likhiye, aur poore parivaar ko dikhaiye!"
 **🎧 Audio — English:** "Today: Clay World! First your child plans: what will we make? A farm, a zoo, a festival plate? Then make five or more things: animals, a house, trees, food! Arrange them on a plate. Then your child tells a story about that world, with a beginning, a problem and an ending! Write down the story's title and show the family!"
@@ -202,7 +202,7 @@
 ---
 
 ## Day 7 · Bird Fly! (Child is the Caller) · *Chidiya Ud* 🇮🇳 Family Day
-`P-D-07` · DK1-L4 · Think & Solve (self-control) + Feel & Connect · ⏱ 12–15 min · ★★ *(mechanism: inhibitory control, like Simon Says)*
+`P-D-07` · DK1-L4 · Think & Solve (self-control) + Feel & Connect · ⏱ 12–15 min · ★★ *(like Simon Says, it practises stopping before acting)*
 
 **Skills:** self-control · thinking about categories · leading a group game fairly
 **You need:** family members (3+ players ideal).
@@ -259,7 +259,7 @@
 **⚠ Safety:** none.
 **Inclusion:** act out the story with toys; pictures can support retelling.
 **Why it works:** Talking about books (predicting, retelling, linking stories to life) has strong research support for language and early reading.
-**Bonus moment:** your child "reads" one page to you at bedtime (GH4).
+**Bonus moment:** your child "reads" one page to you at bedtime.
 **📘 Micro-lesson today:** ML5, PEER & CROWD.
 
 **🎧 Audio — Hinglish:** "Aaj Socho Aage Kya Hoga! Ek nayi kitaab lijiye, StoryWeaver ki printout bhi chalegi. Pehle naam pe ungli rakh ke padhiye: 'Naam se kya lagta hai?' Padhte hue do baar rukiye: 'Aage kya hoga? Kyun?' Phir dekhiye sahi tha ya alag, dono badhiya! Aakhir mein bachcha teen ungliyon pe kahani dohraye: shuru, beech, ant. Aur poochiye: 'Tumhare saath kabhi aisa hua?'"
@@ -283,7 +283,7 @@
 
 **Say this:**
 - "Andaza pehle: 12 aur 3?" *(wait)* "…*terah, chaudah, pandrah*! Sahi!"
-- "Mai 18 pe, tum 24 pe. Kitne aage ho?"
+- "Main 18 pe, tum 24 pe. Kitne aage ho?"
 - "Saanp ne do baar kaata, phir bhi tum muskura rahe ho. Yeh hai asli champion!"
 
 **Easier:** use chits 1–3 only; count each box aloud together.
@@ -292,7 +292,7 @@
 **⚠ Safety:** count game pieces in and out.
 **Inclusion:** a big floor board drawn with chalk lets your child walk the numbers; they can roll while you move.
 **Why it works:** Research shows that number board games, played while saying the numbers, build children's counting, number reading and sense of size. Saanp-Seedhi was born in India.
-**Dose:** play again on Day 14 and Day 19.
+**Play it again:** on Day 14 and Day 19.
 **📘 Micro-lesson today:** ML6, Say the numbers as you move.
 
 **🎧 Audio — Hinglish:** "Aaj Saanp-Seedhi! Ghar mein board hai toh wahi, warna kaagaz pe ek se tees tak teen line banaiye. Seedhiyan aur saanp bachcha khud banaye! Har chaal se pehle andaza: 'Tum saat pe ho, chaar aaye, kahan pahunchoge?' Phir chalte hue har number boliye! Beech mein poochiye: 'Tees tak kitne aur?' Saanp kaate toh 'Koi baat nahi!' Aaj do game kheliye, aur bachcha apna khud ka board design kare!"
@@ -309,7 +309,7 @@
 
 **How to play:**
 1. Dance while you clap or sing.
-2. Stop and **hold up a pose picture**. Your child freezes in **that** pose (as in the Tools of the Mind programme).
+2. Stop and **hold up a pose picture**. Your child freezes in **that** pose.
 3. Hold for a count of 5. Wobbles are fine!
 4. **Two-rule round:** freeze only if you say "statue" **and** clap. If you only clap, or only say "statue", keep dancing!
 5. Your child becomes the leader with the pictures.
@@ -325,7 +325,7 @@
 **⚠ Safety:** one-leg poses near a wall for balance; clear floor.
 **Inclusion:** seated poses with arms; hand signals for children with hearing differences.
 **Why it works:** Stopping, switching attention to a picture and holding a pose combines self-control with flexible thinking, the kind of practice used in research self-regulation games.
-**Bonus moment:** "Papa says" in a waiting line (R14).
+**Bonus moment:** "Papa says" in a waiting line.
 
 **🎧 Audio — Hinglish:** "Aaj Statue Ki Tasveer! Pehle kaagaz pe stick-figure poses banaiye: haath upar, ek pair upar, aeroplane, star. Bachcha bhi banaye! Phir taali pe dance, aur rukte hi ek tasveer dikhaiye. Bachcha usi pose mein statue! Paanch tak ruko. Phir mushkil round: sirf tab ruko jab 'statue' bhi bolo aur taali bhi bajao! Phir bachcha leader banega!"
 **🎧 Audio — English:** "Today: Statue Pictures! First draw stick-figure poses on paper: arms up, one leg up, aeroplane, star. Your child can draw some too! Dance to your claps, and when you stop, hold up a picture. Your child freezes in that pose! Hold for five. Then the tricky round: freeze only when you say 'statue' AND clap! Then your child leads!"
@@ -341,7 +341,7 @@
 
 **How to play (Helper Plan):**
 1. Your child chooses a **weekly family job** and draws it as a "job card" for the fridge.
-2. Plan a **surprise help** for someone: "Mummy ke aane se pehle uska dupatta fold karein?" "Dadi ke liye paani ka glass?"
+2. Plan a **surprise help** for someone: "Mummy ke aane se pehle unka dupatta fold karein?" "Dadi ke liye paani ka glass?"
 3. Do the surprise today and notice the person's reaction together.
 4. Thank your child for *thinking of others*.
 
@@ -352,7 +352,7 @@
 
 **Say this:**
 - "Hamara ghar ek team hai. Tum kaunsa kaam sambhaloge?"
-- "Tumne khud socha ki Dadi ko kya help chahiye. Kitna dayalu dil!"
+- "Tumne khud socha ki Dadi ko kya help chahiye. Yeh bahut pyaari soch thi!"
 - "Puppet ne bataya ki use gussa aaya. Ab poocho: kya help karega?"
 
 **Easier:** one job; puppet talk with just "Kya hua? Kya feel hua?"
@@ -393,7 +393,7 @@
 **⚠ Safety:** no sharp knives or breakables in the pile; count small items.
 **Inclusion:** use fewer, very different items; allow touch exploration.
 **Why it works:** Figuring out a hidden rule and changing your mind when the evidence changes is flexible thinking, a core skill for learning.
-**Bonus moment:** sort the laundry by a secret rule (R9).
+**Bonus moment:** sort the laundry by a secret rule.
 
 **🎧 Audio — Hinglish:** "Aaj Mera Rule Pehchano! Ghar ki bees cheezein mila dijiye aur do bowl rakhiye: Haan aur Nahi. Aap ek secret rule sochiye, jaise 'jo ludhak sakti hain'. Ek-ek cheez sahi bowl mein daaliye, bachcha rule guess karega, test bhi kar sakta hai! Sahi guess pe thinking ki taareef. Phir role badlo: bachcha secret rule banayega! Galat andaze se seekhna, yahi asli scientist ka kaam hai."
 **🎧 Audio — English:** "Today: Guess My Rule! Mix twenty household things and set out two bowls: Yes and No. Think of a secret rule, like 'things that roll'. Put each item in the right bowl; your child guesses the rule and can test ideas! Praise the thinking when they get it. Then swap: your child makes a secret rule! Learning from wrong guesses is exactly what scientists do."
@@ -557,7 +557,7 @@
 **⚠ Safety:** **round-tip scissors only**; seated while cutting; adult sits beside; scissors handed handle-first and put away after; water play only with an adult within arm's reach.
 **Inclusion:** spring-loaded "easy-grip" scissors, or tearing; adult holds the paper.
 **Why it works:** Cutting and folding train the hand control and step-following that children use when they start writing and making things at school.
-**Bonus moment:** guess the spices by smell while cooking (R7).
+**Bonus moment:** guess the spices by smell while cooking.
 
 **🎧 Audio — Hinglish:** "Aaj Kaato Aur Modo! Sirf gol nok wali bachchon ki kainchi. Angutha upar, crocodile ki tarah khulo, band karo. Pehle seedhi line, phir zig-zag, phir lehron wali! Phir kaagaz ke gole ke chaaron taraf fringe kaat ke sher ki ayaal! Phir step-by-step kaagaz ki naav: aap modo, bachcha copy kare. Kainchi ke time aap bagal mein baithiye, aur baad mein jagah pe rakhiye."
 **🎧 Audio — English:** "Today: Cut and Fold! Use round-tip children's scissors only. Thumb on top, open and close like a crocodile. Cut a straight line, then a zig-zag, then a wavy line! Then cut fringes around a paper circle to make a lion's mane! Then fold a paper boat step by step: you fold, your child copies. Sit right beside your child while they cut, and put the scissors away afterwards."
@@ -580,7 +580,7 @@
 
 **Say this:**
 - "Kya yeh rule sabke liye fair hai? Kyun?" *(wait)*
-- "Tumne chhote bhai ke liye line paas kar di. Kitna samajhdaar aur dayalu!"
+- "Tumne chhote bhai ke liye line paas kar di. Tumne sabke baare mein socha!"
 - "Haar gaye, par kehte ho 'Well played'. Yeh champion wali baat hai."
 
 **Easier:** you suggest two rule options; your child chooses.
@@ -645,12 +645,12 @@
 **Say this:**
 - "Dadi ko rules samjhao, step by step."
 - "Pehle hafte se ab tak, tumhe kya sabse zyada achha laga?"
-- "Mujhe tumhare saath khelna bahut achha laga. Tum mere sabse achhe khel-partner ho!"
+- "Mujhe tumhare saath khelna bahut achha laga. Mujhe tumhara khel-partner banna pasand hai!"
 
 **Notice:** can your child explain a game clearly? What do they remember?
 **⚠ Safety:** as for the chosen games.
 **Why it works:** Teaching a game and remembering shared experiences builds language, memory and confidence, and shows your child that time together matters.
 **📘 Micro-lesson today:** ML12, What's next. Then the **final survey** for the parent.
 
-**🎧 Audio — Hinglish:** "Badhai ho, aaj 20va din! Bachcha do pasandida khel chune. Ek khel woh khud Dadi, Papa ya bhai-behen ko sikhayega: rules samjhayega, karke dikhayega! Phir teen dabbon ki timeline: pehla hafta, doosra, teesra. Har hafte ki ek yaad draw kare, aap shabd likhiye. Moment Notes padhiye, aur aakhir mein jhappi: 'Tum mere sabse achhe khel-partner ho!'"
-**🎧 Audio — English:** "Congratulations, it's Day 20! Your child picks two favourite games, and teaches one to Grandma, Papa or a sibling: explaining the rules and showing how to play! Then make a three-box timeline: week one, week two, week three. Your child draws one memory from each week while you write their words. Read your Moment Notes, and end with a hug: 'You're my best play partner!'"
+**🎧 Audio — Hinglish:** "Badhai ho, aaj 20va din! Bachcha do pasandida khel chune. Ek khel woh khud Dadi, Papa ya bhai-behen ko sikhayega: rules samjhayega, karke dikhayega! Phir teen dabbon ki timeline: pehla hafta, doosra, teesra. Har hafte ki ek yaad draw kare, aap shabd likhiye. Moment Notes padhiye, aur aakhir mein jhappi: 'Mujhe tumhara khel-partner banna pasand hai!'"
+**🎧 Audio — English:** "Congratulations, it's Day 20! Your child picks two favourite games, and teaches one to Grandma, Papa or a sibling: explaining the rules and showing how to play! Then make a three-box timeline: week one, week two, week three. Your child draws one memory from each week while you write their words. Read your Moment Notes, and end with a hug: 'I love being your play partner!'"

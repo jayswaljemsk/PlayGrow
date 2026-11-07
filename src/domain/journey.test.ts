@@ -5,7 +5,7 @@ import {
   durationMinutes,
   journeyState,
   levelHint,
-  localDate,
+  pilotDate,
   surveyDue,
 } from './journey';
 
@@ -54,8 +54,15 @@ describe('journeyState', () => {
 });
 
 describe('helpers', () => {
-  it('formats the local date', () => {
-    expect(localDate(new Date(2026, 0, 5))).toBe('2026-01-05');
+  it.each([
+    ['evening before midnight', '2026-11-06T22:00:00+05:30', '2026-11-06'],
+    ['just after midnight still counts as the evening', '2026-11-07T00:30:00+05:30', '2026-11-06'],
+    ['one minute before the new day', '2026-11-07T02:59:00+05:30', '2026-11-06'],
+    ['the new day starts at 3 am IST', '2026-11-07T03:00:00+05:30', '2026-11-07'],
+    ['morning', '2026-11-07T09:00:00+05:30', '2026-11-07'],
+    ['same instant from a phone set to Nepal time', '2026-11-07T03:15:00+05:45', '2026-11-07'],
+  ])('pilot date: %s', (_name, instant, expected) => {
+    expect(pilotDate(new Date(instant))).toBe(expected);
   });
   it('reads the first minute value of a duration', () => {
     expect(durationMinutes('5–8 min')).toBe(5);

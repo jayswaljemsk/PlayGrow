@@ -29,12 +29,16 @@ export function bandFor(birthYear: number, birthMonth: number, on: Date): BandRe
   return { ok: false, months, reason: months < 24 ? 'too_young' : 'too_old' };
 }
 
-/** The parent's local calendar date as YYYY-MM-DD. */
-export function localDate(d: Date = new Date()): string {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+/**
+ * The app's day starts at 3 am India time, so a game at 12:30 am still counts as
+ * the evening before. Every family shares the same clock, wherever the phone is
+ * set. IST is UTC+5:30, so the day begins at UTC+2:30 past midnight of that date.
+ */
+const DAY_OFFSET_MS = (5.5 - 3) * 60 * 60 * 1000;
+
+/** The pilot date as YYYY-MM-DD. */
+export function pilotDate(d: Date = new Date()): string {
+  return new Date(d.getTime() + DAY_OFFSET_MS).toISOString().slice(0, 10);
 }
 
 export interface PlayRecord {

@@ -31,7 +31,7 @@
 **⚠ Safety:** keep silly actions safe.
 **Inclusion:** a small set of picture cards (fast/slow/big/small) can prompt words.
 **Why it works:** Back-and-forth talk, where your child speaks and listens in turns, is closely linked to strong language skills.
-**Bonus moment:** count the stairs up *and* down (R10).
+**Bonus moment:** count the stairs up *and* down.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
 **🎧 Audio — Hinglish:** "Namaste! Aaj Commentator ke Naye Shabd! Bachcha khele, aap do minute commentary kariye, describing words ke saath: dheere-dheere, dhyaan se, chamakdaar, tez! Phir chammach-mic bachche ko dijiye. Aap kuch funny kariye, aur bachcha bataye, har line mein ek describing word: 'Mummy dheere-dheere chal rahi hai!' Do-teen baar swap kariye. Aakhir mein 'best word' ka award!"
@@ -64,7 +64,7 @@
 **⚠ Safety:** clear floor; no socks on tiles; crab and bear walks on a dari or carpet.
 **Inclusion:** seated version: upper-body animal moves; small space: on the spot.
 **Why it works:** Remembering a chain of moves practises working memory while getting the heart pumping. Children need lots of active play every day.
-**Bonus moment:** body-part quiz at bath time (R1).
+**Bonus moment:** body-part quiz at bath time.
 
 **🎧 Audio — Hinglish:** "Aaj Janwar Ki Chain! Pehle warm-up: medhak jump, kekda chaal, bhaalu chaal, aur ek pair pe flamingo! Phir teen janwar ki chain boliye: 'Medhak, kekda, bhaalu!' Isi order mein kamre ke us paar. Wapas aate hue bachcha chain yaad karke lead karega! Phir chaar janwar. Aakhir mein bachcha ek naya janwar banayega, aur sab try karenge!"
 **🎧 Audio — English:** "Today: the Animal Chain! Warm up with frog jumps, crab walks, bear walks and a one-leg flamingo! Then call a chain of three: 'Frog, crab, bear!' Cross the room in that order. On the way back, your child remembers the chain and leads! Then try four animals. Finally, your child invents a brand-new animal move, and everyone tries it!"
@@ -96,7 +96,7 @@
 **⚠ Safety:** small items counted out and back; supervise.
 **Inclusion:** bigger items; let your child move items with a spoon or hand-over-hand.
 **Why it works:** Everyday talk about "more, less, one more" builds the number sense that school maths stands on.
-**Bonus moment:** count pressure-cooker whistles, and guess how many before it's done (R8).
+**Bonus moment:** count pressure-cooker whistles, and guess how many before it's done.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
 **🎧 Audio — Hinglish:** "Aaj Zyada, Kam, Ek Aur! Do plate lijiye, ek mein teen cheezein, doosri mein paanch. Poochiye: 'Kis mein zyada?' Pehle andaza, phir gin ke check! Phir dono ko barabar kaise karein? Phir 'Ek aur' game: 'Tumhare paas chaar hain, ek aur toh?' Aakhir mein har number pe jump karte hue bees tak ginti! Gyarah se unees dheere, wahan mushkil hota hai!"
@@ -129,7 +129,7 @@
 **⚠ Safety:** none. Keep stories gentle. If your child shares a real worry, listen first.
 **Inclusion:** use emoji-style drawings; let your child point to faces.
 **Why it works:** Talking about feelings and their causes helps children understand themselves and others, the basis of empathy and calming down.
-**Bonus moment:** "Aaj ka best part, aur ek mushkil part?" at bedtime (R23).
+**Bonus moment:** "Aaj ka best part, aur ek mushkil part?" at bedtime.
 **📘 Micro-lesson today:** ML3, Praise the effort, not the child.
 
 **🎧 Audio — Hinglish:** "Aaj Bhavnaon Ki Kahaniyan! Ek chhoti kahani sunaiye: 'Riya ki ice-cream gir gayi. Woh kaisa feel kar rahi hai? Kyun? Kya help karega?' Bachcha jawab dega, chehra bhi banayega! Naye feelings: garv, chinta, jhunjhlahat. Teen-chaar kahaniyan, phir bachcha aapko kahani sunayega! Agar bachcha apni koi asli chinta bataye, toh pehle dhyaan se suniye."
@@ -162,7 +162,7 @@
 **⚠ Safety:** small toys counted in/out.
 **Inclusion:** toys that make different sounds; your child can shake the katoris.
 **Why it works:** Keeping track of two hidden things through moves is a stretch for working memory, a skill that supports following instructions and learning.
-**Bonus moment:** "I spy something that starts with *k*" (R12).
+**Bonus moment:** "I spy something that starts with *k*".
 
 **🎧 Audio — Hinglish:** "Aaj Do Khilone, Chaar Katori! Chaar katori ulti rakhiye. Bachche ke saamne do alag khilone, do alag katori ke neeche chhupaiye. 'Gaadi kahan? Gudiya kahan?' Pehle bole, phir uthaye! Phir ek swap, phir do swap. Galat ho toh koi baat nahi, dheere se phir! Phir bachcha jaadugar banega aur aapka test lega!"
 **🎧 Audio — English:** "Today: Two Toys, Four Bowls! Turn four bowls upside down. While your child watches, hide two different toys under two bowls. 'Where's the car? Where's the doll?' Your child answers first, then lifts! Add one swap, then two. Wrong? No problem, try again slowly! Then your child is the magician and tests you!"
@@ -194,7 +194,7 @@
 **⚠ Safety:** no eating raw dough; just a pinch of salt; check for wheat allergy.
 **Inclusion:** warm, soft dough; hand-over-hand is fine; letters can be traced in a tray of atta instead.
 **Why it works:** Shaping letters and counting corners builds the hand control and shape knowledge children use when they start to write.
-**Bonus moment:** set the plates and spoons for dinner, counting each (R20).
+**Bonus moment:** set the plates and spoons for dinner, counting each.
 
 **🎧 Audio — Hinglish:** "Aaj Clay Se Naam Aur Shape! Aate ka clay lijiye, haldi milake rang bhi kar sakte hain. Lambe saanp banaiye, phir bachche ke naam ka pehla akshar! Kaagaz pe bada likh dijiye, copy karne ke liye. Phir gola, tribhuj, chaukor: kitne kone? Gino! Phir ek fruit basket: teen kele, do seb. Aakhir mein bachcha apni best cheez plate pe sajayega!"
 **🎧 Audio — English:** "Today: Clay Names and Shapes! Take some atta clay. Add turmeric for colour if you like. Roll long snakes and shape the first letter of your child's name; write it big on paper to copy. Then a circle, a triangle, a square: how many corners? Count them! Then make a fruit basket: three bananas, two apples. Your child displays their best creation on a plate!"
@@ -202,7 +202,7 @@
 ---
 
 ## Day 7 · Bird Fly! · *Chidiya Ud* 🇮🇳 Family Day
-`P-C-07` · DK1-L3 · Think & Solve (self-control) + Feel & Connect · ⏱ 10 min · ★★ *(mechanism: like Simon Says, it practises inhibitory control)*
+`P-C-07` · DK1-L3 · Think & Solve (self-control) + Feel & Connect · ⏱ 10 min · ★★ *(like Simon Says, it practises stopping before acting)*
 
 **Skills:** stopping an automatic response (self-control) · listening carefully · thinking fast · family fun
 **You need:** family members in a circle (2+ players).
@@ -259,7 +259,7 @@
 **⚠ Safety:** none.
 **Inclusion:** let your child act out parts with toys; point-and-say is fine.
 **Why it works:** Asking children to retell and talk about stories (dialogic reading) is one of the best-researched ways to build language and early reading skills.
-**Bonus moment:** a bedtime book. Let your child choose between two (GH4).
+**Bonus moment:** a bedtime book. Let your child choose between two.
 **📘 Micro-lesson today:** ML5, PEER & CROWD.
 
 **🎧 Audio — Hinglish:** "Aaj Kitaab Baat: Tum Padho! Ek jaani-pehchaani kitaab lijiye. Pehle saath padhiye, aur poochiye: 'Is page pe kya ho raha hai?' Beech mein: 'Abhi tak kya-kya hua?' Phir role badliye: bachcha photo dekh ke aapko kahani sunayega! Uski baat ko 'Haan!' boliye aur thoda bada kariye. Aakhir mein: 'Kya tumhare saath kabhi aisa hua?'"
@@ -292,7 +292,7 @@
 **⚠ Safety:** count game pieces in/out if small.
 **Inclusion:** draw the board on the floor with chalk so your child can walk it; you can move the piece while your child counts.
 **Why it works:** Research shows that playing simple number board games, saying the numbers as you move, improves preschoolers' counting, number reading and sense of size. Saanp-Seedhi comes from India!
-**Dose:** please play again on Day 14 and Day 19.
+**Play it again:** on Day 14 and Day 19.
 **📘 Micro-lesson today:** ML6, Say the numbers as you move.
 
 **🎧 Audio — Hinglish:** "Aaj Chhoti Saanp-Seedhi! Kaagaz pe bees box banaiye: ek se das ek line mein, aur gyarah se bees wapas aati line mein. Do seedhi, chaar se nau, gyarah se solah, aur ek saanp, atharah se terah. Katori mein chits: ek, ek, do, do, teen, teen. Chit uthao, aur chalte hue har box ka number bolo: 'saat, aath, nau!' Saanp aaye toh 'koi baat nahi!' Aaj do-teen game kheliye!"
@@ -308,7 +308,7 @@
 **Setup:** your child stands at one side of the room; you're the "traffic light" at the other.
 
 **How to play:**
-1. Rule 1: **Red = stop**, **Green (any other colour) = go**. Hold up a colour; your child walks/tiptoes towards you on "go" and freezes on "stop".
+1. Rule 1: **Red = stop**, **any other colour = go**. Hold up a colour; your child walks/tiptoes towards you on "go" and freezes on "stop".
 2. Practise 4–5 times.
 3. **Switch the rule:** "Ab ulta! **Purple = stop**, red = go!" Go slowly. Mistakes are funny!
 4. Freeze in a named pose: "Stop… *ped*!" "Stop… *aeroplane*!"
@@ -325,7 +325,7 @@
 **⚠ Safety:** walking/tiptoeing, not running, in small spaces; clear path.
 **Inclusion:** use sounds instead of colours (bell = stop) for children with low vision; seated arm-movement version.
 **Why it works:** Games where children follow a rule, then switch to the opposite rule, are used in research programmes to practise self-control and flexible thinking.
-**Bonus moment:** a "Papa says" game in a waiting line (R14).
+**Bonus moment:** a "Papa says" game in a waiting line.
 
 **🎧 Audio — Hinglish:** "Aaj Laal Batti, Baingani Batti! Aap traffic light, bachcha kamre ke doosre kone mein. Pehle rule: laal matlab ruko, koi aur rang matlab chalo. Paanch baar practice! Phir rule ulta: ab baingani matlab ruko, laal matlab chalo! Galti pe hasi zaroor! Rukne pe pose bhi: ped ban jao, aeroplane ban jao! Phir bachcha traffic light banega. Daudna nahi, dheere chalna."
 **🎧 Audio — English:** "Today: Red Light, Purple Light! You're the traffic light; your child starts across the room. First rule: red means stop, any other colour means go. Practise five times! Then switch: now purple means stop, red means go! Mistakes get a laugh! When they stop, they freeze in a pose: a tree, an aeroplane! Then your child is the traffic light. Walk, don't run."
@@ -373,7 +373,7 @@
 `P-C-12` · TH2-L3 · Think & Solve (flexible thinking) · ⏱ 8–10 min · ★★
 
 **Skills:** sorting by one rule, then switching on a signal · explaining reasoning
-**You need:** 10–12 items that differ in colour *and* type/shape (e.g., red and green vegetables: tomato, chilli, capsicum, lemon; or coloured spoons and pegs).
+**You need:** 10–12 items that differ in colour *and* type/shape (e.g., red and green vegetables: tomato, capsicum, lemon, bhindi; or coloured spoons and pegs).
 **Setup:** 2–3 bowls; items in a pile.
 
 **How to play:**
@@ -391,13 +391,13 @@
 **Easier:** switch the rule only once, with a clear reminder.
 **Harder:** three rules (colour, shape, size); switch faster.
 **Notice:** after a switch, does your child keep the old rule? How quickly do they adapt?
-**⚠ Safety:** no chillies near eyes (wash hands after handling); small items counted.
+**⚠ Safety:** no chillies in the pile (they sting eyes); small items counted.
 **Inclusion:** big contrasting items; children can point instead of placing.
 **Why it works:** Switching sorting rules is very similar to tasks scientists use to study flexible thinking. Practising it helps children adapt when things change.
-**Bonus moment:** sort laundry by person, then by colour (R9).
+**Bonus moment:** sort laundry by person, then by colour.
 
-**🎧 Audio — Hinglish:** "Aaj Rule Badlo! Alag rang aur alag type ki cheezein lijiye: laal-hari sabziyan, ya rangeen chammach aur clips. Pehle rang se chhaantiye. Phir taali bajao: 'Rule badlo!' Ab type ya shape se! Phir wapas. Har baar bachcha bataye: 'Yeh yahan kyun?' Phir bachcha taali bajayega aur aapka rule badlega! Mirch chhoone ke baad haath zaroor dhoiye."
-**🎧 Audio — English:** "Today: Switch the Rule! Take things that differ in colour and in type: red and green vegetables, or coloured spoons and pegs. Sort by colour first. Then clap: 'Switch the rule!' Now sort by type or shape! Then switch back. Each time, your child explains: 'Why does this go here?' Then your child claps and switches the rule for you! Wash hands after touching chillies."
+**🎧 Audio — Hinglish:** "Aaj Rule Badlo! Alag rang aur alag type ki cheezein lijiye: laal-hari sabziyan, ya rangeen chammach aur clips. Pehle rang se chhaantiye. Phir taali bajao: 'Rule badlo!' Ab type ya shape se! Phir wapas. Har baar bachcha bataye: 'Yeh yahan kyun?' Phir bachcha taali bajayega aur aapka rule badlega!"
+**🎧 Audio — English:** "Today: Switch the Rule! Take things that differ in colour and in type: red and green vegetables, or coloured spoons and pegs. Sort by colour first. Then clap: 'Switch the rule!' Now sort by type or shape! Then switch back. Each time, your child explains: 'Why does this go here?' Then your child claps and switches the rule for you!"
 
 ---
 
@@ -500,7 +500,7 @@
 `P-C-16` · TH7-L3 · Think & Solve (space + memory) · ⏱ 10–12 min · ★★
 
 **Skills:** visual memory · spatial thinking · building with care · checking your work
-**You need:** 6–10 stackable items (steel glasses, katoris, small boxes, books, matchboxes); a dupatta.
+**You need:** 6–10 stackable items (steel glasses, katoris, small empty boxes, books); a dupatta.
 **Setup:** two identical sets of 4–5 items if possible (one for you, one for your child).
 
 **How to play:**
@@ -528,7 +528,7 @@
 
 ---
 
-## Day 17 · Tongs & Threading · *Chimta Aur Maala* 🏃
+## Day 17 · Tongs & Threading · *Chimta Aur Toran* 🏃
 `P-C-17` · MV7-L3 · Move & Play (fine motor) · ⏱ 10 min · ★★
 
 **Skills:** using a tool (tongs) · two-hand coordination · patience
@@ -538,25 +538,25 @@
 **How to play:**
 1. **Tong transfer:** move the cotton balls from one katori to the other with the chimta. Count as you go.
 2. Race the counting song: how many before you reach 20?
-3. **Threading:** thread the straw pieces onto the string to make a "maala". Make a pattern if you like (long–short–long).
+3. **Threading:** thread the straw pieces onto the string to make a "toran" (a door garland). Make a pattern if you like (long–short–long).
 4. **Peas (optional):** shell peas into a bowl. A real kitchen job!
-5. Your child gives the maala to someone special.
+5. Hang the toran on a door handle for someone special to find.
 
 **Say this:**
 - "Chimte ko aise dabao… pakda! Dheere se chhodo."
 - "Gira? Koi baat nahi. Phir se pakdo!"
-- "Tumne itni dhyaan se maala banai. Kitna dhairya!"
+- "Tumne itni dhyaan se toran banaya. Kitna dhairya!"
 
 **Easier:** use a big spoon instead of tongs; thick pipe-like rolled paper and a stiff string end (wrap tape on the tip).
 **Harder:** transfer with **clothes pegs** instead of tongs; thread in an ABC pattern.
 **Notice:** does your child use both hands together (one holds, one threads)?
-**⚠ Safety:** string no longer than ~30 cm and never around the neck; chimta used for play only (not hot); supervise small items.
+**⚠ Safety:** string no longer than ~30 cm and never worn or put around the neck; chimta used for play only (not hot); supervise small items.
 **Inclusion:** larger items and a wider tube; hand-over-hand help is fine.
 **Why it works:** Using tongs and threading strengthens the finger muscles and hand control children need for writing, buttoning and cutting.
-**Bonus moment:** smell spices and guess them (R7).
+**Bonus moment:** smell spices and guess them.
 
-**🎧 Audio — Hinglish:** "Aaj Chimta Aur Maala! Roti wala chimta lijiye, sirf khel ke liye, garam nahi. Cotton ke gole ek katori se doosri mein, chimte se! Ginte jaiye. Phir straw ke tukde ek dhaage mein piro ke maala banaiye. Dhaaga chhota rakhiye, gale mein kabhi nahi. Matar ka mausam hai? Matar chheelna bhi badhiya kaam hai! Aakhir mein maala kisi pyaare ko gift!"
-**🎧 Audio — English:** "Today: Tongs and Threading! Use chapati tongs, just for play, never hot. Move cotton balls from one bowl to another with the tongs, counting as you go! Then thread straw pieces onto a short string to make a necklace. Keep the string short and never put it around anyone's neck. Peas in season? Shelling peas is a great job too! At the end, gift the necklace to someone special!"
+**🎧 Audio — Hinglish:** "Aaj Chimta Aur Toran! Roti wala chimta lijiye, sirf khel ke liye, garam nahi. Cotton ke gole ek katori se doosri mein, chimte se! Ginte jaiye. Phir straw ke tukde ek chhote dhaage mein piro ke toran banaiye. Gale mein kabhi nahi pehenna. Matar ka mausam hai? Matar chheelna bhi badhiya kaam hai! Aakhir mein toran darwaze ke handle pe sajaiye!"
+**🎧 Audio — English:** "Today: Tongs and Threading! Use chapati tongs, just for play, never hot. Move cotton balls from one bowl to another with the tongs, counting as you go! Then thread straw pieces onto a short string to make a door garland. It's never worn around the neck. Peas in season? Shelling peas is a great job too! At the end, hang it on a door handle for someone special to find!"
 
 ---
 

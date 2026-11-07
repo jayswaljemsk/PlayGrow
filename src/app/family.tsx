@@ -2,7 +2,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { type Account, type Child, type Play, type Profile, type Store, store } from '../data';
 import { SYNCED_EVENT } from '../data/offline';
-import { journeyState, localDate } from '../domain/journey';
+import { journeyState, pilotDate } from '../domain/journey';
 
 interface FamilyValue {
   store: Store;
@@ -35,13 +35,13 @@ function readActive() {
 
 /** Ticks over at local midnight so "today" stays correct if the app stays open. */
 function useToday() {
-  const [today, setToday] = useState(() => localDate());
+  const [today, setToday] = useState(() => pilotDate());
   useEffect(() => {
     const id = setInterval(() => {
-      const d = localDate();
+      const d = pilotDate();
       setToday((prev) => (prev === d ? prev : d));
     }, 30_000);
-    const onVisible = () => setToday(localDate());
+    const onVisible = () => setToday(pilotDate());
     document.addEventListener('visibilitychange', onVisible);
     return () => {
       clearInterval(id);

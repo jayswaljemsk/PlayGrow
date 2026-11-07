@@ -24,7 +24,7 @@
 - "[Name] ne uthaya… laal block!"
 - "Upar rakha… aur ek… WAH!"
 - Child: "Ball!" → You: "Haan, *badi* ball!"
-- "Tumne dhyaan se rakha, dheere-dheere." *(process praise)*
+- "Tumne dhyaan se rakha, dheere-dheere."
 
 **Easier:** if your child walks around, follow them and commentate on the move.
 **Harder:** add one describing word each time: *bada, chhota, naram, tez*.
@@ -32,7 +32,7 @@
 **⚠ Safety:** none beyond the standing rule.
 **Inclusion:** if your child doesn't speak yet, describe their sounds and gestures too ("You pointed! You said 'aa'!"). That counts as talk.
 **Why it works:** When you describe what your child is doing, they hear new words about the exact thing they're focused on, and they feel seen.
-**Bonus moment:** count the stairs together today (R10).
+**Bonus moment:** count the stairs together today.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
 **🎧 Audio — Hinglish:** "Namaste! Aaj ka khel bahut aasan hai… aap commentator banenge! Phone ulta rakh dijiye, aur bachche ke paas zameen pe baith jaiye. Bachcha jo bhi kar raha hai… bas usko bolte jaiye, cricket commentary ki tarah! 'Riya ne uthaya laal block… upar rakha… wah!' Koi sawaal nahi, koi instruction nahi… bas describe kijiye. Agar bachcha koi word bole, use thoda bada karke wapas boliye. Teen minute baad… 'Match khatam! Taaliyaan!' Chaliye, shuru kijiye!"
@@ -67,7 +67,7 @@
 **⚠ Safety:** no jumping on beds or sofas; check the floor isn't slippery.
 **Inclusion:** seated version: arm and head movements plus animal sounds. Small space: march on the spot.
 **Why it works:** Moving like animals builds strong bodies and balance, and copying your moves helps your child pay attention.
-**Bonus moment:** name body parts at bath time (R1).
+**Bonus moment:** name body parts at bath time.
 
 **🎧 Audio — Hinglish:** "Aaj hum jungle ki sair pe chalenge! Thodi jagah khaali kar lijiye. Pehle… haathi! Bade-bade kadam: dhum… dhum! Phir khargosh: chhote-chhote hop! Phir saanp: pet ke bal sssss! Aur chidiya: haath hilao, panjon pe chalo! Aap bhi saath mein kijiye, jitna funny utna achha! Aakhir mein… thaka hua sher ban ke let jaiye, aur dheere-dheere saans lijiye. Chaliye, jungle shuru!"
 **🎧 Audio — English:** "Today we're going on a jungle walk! Clear a little space. First… an elephant: big heavy stomps, dhum, dhum! Then a rabbit: tiny hops! Then a snake: slide on your tummies, ssss! Then a bird: flap your arms and tiptoe! Do it together. The sillier you are, the better! At the end, be a sleepy lion: lie down and breathe slowly. Into the jungle!"
@@ -99,7 +99,7 @@
 **⚠ Safety:** big items only.
 **Inclusion:** your child can point or nod while you count; tap items on their palm for touch.
 **Why it works:** How much parents talk about numbers with toddlers is linked to how well children understand "how many" later.
-**Bonus moment:** count the pressure-cooker whistles together (R8).
+**Bonus moment:** count the pressure-cooker whistles together.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
 **🎧 Audio — Hinglish:** "Aaj hum ginti khelenge! Teen badi cheezein le lijiye: teen roti, ya teen badi chammach. Ek line mein rakhiye. Har ek ko chhoo ke boliye: ek… do… teen. Aur phir total boliye: teen chammach! Phir bachche ki ungli pakad ke saath mein giniye. Din bhar mauke dhoondiye: seedhiyan, taaliyan, jumps. Ginti har jagah hai!"
@@ -132,7 +132,7 @@
 **⚠ Safety:** use a wall mirror or hold the mirror yourself; no loose glass mirrors.
 **Inclusion:** if your child doesn't like the mirror, play face to face.
 **Why it works:** Naming feelings gives children words for what's happening inside. That's an early step towards calming down.
-**Bonus moment:** at bedtime ask, "Aaj ka best part kya tha?" (R23)
+**Bonus moment:** at bedtime ask, "Aaj ka best part kya tha?"
 **📘 Micro-lesson today:** ML3, Praise the effort, not the child.
 
 **🎧 Audio — Hinglish:** "Aaj ka khel hai Feelings Mirror! Shishe ke saamne baithiye, ya aamne-saamne. Ek bada sa khush chehra banaiye: 'Khush!' Bachcha copy karega. Phir udaas chehra: 'Udaas.' Phir hairaan: 'Arre!' Ab bachche ko koi bhi chehra banane dijiye, aur aap uski copy kijiye aur naam boliye. Aakhir mein… ek pyaari si jhappi!"
@@ -165,7 +165,7 @@
 **⚠ Safety:** toy bigger than a toilet-roll opening.
 **Inclusion:** use a toy that makes a sound for children with low vision; use a gesture for "where?"
 **Why it works:** Hiding games make your child hold a picture in mind. That's working memory, a skill used in all learning.
-**Bonus moment:** "I spy something round" on your walk (R12).
+**Bonus moment:** "I spy something round" on your walk.
 
 **🎧 Audio — Hinglish:** "Aaj khelenge 'Kahan Gaya?' Do steel katori aur ek pyaara khilona le lijiye. Bachche ke saamne khilona dikhaiye… aur katori se dhak dijiye. 'Kahan gaya?' Bachcha katori uthayega… 'Mil gaya!' Phir do katoriyan… ek ke neeche chhupaiye. Phir bachche ko chhupane dijiye, aur aap drama ke saath dhoondiye! Paanch-chhe baar khel ke ruk jaiye… jab tak maza aa raha ho."
 **🎧 Audio — English:** "Today's game is 'Where did it go?' Take two steel bowls and a favourite toy. Show the toy… then cover it with a bowl. 'Where did it go?' Your child lifts the bowl: 'Found it!' Then use two bowls and hide it under one. Let your child hide it for you, and search with lots of drama! Play five or six times and stop while it's still fun."
@@ -176,7 +176,7 @@
 `P-A-06` · CR8-L1 · Create & Imagine · ⏱ 5–8 min · ★
 
 **Skills:** hand strength · fine motor · pretend play · "big/small"
-**You need:** a ball of chapati dough (from today's atta), or 1 cup atta + ~¼ cup water + 1 tsp oil + a pinch of salt; a katori; a small belan or bottle.
+**You need:** a ball of chapati dough (from today's atta), or 1 cup atta + ~¼ cup water + 1 tsp oil + a pinch of salt; a katori; a small belan or a plastic bottle.
 **Setup:** knead a soft dough (2 min). Put an old newspaper or dari on the floor.
 
 **How to play:**
@@ -197,7 +197,7 @@
 **⚠ Safety:** stay close; discourage eating raw dough. Use only a pinch of salt (high-salt play-dough recipes are unsafe if eaten). Check for wheat allergy.
 **Inclusion:** hand-over-hand help is fine; warm dough is easier to squeeze.
 **Why it works:** Squeezing and rolling dough strengthens the small hand muscles children later use for holding crayons and spoons.
-**Bonus moment:** set the spoons for dinner, one for each person (R20).
+**Bonus moment:** set the spoons for dinner, one for each person.
 
 **🎧 Audio — Hinglish:** "Aaj banayenge aate ka clay! Aaj ke aate se ek naram goli le lijiye. Bachche ko dijiye: daba ke dekho, ungli se chhed karo, thap-thap karo! Phir saath mein lamba saanp banaiye… phir belan se chhoti roti! Ek bada laddoo, ek chhota laddoo. Bas dhyaan rahe, kachcha aata khaana nahi. Aakhir mein clay ko katori mein 'ghar' bhej dijiye!"
 **🎧 Audio — English:** "Today we're making atta clay! Take a soft ball of today's dough. Let your child squeeze it, poke it, pat it! Roll a long snake together… then a tiny roti with the rolling pin. One big ball, one small ball. Remember, no eating raw dough. At the end, send the clay 'home' to its bowl!"
@@ -262,7 +262,7 @@
 **⚠ Safety:** none.
 **Inclusion:** use real objects alongside pictures; tactile books or cloth pictures for low vision.
 **Why it works:** Talking about books (not just reading them) is one of the best-researched ways to grow a child's vocabulary.
-**Bonus moment:** one book at bedtime tonight (GH4).
+**Bonus moment:** one book at bedtime tonight.
 **📘 Micro-lesson today:** ML5, PEER & CROWD.
 
 **🎧 Audio — Hinglish:** "Aaj kitaab ke saath baat karenge! Koi bhi picture book, magazine, ya calendar le lijiye. Bachche ko god mein bithaiye, aur unhe panne palatne dijiye. Jis cheez pe ungli rakhe, uska naam boliye aur awaaz nikaliye: 'Gaay! Moo!' Phir khel: 'Billi kehti hai…' ruk jaiye… bachche ko 'meow' bolne dijiye. Sawaal ke baad paanch second rukiye. Same page baar-baar? Bilkul theek hai!"
@@ -292,7 +292,7 @@
 **Easier:** 3 boxes; hold hands and walk instead of jump.
 **Harder:** "Teen pe ruko!" Stop on the number you call.
 **Notice:** does your child say any numbers with you? Do they stop in each box?
-**⚠ Safety:** tape newspapers down (loose paper slips); no jumping on stone floors in socks.
+**⚠ Safety:** tape newspapers down (loose paper slips); no jumping on stone floors in socks. You draw the boxes, then put the chalk and tape away before you play.
 **Inclusion:** walk, crawl or be carried box to box. Saying the number is the key part.
 **Why it works:** Moving along a line while saying numbers connects number names to "how far". Older children who play number-path games improve their number skills.
 **📘 Micro-lesson today:** ML6, Say the numbers as you move.
@@ -327,7 +327,7 @@
 **⚠ Safety:** clear floor; no dancing on beds.
 **Inclusion:** for hearing differences, use a hand signal (open palm = freeze); seated version: dance with arms only.
 **Why it works:** Stop-and-go games give children fun practice in controlling their body on purpose, an early self-control skill.
-**Bonus moment:** play "Papa says" with tiny moves while waiting in a queue (R14).
+**Bonus moment:** play "Papa says" with tiny moves while waiting in a queue.
 
 **🎧 Audio — Hinglish:** "Aaj khelenge Statue! Thodi jagah banaiye. Taali bajaiye ya gaana gaaiye, aur saath mein naachiye! Phir achanak taali roko aur boliye 'Statue!' Dono ruk jaiye, funny chehra banake! 'Ek, do, teen… chalo!' Aur phir dance! Paanch-chhe baar kijiye. Bachcha hilega, bilkul theek hai. Hasna zaroori hai!"
 **🎧 Audio — English:** "Today we play Statue! Clear a little space. Clap or sing, and dance together! Then suddenly stop and shout 'Statue!' Both freeze with a funny face! 'One, two, three… go!' and dance again. Play five or six rounds. Wobbly statues are perfectly fine. Laughing is the most important part!"
@@ -395,7 +395,7 @@
 **⚠ Safety:** big items only.
 **Inclusion:** use very different items (soft socks vs cold spoons) so touch helps.
 **Why it works:** Sorting asks your child to hold a rule in mind and follow it, a building block of thinking skills.
-**Bonus moment:** match socks from the laundry (R9).
+**Bonus moment:** match socks from the laundry.
 
 **🎧 Audio — Hinglish:** "Aaj khelenge 'Chhaanto!' Chaar mozey aur chaar badi chammach mila dijiye, aur do basket rakhiye. Boliye: 'Mozey yahan, chammach wahan.' Ek-ek cheez bachche ko dijiye: 'Yeh kahan jayega?' Aakhir mein saath mein check kijiye. Phir mozon ko chhaantiye: Papa ke bade mozey, aur bachche ke chhote mozey! Maza aaye toh silly version: mozey chammach wali basket mein!"
 **🎧 Audio — English:** "Today's game: sort it! Mix four socks and four big spoons, and put out two baskets. Say: 'Socks here, spoons there.' Hand your child one thing at a time: 'Where does this go?' Check together at the end. Then sort the socks: Papa's big socks and your child's small socks! For a laugh, try the silly version: socks in the spoon basket!"
@@ -425,7 +425,7 @@
 **Easier:** just talk and name the food; 5 minutes without the phone is a win.
 **Harder:** "Guess the taste": meetha or namkeen?
 **Notice:** how long did the meal last without the phone? What did your child say?
-**⚠ Safety:** child sits upright while eating; no running or laughing fits with a full mouth; avoid whole grapes, whole nuts and hard sweets for under-5s; **never force-feed**.
+**⚠ Safety:** child sits upright while eating; no running or laughing fits with a full mouth; avoid whole grapes, whole nuts and hard sweets for under-5s; cut crunchy food like kheera into thin sticks; **never force-feed**.
 **Inclusion:** for children with feeding difficulties, follow your doctor's or therapist's advice; keep it relaxed.
 **Why it works:** Mealtimes are full of chances to talk. Replacing the phone slowly, with a game, helps your child enjoy eating *with* you.
 **📘 Micro-lesson today:** ML8, Replacing the mealtime phone, gently.
@@ -541,7 +541,7 @@
 
 **How to play:**
 1. **Tear:** show how to tear newspaper into strips: "Chrrr!" Your child tears.
-2. **Crumple:** squeeze strips into balls and throw them into a basket.
+2. **Crumple:** squeeze whole sheets into big balls and throw them into a basket.
 3. **Scoop:** spoon atta from one katori to the other: "Bhar gaya!… Khaali!"
 4. Narrate as they work: "Dheere-dheere… ek spoon aur."
 5. Clean up together: atta back in the dabba, paper in the basket.
@@ -552,12 +552,12 @@
 - "Katori bhar gayi! Ab khaali karo."
 
 **Easier:** you start each tear; your child finishes it.
-**Harder:** tear small pieces and stick them on paper with a little atta-water glue.
+**Harder:** tear long strips and stick them on paper with a little atta-water glue.
 **Notice:** does your child use a pinch grip? Use both hands together?
-**⚠ Safety:** use powders (atta, suji). **No dry rice, dal, beans or chana for under-3s** (choking risk); discourage mouthing newspaper.
+**⚠ Safety:** use powders (atta, suji). **No dry rice, dal, beans or chana for under-3s** (choking risk); keep paper pieces big and discourage mouthing newspaper.
 **Inclusion:** thicker paper or cloth strips are easier to grip; hand-over-hand help is fine.
 **Why it works:** Tearing and scooping build the finger and hand control children later use for drawing, buttoning and writing.
-**Bonus moment:** smell spices together while cooking: "Yeh kya hai?" (R7)
+**Bonus moment:** smell spices together while cooking: "Yeh kya hai?"
 
 **🎧 Audio — Hinglish:** "Aaj Chutki Kitchen! Zameen pe akhbaar bichhaiye. Pehle akhbaar phaado: chrrr! Phir golay banao aur basket mein phenko. Phir ek katori mein aata ya suji, aur chammach se doosri katori mein daalo: bhar gaya… khaali! Dheere-dheere. Bas dhyaan rahe: chhote bachchon ke liye chawal, dal ya chana nahi. Aakhir mein saath mein safai!"
 **🎧 Audio — English:** "Today it's the Pinch Kitchen! Spread newspaper on the floor. First tear the paper: rrrip! Then scrunch the pieces into balls and throw them in a basket. Then spoon flour or semolina from one bowl to another: full… empty! Nice and slow. Remember: no rice, lentils or beans for under-threes. Then clean up together!"
@@ -600,7 +600,7 @@
 `P-A-19` · CR2-L1 · Create & Imagine · ⏱ 5 min · ★
 
 **Skills:** rhythm · loud/soft · stopping with the music · joy
-**You need:** a steel plate, a steel bowl, 2 big spoons, an empty dabba.
+**You need:** a steel plate, a steel bowl, 2 big spoons, an empty steel dabba with a smooth rim.
 **Setup:** sit on the floor with the "instruments" in front of you.
 
 **How to play:**
@@ -618,13 +618,13 @@
 **Easier:** just explore sounds.
 **Harder:** copy a beat of 2: *thak-thak*. Your child copies.
 **Notice:** does your child play loud/soft on purpose? Stop with the song?
-**⚠ Safety:** no glass; **no shakers filled with rice/beans for under-3s**; keep spoons away from faces.
+**⚠ Safety:** no glass and no cut-open tins (sharp edges); **no shakers filled with rice/beans for under-3s**; keep spoons away from faces.
 **Inclusion:** children with hearing differences can feel the vibrations; children sensitive to noise can use soft "drums" (a pillow).
 **Why it works:** Playing along to a rhythm and stopping on time practises listening and self-control, and making music together is pure fun.
 **Optional rematch:** Number Jump (Day 9). A few short sessions help most.
 
 **🎧 Audio — Hinglish:** "Aaj ghar mein band bajega! Steel ki plate, katori, dabba aur do badi chammach le lijiye. Pehle har cheez ki awaaz suniye: thak-thak! Phir zor se… aur dheere se, shhh. Phir ek kavita gaaiye aur bajaiye, aur jaise hi gaana ruke, sab ruk jaayein! Aakhir mein band baaja leke ghar mein ghoomiye! Kaanch ki cheezein nahi, aur chhote bachchon ke liye chawal wale shaker nahi."
-**🎧 Audio — English:** "Today we start a kitchen band! Take a steel plate, a bowl, a tin and two big spoons. First listen to each sound: tap tap! Then loud… and soft, shhh. Sing a rhyme and play along, and when the song stops, everyone stops! Finish with a band parade around the house! No glass, and no rice shakers for little ones."
+**🎧 Audio — English:** "Today we start a kitchen band! Take a steel plate, a bowl, a steel box and two big spoons. First listen to each sound: tap tap! Then loud… and soft, shhh. Sing a rhyme and play along, and when the song stops, everyone stops! Finish with a band parade around the house! No glass, and no rice shakers for little ones."
 
 ---
 
