@@ -18,8 +18,12 @@ const SIGNED_OUT = ['/', '/auth', '/auth?mode=signup', '/auth?link=expired', '/p
 const SIGNED_IN = ['/today', '/journey', '/moments', '/family'];
 
 const settled = (page: Page) =>
-  // Let entrance animations finish, so colour checks see the final colours.
-  page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {}))));
+  // Let entrance animations finish, so colour checks see the final colours. The two
+  // frames come first: an animation only exists once the new content has been painted.
+  page.evaluate(async () => {
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    await Promise.all(document.getAnimations().map((a) => a.finished.catch(() => {})));
+  });
 
 /** Soft checks: one run reports every problem on every screen, not just the first. */
 async function expectAccessible(page: Page, name: string) {
@@ -79,6 +83,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
       for (const path of SIGNED_IN) await checkPage(page, path);
 
       await page.goto('/survey/baseline');
+      // The page loads on demand, so wait for it before scanning.
+      await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
       await expectAccessible(page, 'survey intro');
       await page.getByRole('button', { name: 'Start' }).click();
       await expectAccessible(page, 'survey question');
