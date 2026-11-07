@@ -1,5 +1,13 @@
-import { X } from 'lucide-react';
-import { type ButtonHTMLAttributes, type ReactNode, useEffect, useId, useRef } from 'react';
+import { Eye, EyeOff, X } from 'lucide-react';
+import {
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from 'react';
 import { Link, type LinkProps } from 'react-router';
 import { AREA_INFO } from '../content/areas';
 import type { AreaId } from '../content/types';
@@ -173,6 +181,28 @@ export function Field({
 
 export const inputClass =
   'block h-12 w-full rounded-2xl border border-line bg-card px-4 text-[15px] text-ink placeholder:text-ink-3 focus:border-neel focus:outline-none focus:ring-4 focus:ring-neel/15';
+
+/** A password box with a show/hide button. `what` names the box when a form has more than one. */
+export function PasswordInput({
+  what = 'password',
+  ...rest
+}: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'className'> & { what?: string }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="relative">
+      <input {...rest} className={`${inputClass} pr-12`} type={show ? 'text' : 'password'} />
+      <button
+        type="button"
+        onClick={() => setShow((v) => !v)}
+        className="absolute inset-y-0 right-1 grid w-11 place-items-center rounded-xl text-ink-3 hover:text-ink"
+        aria-label={`${show ? 'Hide' : 'Show'} ${what}`}
+        aria-pressed={show}
+      >
+        {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
+      </button>
+    </div>
+  );
+}
 
 /** Bottom sheet built on <dialog> for focus trapping and Escape handling. */
 export function Sheet({

@@ -3,6 +3,7 @@ import {
   ChevronRight,
   ClipboardList,
   Download,
+  KeyRound,
   LogOut,
   Mail,
   MessageCircle,
@@ -16,14 +17,25 @@ import {
   Sun,
   Trash2,
 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { type FormEvent, type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { ChildAvatar } from '../components/ChildSwitcher';
-import { Button, Card, cx, Field, inputClass, Notice, PageHeader, Sheet } from '../components/ui';
+import {
+  Button,
+  Card,
+  cx,
+  Field,
+  inputClass,
+  Notice,
+  PageHeader,
+  PasswordInput,
+  Sheet,
+} from '../components/ui';
 import { getBand } from '../content';
-import { type Child, type Language, UserFacingError } from '../data';
+import { type Child, type Language, MIN_PASSWORD, UserFacingError } from '../data';
+import { SAME_PASSWORD } from '../data/friendlyError';
 import { journeyState, PILOT_DAYS } from '../domain/journey';
 import { config } from '../lib/env';
 import { downloadReminder } from '../lib/reminder';
@@ -37,6 +49,7 @@ export function Family() {
   const [editing, setEditing] = useState<Child | null>(null);
   const [removing, setRemoving] = useState<Child | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
 
   return (
     <div>
@@ -85,7 +98,7 @@ export function Family() {
           <HelpRows />
 
           <SettingsSection title="Account">
-            <AccountRows />
+            <AccountRows onChangePassword={() => setChangingPassword(true)} />
           </SettingsSection>
 
           <SettingsSection title="Delete account" tone="danger">
@@ -108,6 +121,7 @@ export function Family() {
       {editing ? <RenameSheet child={editing} onClose={() => setEditing(null)} /> : null}
       <RemoveSheet child={removing} onClose={() => setRemoving(null)} />
       <DeleteSheet open={deleting} onClose={() => setDeleting(false)} />
+      {changingPassword ? <ChangePasswordSheet onClose={() => setChangingPassword(false)} /> : null}
     </div>
   );
 }
@@ -422,15 +436,19 @@ function PrivacyRows() {
   }
 
   async function download() {
-    const data = await store.exportData();
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `playgrow-my-data-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    URL.revokeObjectURL(url);
-    toast('Your data file is downloading');
+    try {
+      const data = await store.exportData();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `playgrow-my-data-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Your data file is downloading');
+    } catch (err) {
+      toast(err instanceof UserFacingError ? err.message : 'Could not download. Please try again.');
+    }
   }
 
   return (
@@ -563,10 +581,17 @@ function HelpRows() {
   );
 }
 
-function AccountRows() {
+function AccountRows({ onChangePassword }: { onChangePassword: () => void }) {
   const { store, leaveAccount } = useFamily();
   return (
-    <Card className="overflow-hidden">
+    <Card className="divide-y divide-line/70 overflow-hidden">
+      <button type="button" onClick={onChangePassword} className={rowClass}>
+        <RowIcon tone="ink">
+          <KeyRound className="size-4" />
+        </RowIcon>
+        <RowText title="Change password" description="Choose a new password for this account." />
+        <ChevronRight className="size-4 shrink-0 text-ink-3" />
+      </button>
       <button type="button" onClick={() => leaveAccount(() => store.signOut())} className={rowClass}>
         <RowIcon tone="ink">
           <LogOut className="size-4" />
@@ -579,6 +604,110 @@ function AccountRows() {
 }
 
 /* ------------------------------------------------------------ sheets */
+
+function ChangePasswordSheet({ onClose }: { onClose: () => void }) {
+  const { store, account } = useFamily();
+  const { toast } = useAppUi();
+  const email = account?.email ?? '';
+  const [current, setCurrent] = useState('');
+  const [next, setNext] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setError(null);
+    setInfo(null);
+    if (!current) {
+      setError('Please type your current password.');
+      return;
+    }
+    if (next.length < MIN_PASSWORD) {
+      setError(`Please use at least ${MIN_PASSWORD} characters for your new password.`);
+      return;
+    }
+    if (next === current) {
+      setError(SAME_PASSWORD);
+      return;
+    }
+    setBusy(true);
+    try {
+      await store.changePassword({ currentPassword: current, newPassword: next });
+      toast('Your password is changed');
+      onClose();
+    } catch (err) {
+      setError(
+        err instanceof UserFacingError ? err.message : 'Could not change your password. Please try again.',
+      );
+      setBusy(false);
+    }
+  }
+
+  async function forgot() {
+    setError(null);
+    setInfo(null);
+    setBusy(true);
+    try {
+      await store.sendPasswordReset(email);
+      setInfo(`We sent a reset link to ${email}. Please check spam too.`);
+    } catch (err) {
+      setError(err instanceof UserFacingError ? err.message : 'Could not send the email. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Sheet open onClose={onClose} title="Change your password">
+      <form onSubmit={submit} className="space-y-4" noValidate>
+        {/* Tells password managers which account this password belongs to. */}
+        <input type="email" autoComplete="username" value={email} readOnly hidden />
+        <Field label="Current password">
+          {(id) => (
+            <PasswordInput
+              id={id}
+              what="current password"
+              autoComplete="current-password"
+              value={current}
+              onChange={(e) => setCurrent(e.target.value)}
+            />
+          )}
+        </Field>
+        <Field
+          label="New password"
+          hint={`At least ${MIN_PASSWORD} characters. A short sentence works well.`}
+        >
+          {(id) => (
+            <PasswordInput
+              id={id}
+              what="new password"
+              autoComplete="new-password"
+              value={next}
+              onChange={(e) => setNext(e.target.value)}
+            />
+          )}
+        </Field>
+        <p className="text-sm text-ink-3">
+          Any other phone signed in to this account will need the new password.
+        </p>
+        {error ? <Notice tone="warn">{error}</Notice> : null}
+        {info ? <Notice tone="ok">{info}</Notice> : null}
+        <Button type="submit" size="lg" busy={busy}>
+          Save new password
+        </Button>
+      </form>
+      <button
+        type="button"
+        onClick={forgot}
+        disabled={busy}
+        className="mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink"
+      >
+        Forgot your current password?
+      </button>
+    </Sheet>
+  );
+}
 
 function RenameSheet({ child, onClose }: { child: Child; onClose: () => void }) {
   const { store, refresh } = useFamily();
@@ -632,16 +761,22 @@ function RemoveSheet({ child, onClose }: { child: Child | null; onClose: () => v
   const { store, refresh, children: kids } = useFamily();
   const { toast } = useAppUi();
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const last = kids.length === 1;
+  const close = () => {
+    setError(null);
+    onClose();
+  };
   return (
-    <Sheet open={Boolean(child)} onClose={onClose} title={`Remove ${child?.nickname ?? ''}?`}>
+    <Sheet open={Boolean(child)} onClose={close} title={`Remove ${child?.nickname ?? ''}?`}>
       <div className="space-y-4">
         <p className="text-[15px] leading-relaxed text-ink-2">
           This deletes {child?.nickname}’s profile, played days and Moment Notes. It can’t be undone.
           {last ? ' You’ll be asked to add a child again to keep playing.' : ''}
         </p>
+        {error ? <Notice tone="warn">{error}</Notice> : null}
         <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-          <Button variant="secondary" onClick={onClose}>
+          <Button variant="secondary" onClick={close}>
             Keep {child?.nickname}
           </Button>
           <Button
@@ -650,11 +785,19 @@ function RemoveSheet({ child, onClose }: { child: Child | null; onClose: () => v
             onClick={async () => {
               if (!child) return;
               setBusy(true);
-              await store.removeChild(child.id);
-              await refresh();
-              setBusy(false);
-              toast(`${child.nickname} was removed`);
-              onClose();
+              setError(null);
+              try {
+                await store.removeChild(child.id);
+                await refresh();
+                toast(`${child.nickname} was removed`);
+                onClose();
+              } catch (err) {
+                setError(
+                  err instanceof UserFacingError ? err.message : 'Could not remove. Please try again.',
+                );
+              } finally {
+                setBusy(false);
+              }
             }}
           >
             Remove

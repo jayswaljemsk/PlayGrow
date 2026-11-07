@@ -32,6 +32,12 @@ describe('friendlyMessage', () => {
     expect(friendlyMessage('Failed to fetch')).toBe('No internet connection. Please try again.');
   });
 
+  it('explains that a new password must differ from the old one', () => {
+    expect(friendlyMessage('New password should be different from the old password.')).toBe(
+      'Your new password must be different from your current one.',
+    );
+  });
+
   it('never shows raw details for an unknown error', () => {
     expect(friendlyMessage('relation "plays" does not exist')).toBe(
       'Something went wrong. Please try again.',

@@ -1,18 +1,15 @@
-import { Eye, EyeOff } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { FullPageSpinner } from '../app/chrome';
 import { useFamily } from '../app/family';
-import { Button, Card, Field, inputClass, Logo, Notice } from '../components/ui';
-import { UserFacingError } from '../data';
-import { MIN_PASSWORD } from './Auth';
+import { Button, Card, Field, Logo, Notice, PasswordInput } from '../components/ui';
+import { MIN_PASSWORD, UserFacingError } from '../data';
 
 /** Where the "forgot password" email lands: the link signs the parent in for this one step. */
 export function ResetPassword() {
   const { store, account, accountLoading } = useFamily();
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
-  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -56,25 +53,12 @@ export function ResetPassword() {
                   hint={`At least ${MIN_PASSWORD} characters. A short sentence works well.`}
                 >
                   {(id) => (
-                    <div className="relative">
-                      <input
-                        id={id}
-                        className={`${inputClass} pr-12`}
-                        type={show ? 'text' : 'password'}
-                        autoComplete="new-password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                      />
-                      <button
-                        type="button"
-                        onClick={() => setShow((v) => !v)}
-                        className="absolute inset-y-0 right-1 grid w-11 place-items-center rounded-xl text-ink-3 hover:text-ink"
-                        aria-label={show ? 'Hide password' : 'Show password'}
-                        aria-pressed={show}
-                      >
-                        {show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-                      </button>
-                    </div>
+                    <PasswordInput
+                      id={id}
+                      autoComplete="new-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
                   )}
                 </Field>
                 {error ? <Notice tone="warn">{error}</Notice> : null}

@@ -337,7 +337,18 @@ function ChildStep() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [addingAnother, setAddingAnother] = useState(false);
+  const [removeError, setRemoveError] = useState<string | null>(null);
   const hasKids = kids.length > 0;
+
+  async function remove(id: string) {
+    setRemoveError(null);
+    try {
+      await store.removeChild(id);
+      await refresh();
+    } catch (err) {
+      setRemoveError(err instanceof UserFacingError ? err.message : 'Could not remove. Please try again.');
+    }
+  }
 
   async function start() {
     setBusy(true);
@@ -373,10 +384,7 @@ function ChildStep() {
                 type="button"
                 aria-label={`Remove ${c.nickname}`}
                 className="grid size-10 place-items-center rounded-full text-ink-3 hover:bg-paper-2"
-                onClick={async () => {
-                  await store.removeChild(c.id);
-                  await refresh();
-                }}
+                onClick={() => remove(c.id)}
               >
                 <Trash2 className="size-4" />
               </button>
@@ -384,6 +392,7 @@ function ChildStep() {
           ))}
         </ul>
       ) : null}
+      {removeError ? <Notice tone="warn">{removeError}</Notice> : null}
 
       {hasKids ? (
         <Button size="lg" busy={busy} onClick={start}>

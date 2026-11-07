@@ -31,7 +31,7 @@ With no expert review, the safety net is the incident process below, so the **su
 - [x] Monitoring dashboard: daily plays, feedback, drop-offs by band, go/no-go scorecard
 - [x] Anonymous data export
 - [x] Works with poor or no internet: one online visit saves every screen, played voice notes replay, finished games sync later
-- [x] Password reset, data download, account deletion
+- [x] Password reset, password change while signed in, data download, account deletion
 - [x] Security: per-family database rules with tests, no secrets in code, security headers
 
 **Founders (only you can do these)**
@@ -84,7 +84,7 @@ These are lab figures. Check them on a real budget phone during the 12–13 Nov 
 
 ## Known limits for the pilot
 
-- **Open sign-ups:** the dashboard counts everyone who joins, including people who weren't screened, so its numbers may not match the families you recruited. Anyone can also use up the email limit until real email sending is connected.
+- **Open sign-ups:** the dashboard counts everyone who joins, including people who weren't screened, so its numbers may not match the families you recruited. Anyone can also use up the limit of 30 emails an hour, which would delay sign-up and reset emails for everyone until the hour passes.
 - **Reminders** are a calendar event on the parent's phone, plus your WhatsApp messages. Push notifications are not built: they need more infrastructure and don't work on iPhone unless the app is installed.
 - **Consent** records a parent's declaration. The verifiable method under DPDP Rule 10 needs a lawyer's advice before core obligations apply (around May 2027).
 - **App screens are in English.** Game talk lines and voice notes are Hinglish or English. The privacy notice is in both English and Hindi.

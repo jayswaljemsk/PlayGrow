@@ -62,6 +62,12 @@ export function createDemoStore(): Store {
   };
   const commit = () => save(db);
   const delay = () => new Promise((r) => setTimeout(r, 120));
+  /** Lets browser tests see how a screen copes when a save fails, as it can with no signal. */
+  const failIfAsked = () => {
+    if (sessionStorage.getItem('playgrow-demo-fail')) {
+      throw new UserFacingError('No internet connection. Please try again.');
+    }
+  };
 
   return {
     mode: 'demo',
@@ -120,6 +126,10 @@ export function createDemoStore(): Store {
     async updatePassword() {
       await delay();
     },
+    async changePassword() {
+      await delay();
+      failIfAsked();
+    },
     async getConsentState() {
       const c = current()?.consents ?? [];
       return { consented: c.length > 0, researchOptIn: c[c.length - 1]?.pilotResearch ?? false };
@@ -170,6 +180,7 @@ export function createDemoStore(): Store {
       commit();
     },
     async removeChild(id) {
+      failIfAsked();
       const f = family();
       f.children = f.children.filter((c) => c.id !== id);
       f.plays = f.plays.filter((p) => p.childId !== id);
@@ -218,6 +229,7 @@ export function createDemoStore(): Store {
       /* demo: no analytics */
     },
     async exportData() {
+      failIfAsked();
       const f = family();
       return { exportedAt: new Date().toISOString(), ...f };
     },

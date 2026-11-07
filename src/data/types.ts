@@ -21,6 +21,9 @@ export type EventName =
 
 export const POLICY_VERSION = '2026-11';
 
+// Must match Supabase → Authentication → Email → Minimum password length.
+export const MIN_PASSWORD = 8;
+
 export interface Account {
   id: string;
   email: string;
@@ -96,6 +99,8 @@ export interface Store {
   resendConfirmation(email: string): Promise<void>;
   /** Sets a new password for the signed-in parent (used after a reset link). */
   updatePassword(password: string): Promise<void>;
+  /** Changes the password of a signed-in parent who knows the current one. Signs out other devices. */
+  changePassword(input: { currentPassword: string; newPassword: string }): Promise<void>;
   signOut(): Promise<void>;
 
   getProfile(): Promise<Profile | null>;

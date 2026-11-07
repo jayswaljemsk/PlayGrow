@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { BandId } from '../content/types';
 import { config } from '../lib/env';
-import { friendlyMessage } from './friendlyError';
+import { friendlyMessage, WRONG_CURRENT_PASSWORD } from './friendlyError';
 import {
   type Account,
   type Child,
@@ -154,6 +154,22 @@ export function createSupabaseStore(): Store {
     async updatePassword(password) {
       const { error } = await sb.auth.updateUser({ password });
       friendly(error);
+    },
+    async changePassword({ currentPassword, newPassword }) {
+      const { data } = await sb.auth.getSession();
+      const email = data.session?.user.email;
+      if (!email) throw new UserFacingError('Please sign in again.');
+      // Signing in is how to check a password here. A wrong one leaves the current session alone.
+      const { error: checkError } = await sb.auth.signInWithPassword({ email, password: currentPassword });
+      if (checkError && /Invalid login credentials/i.test(checkError.message)) {
+        throw new UserFacingError(WRONG_CURRENT_PASSWORD);
+      }
+      friendly(checkError);
+      const { error } = await sb.auth.updateUser({ password: newPassword });
+      friendly(error);
+      // Anyone else using the old password loses access. The change has already
+      // succeeded, so a failure here is not reported as a failed change.
+      await sb.auth.signOut({ scope: 'others' });
     },
     async getConsentState() {
       // Consents are append-only, so the newest row holds the current choice.

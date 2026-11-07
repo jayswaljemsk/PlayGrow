@@ -1,14 +1,10 @@
-import { Eye, EyeOff } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { DemoBanner } from '../app/chrome';
 import { useFamily } from '../app/family';
-import { Button, Card, Field, inputClass, Logo, Notice } from '../components/ui';
-import { UserFacingError } from '../data';
+import { Button, Card, Field, inputClass, Logo, Notice, PasswordInput } from '../components/ui';
+import { MIN_PASSWORD, UserFacingError } from '../data';
 import { EMAIL_NOT_CONFIRMED } from '../data/friendlyError';
-
-// Must match Supabase → Authentication → Email → Minimum password length.
-export const MIN_PASSWORD = 8;
 
 export function Auth() {
   const { store, account, refresh } = useFamily();
@@ -25,7 +21,6 @@ export function Auth() {
   );
   const [canResend, setCanResend] = useState(linkFailed);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
-  const [showPassword, setShowPassword] = useState(false);
 
   if (account) return <Navigate to="/today" replace />;
 
@@ -159,27 +154,14 @@ export function Auth() {
               }
             >
               {(id) => (
-                <div className="relative">
-                  <input
-                    id={id}
-                    className={`${inputClass} pr-12`}
-                    type={showPassword ? 'text' : 'password'}
-                    autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                    required
-                    minLength={mode === 'signup' ? MIN_PASSWORD : undefined}
-                    value={form.password}
-                    onChange={set('password')}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="absolute inset-y-0 right-1 grid w-11 place-items-center rounded-xl text-ink-3 hover:text-ink"
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                    aria-pressed={showPassword}
-                  >
-                    {showPassword ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
-                  </button>
-                </div>
+                <PasswordInput
+                  id={id}
+                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                  required
+                  minLength={mode === 'signup' ? MIN_PASSWORD : undefined}
+                  value={form.password}
+                  onChange={set('password')}
+                />
               )}
             </Field>
             {error ? <Notice tone="warn">{error}</Notice> : null}

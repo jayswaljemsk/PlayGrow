@@ -99,6 +99,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.goto('/family');
       await page.getByRole('button', { name: 'Delete my account' }).click();
       await expectAccessible(page, 'delete sheet');
+      await page.keyboard.press('Escape');
+
+      await page.getByRole('button', { name: /Change password/ }).click();
+      await expect(page.getByRole('heading', { name: 'Change your password' })).toBeVisible();
+      await expectAccessible(page, 'change password sheet');
     });
 
     test('after playing: every screen is accessible and fits', async ({ page }) => {
