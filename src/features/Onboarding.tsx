@@ -4,10 +4,12 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { DemoBanner, FullPageSpinner, LoadFailed } from '../app/chrome';
 import { useFamily } from '../app/family';
 import { ChildAvatar } from '../components/ChildSwitcher';
+import { BAD_PHONE, PhoneField } from '../components/PhoneField';
 import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components/ui';
 import { getBand } from '../content';
 import { type Language, UserFacingError } from '../data';
 import { bandFor } from '../domain/journey';
+import { emptyPhone, normalizePhone } from '../domain/phone';
 import { authPageAfterReturn } from '../lib/emailLink';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -63,6 +65,8 @@ function ConsentStep() {
   const [guardian, setGuardian] = useState(false);
   const [research, setResearch] = useState(false);
   const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
+  const [phone, setPhone] = useState(() => emptyPhone());
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -72,11 +76,15 @@ function ConsentStep() {
       setError('Please confirm both statements to continue.');
       return;
     }
+    const number = normalizePhone(phone);
+    setPhoneError(number === undefined ? BAD_PHONE : null);
+    if (number === undefined) return;
     setBusy(true);
     setError(null);
     try {
+      // The details go first, so a failure here doesn't leave a consent to repeat on retry.
+      await store.updateProfile(number ? { language, phone: number } : { language });
       await store.recordConsent({ isAdult: true, isParentOrGuardian: true, pilotResearch: research });
-      await store.updateProfile({ language });
       await refresh();
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Something went wrong. Please try again.');
@@ -99,6 +107,7 @@ function ConsentStep() {
         <p className="font-semibold text-ink">What we keep, and why</p>
         <ul className="list-disc space-y-1.5 pl-5">
           <li>Your name and email, to sign you in.</li>
+          <li>Your WhatsApp number, only if you share it, for reminders and help.</li>
           <li>
             Your child’s nickname and birth month and year, to choose games for their age. No full name, no
             photos.
@@ -156,6 +165,7 @@ function ConsentStep() {
           ))}
         </div>
       </fieldset>
+      <PhoneField value={phone} onChange={setPhone} error={phoneError} />
       {error ? <Notice tone="warn">{error}</Notice> : null}
       <Button type="submit" size="lg" busy={busy}>
         Continue

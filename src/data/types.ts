@@ -36,6 +36,8 @@ export interface Profile {
   displayName: string;
   language: Language;
   reminderTime: string;
+  /** Optional WhatsApp number in international form, such as +919876543210. */
+  phone?: string | null;
 }
 
 export interface Child {

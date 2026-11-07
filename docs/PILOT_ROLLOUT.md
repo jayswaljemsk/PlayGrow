@@ -67,6 +67,7 @@ Medical emergencies are never handled through PlayGrow: tell the family to call 
 | What | Where | When deleted |
 |---|---|---|
 | Accounts, children, plays, notes | Supabase (Mumbai), per-family access rules | Immediately when a parent deletes; otherwise when the account closes |
+| WhatsApp number (optional) | Supabase, on the parent's profile; never in exports or the dashboard | When the parent removes it or deletes the account |
 | Consent records | Supabase | Kept while the law requires |
 | Survey answers | Supabase, research opt-ins only | Identifiable answers within 12 months of the pilot ending |
 | Copy for offline use | The parent's own phone | On sign-out |
@@ -91,6 +92,7 @@ These are lab figures. Check them on a real budget phone during the 12–13 Nov 
 - **Backups:** Supabase's Free plan has no automatic backups. Download the pilot export from the dashboard every week and keep a copy somewhere safe. It holds the anonymous plays and surveys for the report; it can't restore accounts.
 - **After the pilot:** a Free project pauses after a week of low activity, keeping its data. Moving to a domain later keeps accounts and progress, because they stay in Supabase, but families sign in again at the new address and reinstall the home-screen icon. Move between pilot cohorts, not in the middle of one.
 - **Open sign-ups:** the dashboard counts everyone who joins, including people who weren't screened, so its numbers may not match the families you recruited. To keep results clean for investors, send the link only to recruited families and don't post it publicly during the pilot. Anyone can also use up the limit of 30 emails an hour, which would delay sign-up and reset emails for everyone until the hour passes.
+- **WhatsApp numbers** are optional and not verified, so a typing mistake won't be caught. They are saved on the profile, not as a login, so Supabase's Users page keeps showing "-" under Phone. To see them, open Supabase → Table Editor → `profiles`. Use them only for reminders, the game and support, as the privacy notice promises.
 - **Reminders** are a calendar event on the parent's phone, plus your WhatsApp messages. Push notifications are not built: they need more infrastructure and don't work on iPhone unless the app is installed.
 - **Consent** records a parent's declaration. The verifiable method under DPDP Rule 10 needs a lawyer's advice before core obligations apply (around May 2027).
 - **App screens are in English.** Game talk lines and voice notes are Hinglish or English. The privacy notice is in both English and Hindi.

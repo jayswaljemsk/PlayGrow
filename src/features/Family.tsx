@@ -22,6 +22,7 @@ import { Link } from 'react-router';
 import { useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { ChildAvatar } from '../components/ChildSwitcher';
+import { BAD_PHONE, PhoneField } from '../components/PhoneField';
 import {
   Button,
   Card,
@@ -37,6 +38,7 @@ import { getBand } from '../content';
 import { type Child, type Language, MIN_PASSWORD, UserFacingError } from '../data';
 import { SAME_PASSWORD } from '../data/friendlyError';
 import { journeyState, PILOT_DAYS } from '../domain/journey';
+import { normalizePhone, phoneToDraft } from '../domain/phone';
 import { config } from '../lib/env';
 import { downloadReminder } from '../lib/reminder';
 import { getThemeChoice, setThemeChoice, type ThemeChoice } from '../lib/theme';
@@ -238,19 +240,31 @@ function DetailsForm() {
   const [name, setName] = useState(profile?.displayName ?? '');
   const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
   const [reminder, setReminder] = useState(profile?.reminderTime ?? '18:30');
+  const [phone, setPhone] = useState(() => phoneToDraft(profile?.phone));
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const number = normalizePhone(phone);
+  const savedNumber = profile?.phone ?? null;
   const dirty =
     name.trim() !== (profile?.displayName ?? '') ||
     language !== profile?.language ||
-    reminder !== profile?.reminderTime;
+    reminder !== profile?.reminderTime ||
+    number !== savedNumber;
 
   async function save() {
+    setPhoneError(number === undefined ? BAD_PHONE : null);
+    if (number === undefined) return;
     setBusy(true);
     setError(null);
     try {
-      await store.updateProfile({ displayName: name.trim(), language, reminderTime: reminder });
+      await store.updateProfile({
+        displayName: name.trim(),
+        language,
+        reminderTime: reminder,
+        ...(number === savedNumber ? {} : { phone: number }),
+      });
       await refresh();
       toast('Your details are saved');
     } catch (err) {
@@ -350,6 +364,8 @@ function DetailsForm() {
           </Button>
         </div>
 
+        <PhoneField value={phone} onChange={setPhone} error={phoneError} />
+
         {error ? <Notice tone="warn">{error}</Notice> : null}
 
         <div className="flex items-center justify-end gap-3 border-t border-line/70 pt-4">
@@ -362,12 +378,20 @@ function DetailsForm() {
                 setName(profile?.displayName ?? '');
                 setLanguage(profile?.language ?? 'hi');
                 setReminder(profile?.reminderTime ?? '18:30');
+                setPhone(phoneToDraft(profile?.phone));
+                setPhoneError(null);
               }}
             >
               Cancel
             </Button>
           ) : null}
-          <Button type="submit" size="sm" busy={busy} disabled={!dirty || !name.trim()} className="px-6">
+          <Button
+            type="submit"
+            size="sm"
+            busy={busy}
+            disabled={!dirty || !name.trim()}
+            className="whitespace-nowrap px-6"
+          >
             Save changes
           </Button>
         </div>

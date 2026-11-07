@@ -3,7 +3,7 @@
 ## 1. Supabase (database + login)
 
 1. Create a **new** Supabase project in the **Mumbai (ap-south-1)** region. Do not reuse the old project: its schema, policies and data belong to the retired app.
-2. Apply the schema: SQL Editor → run each file in `supabase/migrations/` in order (`…04000000_init.sql`, `…04010000_audio_bucket.sql`, `…06000000_pilot_measurement.sql`, then `…07000000_google_first_name.sql`). (Or `supabase link` + `supabase db push` with the Supabase CLI.)
+2. Apply the schema: SQL Editor → run each file in `supabase/migrations/` in order (`…04000000_init.sql`, `…04010000_audio_bucket.sql`, `…06000000_pilot_measurement.sql`, `…07000000_google_first_name.sql`, then `…07010000_parent_phone.sql`). (Or `supabase link` + `supabase db push` with the Supabase CLI.)
 3. Authentication → Providers → Email:
    - Confirm email: **on**
    - Minimum password length: **8** (must match `MIN_PASSWORD` in `src/data/types.ts`)

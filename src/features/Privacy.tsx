@@ -21,6 +21,11 @@ const TEXT = {
     rows: [
       ['Your name and email', 'To sign you in', 'While your account is open, then deleted'],
       [
+        'Your WhatsApp number, only if you share it',
+        'To send your reminder or today’s game on WhatsApp, and to help you',
+        'Until you remove it from the Family tab or close your account',
+      ],
+      [
         'Your consent record',
         'Proof of what you agreed to and when',
         'For the life of the account, and as long as the law requires after',
@@ -86,6 +91,11 @@ const TEXT = {
     columns: ['जानकारी', 'क्यों', 'कब तक'],
     rows: [
       ['आपका नाम और ईमेल', 'आपको साइन इन कराने के लिए', 'जब तक अकाउंट खुला है, फिर डिलीट'],
+      [
+        'आपका WhatsApp नंबर, सिर्फ़ अगर आप दें',
+        'WhatsApp पर रिमाइंडर या आज का खेल भेजने और आपकी मदद करने के लिए',
+        'जब तक आप इसे Family टैब से हटा न दें या अकाउंट बंद न करें',
+      ],
       [
         'आपकी सहमति का रिकॉर्ड',
         'आपने किस बात पर और कब सहमति दी, इसका प्रमाण',

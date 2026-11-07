@@ -52,6 +52,9 @@ beforeAll(async () => {
   await db.exec(
     readFileSync(join(import.meta.dirname, 'migrations', '20261107000000_google_first_name.sql'), 'utf8'),
   );
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261107010000_parent_phone.sql'), 'utf8'),
+  );
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
       ('${A}', '{"display_name":"Asha"}'), ('${B}', '{"display_name":"Binod"}');
@@ -268,5 +271,54 @@ describe('pilot measurement', () => {
     expect(text).not.toContain(C);
     expect(text).not.toContain('Bablu');
     expect(text).not.toContain('note');
+  });
+});
+
+describe('parent phone number', () => {
+  const P = '00000000-0000-4000-8000-0000000000e1';
+  const Q = '00000000-0000-4000-8000-0000000000e2';
+  const NUMBER = '+919876543210';
+  const setPhone = (user: string, value: string | null) =>
+    as(user, 'update profiles set phone = $1 where id = $2', [value, user]);
+
+  beforeAll(async () => {
+    await db.exec(`insert into auth.users (id) values ('${P}'), ('${Q}');`);
+  });
+
+  it('starts empty, and a parent can save and remove their own', async () => {
+    expect(await as(P, 'select phone from profiles')).toEqual([{ phone: null }]);
+    await setPhone(P, NUMBER);
+    expect(await as(P, 'select phone from profiles')).toEqual([{ phone: NUMBER }]);
+    await setPhone(P, null);
+    expect(await as(P, 'select phone from profiles')).toEqual([{ phone: null }]);
+  });
+
+  it('is invisible and untouchable to other families and signed-out visitors', async () => {
+    await setPhone(P, NUMBER);
+    expect(await as(Q, 'select phone from profiles')).toEqual([{ phone: null }]);
+    await as(Q, 'update profiles set phone = $1 where id = $2', ['+911111111111', P]);
+    expect(await as(P, 'select phone from profiles')).toEqual([{ phone: NUMBER }]);
+    await expect(as(null, 'select phone from profiles')).rejects.toThrow(/permission denied/);
+  });
+
+  it.each(['9876543210', '+0123456789', '+91', 'call me', `+91${'1'.repeat(20)}`])(
+    'refuses %s',
+    async (bad) => {
+      await expect(setPhone(Q, bad)).rejects.toThrow(/check constraint/);
+    },
+  );
+
+  it('stays out of the anonymous export and the founder summary', async () => {
+    await setPhone(P, NUMBER);
+    const [row] = await as<{ pilot_export: unknown }>(B, 'select pilot_export()');
+    expect(JSON.stringify(row?.pilot_export)).not.toContain(NUMBER);
+    const [summary] = await as<{ pilot_summary: unknown }>(B, 'select pilot_summary()');
+    expect(JSON.stringify(summary?.pilot_summary)).not.toContain(NUMBER);
+  });
+
+  it('is deleted with the account', async () => {
+    await db.query('delete from auth.users where id = $1', [P]);
+    const { rows } = await db.query('select 1 from public.profiles where phone = $1', [NUMBER]);
+    expect(rows).toEqual([]);
   });
 });

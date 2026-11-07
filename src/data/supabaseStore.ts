@@ -142,10 +142,7 @@ export function createSupabaseStore(): Store {
       await sb.auth.signOut();
     },
     async getProfile() {
-      const { data, error } = await sb
-        .from('profiles')
-        .select('id, display_name, language, reminder_time')
-        .maybeSingle();
+      const { data, error } = await sb.from('profiles').select('*').maybeSingle();
       friendly(error);
       if (!data) return null;
       return {
@@ -153,6 +150,7 @@ export function createSupabaseStore(): Store {
         displayName: data.display_name,
         language: data.language,
         reminderTime: String(data.reminder_time).slice(0, 5),
+        phone: data.phone ?? null,
       } satisfies Profile;
     },
     async updateProfile(patch) {
@@ -160,6 +158,7 @@ export function createSupabaseStore(): Store {
       if (patch.displayName !== undefined) row.display_name = patch.displayName.trim();
       if (patch.language !== undefined) row.language = patch.language;
       if (patch.reminderTime !== undefined) row.reminder_time = patch.reminderTime;
+      if (patch.phone !== undefined) row.phone = patch.phone;
       const { error } = await sb
         .from('profiles')
         .update(row)
