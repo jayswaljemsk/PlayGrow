@@ -39,7 +39,7 @@ With no expert review, the safety net is the incident process below, so the **su
 - [ ] 2–3 parents try a few games for real before launch
 - [ ] **Audio recorded** for all scripts in Hindi and English. The app shows the written script until then.
 - [ ] Consent form, screener and interview guide finalised
-- [ ] **Incident owner named** (see below)
+- [x] **Incident owner named:** the founder running the pilot (7 Nov, see below)
 - [x] Real email sending connected through Gmail, with the branded templates applied (7 Nov). Limits: Gmail allows 500 emails a day, and Supabase is set to 30 an hour. Supabase warns that Gmail isn't built for app email, so some messages could land in spam. Moving to a sender on your own domain fixes that later.
 - [ ] A real sign-up email and a real password-reset email tested end to end. First attempt on 7 Nov failed: Google refused Supabase's login with `534 5.7.9` ("Please log in with your web browser"). If it comes back, check Supabase → Logs → Auth and sign in to the Gmail account in a browser. If Google keeps blocking it, move to a sender on your own domain before launch.
 - [x] Support contacts in the app: WhatsApp and email
@@ -48,8 +48,10 @@ With no expert review, the safety net is the incident process below, so the **su
 
 ## Safety incident process (draft for your approval)
 
+**Owner:** the founder running the pilot, who watches the support WhatsApp and `playgrow.support@gmail.com`.
+
 1. **Report arrives** through Family → Help & safety, or the support number.
-2. **Within 24 hours:** the named owner replies to the family and records it in the incident log (date, game, band, what happened, outcome). No child's name in the log.
+2. **Within 24 hours:** the owner replies to the family and records it in the incident log (date, game, band, what happened, outcome). No child's name in the log.
 3. **If a game could hurt a child:** pause it the same day. Edit the script, redeploy (about a minute), and log the change.
 4. **Weekly:** review the log. Any incident is reported against H10 (target: zero) and triggers the "Red" review in Doc 08 §7.
 
