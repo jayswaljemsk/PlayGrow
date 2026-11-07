@@ -12,6 +12,14 @@
    - Leaked password protection: on if your plan has it (Pro plan and above)
 4. Authentication → URL configuration: set Site URL to your domain and add `https://<your-domain>/welcome` and `https://<your-domain>/family` and `https://<your-domain>/reset-password` as redirect URLs.
 5. Authentication → SMTP: connect a real email sender (e.g. Resend, Amazon SES or Zoho). Supabase's built-in sender is limited to a few emails per hour and is not for real users.
+   Then Authentication → Emails: paste each file from `supabase/email-templates/` into its template, and set these subjects.
+   | Template | File | Subject |
+   |---|---|---|
+   | Confirm signup | `confirm-signup.html` | Confirm your email to join the PlayGrow pilot |
+   | Reset password | `reset-password.html` | Choose a new PlayGrow password |
+   | Change email address | `change-email.html` | Confirm your new PlayGrow email |
+
+   Send yourself a real sign-up and reset email afterwards, and tap the links.
 6. Make yourself a founder (for `/admin`): sign up in the app, then run
    ```sql
    insert into public.admins (user_id) select id from auth.users where email = 'you@yourdomain.com';

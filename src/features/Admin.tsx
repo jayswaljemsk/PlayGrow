@@ -14,6 +14,7 @@ import {
   scorecard,
   toCsv,
 } from '../domain/pilot';
+import { AudioChecker } from './AudioChecker';
 import { FounderMessages } from './FounderMessages';
 
 type Counts = Record<string, number>;
@@ -107,6 +108,7 @@ export function Admin() {
           <div className="space-y-6">
             <Dashboard s={s} />
             <FounderMessages />
+            <AudioChecker />
           </div>
         ) : null}
       </div>

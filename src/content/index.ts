@@ -17,6 +17,7 @@ const sharedContent = shared as unknown as SharedContent;
 
 export const getBand = (band: BandId) => bands[band];
 export const getGame = (band: BandId, day: number): Game | undefined => bands[band].games[day - 1];
+export const getMicroLessons = (): MicroLesson[] => sharedContent.microLessons;
 export const getMicroLesson = (id: string | null): MicroLesson | undefined =>
   id ? sharedContent.microLessons.find((m) => m.id === id) : undefined;
 export const keepAsideFor = (day: number) =>

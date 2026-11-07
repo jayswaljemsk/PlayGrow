@@ -33,6 +33,7 @@
 **Inclusion:** if your child doesn't speak yet, describe their sounds and gestures too ("You pointed! You said 'aa'!"). That counts as talk.
 **Why it works:** When you describe what your child is doing, they hear new words about the exact thing they're focused on, and they feel seen.
 **Bonus moment:** count the stairs together today (R10).
+**📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
 **🎧 Audio — Hinglish:** "Namaste! Aaj ka khel bahut aasan hai… aap commentator banenge! Phone ulta rakh dijiye, aur bachche ke paas zameen pe baith jaiye. Bachcha jo bhi kar raha hai… bas usko bolte jaiye, cricket commentary ki tarah! 'Riya ne uthaya laal block… upar rakha… wah!' Koi sawaal nahi, koi instruction nahi… bas describe kijiye. Agar bachcha koi word bole, use thoda bada karke wapas boliye. Teen minute baad… 'Match khatam! Taaliyaan!' Chaliye, shuru kijiye!"
 **🎧 Audio — English:** "Hello! Today's game is easy… you're the commentator! Put your phone face down and sit on the floor near your child. Whatever they're doing, describe it out loud, like a cricket commentator. 'Riya picks up the red block… puts it on top… wow!' No questions, no instructions, just describe. If your child says a word, say it back with one more word. After three minutes: 'And that's the match! Clap clap!' Let's begin!"

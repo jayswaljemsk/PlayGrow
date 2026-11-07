@@ -22,7 +22,7 @@ import { Checklist, splitItems } from '../components/Checklist';
 import { shortName } from '../components/ChildSwitcher';
 import { Favourites } from '../components/Favourites';
 import { FeedbackForm } from '../components/Feedback';
-import { PhoneDown, VoiceNote } from '../components/Helpers';
+import { LessonVoice, PhoneDown, VoiceNote } from '../components/Helpers';
 import { AreaChip, Button, Card, cx, EvidenceStars, evidenceText, Md, Notice, Sheet } from '../components/ui';
 import { getBand, getGame, getMicroLesson, personalizeGame } from '../content';
 import type { BandInfo, Game } from '../content/types';
@@ -629,7 +629,7 @@ function FinishSheet({
   childName: string;
   existing?: PlayRow;
 }) {
-  const { store, today, refresh } = useFamily();
+  const { store, today, refresh, profile } = useFamily();
   const { celebrate, toast } = useAppUi();
   const navigate = useNavigate();
   const [play, setPlay] = useState<PlayRow | null>(existing ?? null);
@@ -684,6 +684,8 @@ function FinishSheet({
               <p className="mt-2 text-[15px] leading-relaxed text-ink-2">
                 <Md text={lesson.body} />
               </p>
+              <LessonVoice lessonId={lesson.id} language={profile?.language ?? 'hi'} />
+              <p className="mt-3 text-xs text-ink-3">It stays in Moments to read again.</p>
             </div>
           ) : null}
           <Button size="lg" onClick={close}>

@@ -20,6 +20,7 @@ import { AreaArt } from '../components/AreaArt';
 import { Checklist, splitItems } from '../components/Checklist';
 import { ChildAvatar, shortName } from '../components/ChildSwitcher';
 import { FeedbackForm, hasFeedback } from '../components/Feedback';
+import { LessonVoice } from '../components/Helpers';
 import { HowItWorksCard, InstallCard } from '../components/TodayExtras';
 import { AreaChip, Button, Card, cx, EvidenceStars, LinkButton, Md, Notice, Sheet } from '../components/ui';
 import { getBand, getGame, getMicroLesson, keepAsideFor, personalizeGame } from '../content';
@@ -335,7 +336,7 @@ function WeekDay({ day, child, state }: { day: number; child: Child; state: Jour
       ) : status === 'locked' ? (
         <Lock className="size-3" />
       ) : (
-        day
+        <Clock className="size-3.5" />
       )}
       <span className="mt-0.5 text-[10px] font-semibold opacity-80">{day}</span>
     </span>
@@ -365,6 +366,7 @@ function WeekDay({ day, child, state }: { day: number; child: Child; state: Jour
 
 function TipAndKeepAside({ child }: { child: Child }) {
   const { state } = useChildJourney(child);
+  const { profile } = useFamily();
   if (state.complete) return null;
   const day = state.nextDay ?? PILOT_DAYS;
   const lesson = state.playedToday
@@ -390,6 +392,10 @@ function TipAndKeepAside({ child }: { child: Child }) {
               <Md text={lesson.body} />
             </p>
           </details>
+          <LessonVoice lessonId={lesson.id} language={profile?.language ?? 'hi'} />
+          <Link to="/moments" className="mt-3 block text-sm font-semibold text-neel hover:underline">
+            All your tips
+          </Link>
         </Card>
       ) : null}
       {ka ? (

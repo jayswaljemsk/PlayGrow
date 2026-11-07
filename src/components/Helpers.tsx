@@ -5,6 +5,7 @@ import { useFamily } from '../app/family';
 import { getBand, SOS_SAFETY, SOS_STARTERS } from '../content';
 import type { BandId, Game } from '../content/types';
 import type { Language } from '../data';
+import { gameAudioFile, lessonAudioFile } from '../domain/audio';
 import { durationMinutes } from '../domain/journey';
 import { isAudioSaved, saveAudio } from '../lib/audioCache';
 import { config } from '../lib/env';
@@ -105,15 +106,12 @@ export function CalmSheet({ open, onClose, bands }: { open: boolean; onClose: ()
 
 /* ------------------------------------------------------ Voice note */
 
-export function VoiceNote({ game, language }: { game: Game; language: Language }) {
-  const { store } = useFamily();
-  const [lang, setLang] = useState<Language>(language);
+/** Whether a recording exists, and playing it. A note played once is saved for offline replays. */
+function useRecording(src: string, onPlay: () => void) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
-  const [showText, setShowText] = useState(false);
   const [playFailed, setPlayFailed] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
-  const src = `${config.audioBaseUrl}/${game.id}-${lang}.mp3`;
 
   useEffect(() => {
     let alive = true;
@@ -142,9 +140,60 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
       setPlayFailed(false);
       a.play().catch(() => setPlayFailed(true));
       void saveAudio(src);
-      store.track('audio_played', { game: game.id, lang });
+      onPlay();
     } else a.pause();
   };
+
+  const element = available ? (
+    // biome-ignore lint/a11y/useMediaCaption: the full script is always available as text beside the player
+    <audio
+      ref={audio}
+      src={src}
+      crossOrigin="anonymous"
+      preload="none"
+      onPlay={() => setPlaying(true)}
+      onPause={() => setPlaying(false)}
+      onEnded={() => setPlaying(false)}
+    />
+  ) : null;
+
+  return { available, playing, playFailed, toggle, element };
+}
+
+/** A parent micro-lesson's recording. Shows nothing until one exists: the lesson is already on screen as text. */
+export function LessonVoice({ lessonId, language }: { lessonId: string; language: Language }) {
+  const { store } = useFamily();
+  const src = `${config.audioBaseUrl}/${lessonAudioFile(lessonId, language)}`;
+  const { available, playing, playFailed, toggle, element } = useRecording(src, () =>
+    store.track('audio_played', { lesson: lessonId, lang: language }),
+  );
+  if (!available) return null;
+  return (
+    <div className="mt-3 flex items-center gap-3">
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? 'Pause this tip' : 'Listen to this tip'}
+        className="grid size-10 shrink-0 place-items-center rounded-full bg-neel text-on-neel"
+      >
+        {playing ? <Pause className="size-4" /> : <PlayIcon className="ml-0.5 size-4" />}
+      </button>
+      <span className="text-sm text-ink-2">
+        {playFailed ? 'Couldn’t play this just now.' : 'Listen · about a minute'}
+      </span>
+      {element}
+    </div>
+  );
+}
+
+export function VoiceNote({ game, language }: { game: Game; language: Language }) {
+  const { store } = useFamily();
+  const [lang, setLang] = useState<Language>(language);
+  const [showText, setShowText] = useState(false);
+  const src = `${config.audioBaseUrl}/${gameAudioFile(game.id, lang)}`;
+  const { available, playing, playFailed, toggle, element } = useRecording(src, () =>
+    store.track('audio_played', { game: game.id, lang }),
+  );
 
   return (
     <div className="rounded-3xl bg-neel-soft p-4">
@@ -194,18 +243,7 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
           ))}
         </fieldset>
       </div>
-      {available ? (
-        // biome-ignore lint/a11y/useMediaCaption: the full script is available as text right below
-        <audio
-          ref={audio}
-          src={src}
-          crossOrigin="anonymous"
-          preload="none"
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
-        />
-      ) : null}
+      {element}
       <button
         type="button"
         onClick={() => setShowText((v) => !v)}

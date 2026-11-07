@@ -2,6 +2,7 @@ import { Award, NotebookPen } from 'lucide-react';
 import { useChildJourney, useFamily } from '../app/family';
 import { shortName } from '../components/ChildSwitcher';
 import { Favourites } from '../components/Favourites';
+import { TipsLibrary } from '../components/TipsLibrary';
 import { Card, PageHeader } from '../components/ui';
 import { getGame } from '../content';
 import { PILOT_DAYS } from '../domain/journey';
@@ -80,6 +81,8 @@ export function Moments() {
       <div className="mb-8">
         <Favourites child={child} hint="Tap one to play it again." />
       </div>
+
+      <TipsLibrary />
 
       <h2 className="mb-3 flex items-center gap-2 text-xl font-semibold">
         <NotebookPen className="size-5 text-neel" /> Moment Notes
