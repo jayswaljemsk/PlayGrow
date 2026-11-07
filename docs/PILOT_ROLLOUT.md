@@ -41,7 +41,7 @@ With no expert review, the safety net is the incident process below, so the **su
 - [ ] Consent form, screener and interview guide finalised
 - [ ] **Incident owner named** (see below)
 - [x] Real email sending connected through Gmail, with the branded templates applied (7 Nov). Limits: Gmail allows 500 emails a day, and Supabase is set to 30 an hour. Supabase warns that Gmail isn't built for app email, so some messages could land in spam. Moving to a sender on your own domain fixes that later.
-- [ ] A real sign-up email and a real password-reset email tested end to end
+- [ ] A real sign-up email and a real password-reset email tested end to end. First attempt on 7 Nov failed: Google refused Supabase's login with `534 5.7.9` ("Please log in with your web browser"). If it comes back, check Supabase → Logs → Auth and sign in to the Gmail account in a browser. If Google keeps blocking it, move to a sender on your own domain before launch.
 - [x] Support contacts in the app: WhatsApp and email
 - [ ] Privacy notice reviewed by a lawyer; Hindi version checked by a native reviewer
 - [ ] Decision memo template ready

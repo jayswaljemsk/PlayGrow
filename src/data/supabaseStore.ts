@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { BandId } from '../content/types';
 import { config } from '../lib/env';
+import { friendlyMessage } from './friendlyError';
 import {
   type Account,
   type Child,
@@ -57,23 +58,7 @@ const toPlay = (r: PlayRow): Play => ({
 function friendly(error: { message: string } | null): never | void {
   if (!error) return;
   console.error('[supabase]', error.message);
-  const m = error.message;
-  if (/already done/i.test(m))
-    throw new UserFacingError('Today’s new game is already done. Come back tomorrow!');
-  if (/locked/i.test(m)) throw new UserFacingError('That day is not open yet.');
-  if (/Invalid login credentials/i.test(m)) throw new UserFacingError('Email or password is not right.');
-  if (/already registered|already exists/i.test(m)) {
-    throw new UserFacingError('An account with this email already exists. Please sign in.');
-  }
-  if (/Email not confirmed/i.test(m))
-    throw new UserFacingError('Please confirm your email first. Check your inbox.');
-  if (/password/i.test(m) && /characters|weak|short/i.test(m)) {
-    throw new UserFacingError('Please choose a stronger password (at least 8 characters).');
-  }
-  if (/rate limit|too many/i.test(m))
-    throw new UserFacingError('Too many tries. Please wait a minute and try again.');
-  if (/fetch|network/i.test(m)) throw new UserFacingError('No internet connection. Please try again.');
-  throw new UserFacingError('Something went wrong. Please try again.');
+  throw new UserFacingError(friendlyMessage(error.message));
 }
 
 export function createSupabaseStore(): Store {
