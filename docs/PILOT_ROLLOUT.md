@@ -45,7 +45,8 @@ With no expert review, the safety net is the incident process below, so the **su
 - [x] Real email sending connected through Gmail, with the branded templates applied (7 Nov). Limits: Gmail allows 500 emails a day, and Supabase is set to 30 an hour. Supabase warns that Gmail isn't built for app email, so some messages could land in spam. Moving to a sender on your own domain fixes that later.
 - [x] A real sign-up email sent and received on live (7 Nov). The first attempts failed with Google's `534 5.7.9` ("Please log in with your web browser") because the app password had been created under a different Google account. The fix was a new app password created on the sending account itself. If sending fails again, read Supabase → Logs → Auth first.
 - [ ] A real password-reset email tested end to end
-- [ ] Google sign-in connected ([SETUP.md](SETUP.md)) and tried with a new Google account and with one that already has an email account
+- [x] Google sign-in connected and released (7 Nov), reaching Google's screen on live. Google project under `playgrow.support@gmail.com`, published to production.
+- [ ] Google sign-in finished for real with a new Google account and with one that already has an email account
 - [ ] Google sign-in tried on a real iPhone from the home-screen icon. Reports conflict on whether it returns to the installed app. If it doesn't, the fallback is email and password there.
 - [x] Support contacts in the app: WhatsApp and email
 - [ ] Privacy notice reviewed by a lawyer; Hindi version checked by a native reviewer
