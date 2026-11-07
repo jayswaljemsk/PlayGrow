@@ -113,7 +113,8 @@ async function main() {
   let spoke = false;
   for (const { name, segments } of jobs) {
     const file = join(OUT, `${name}.wav`);
-    if (existsSync(file) && !redo) {
+    // Once checked, only the MP3 is kept, and that still counts as made.
+    if ((existsSync(file) || existsSync(join(OUT, `${name}.mp3`))) && !redo) {
       console.log(`${name}: already made, skipped`);
       continue;
     }
