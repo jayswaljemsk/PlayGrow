@@ -3,6 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import {
   addChild,
+  beFounder,
   createAccount,
   DAY_TWO,
   expect,
@@ -135,7 +136,10 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await expect(page).toHaveURL(/\/today$/);
 
       for (const path of SIGNED_IN) await checkPage(page, path, `${path} after playing`);
-      await checkPage(page, '/admin', 'founder dashboard');
+      await beFounder(page);
+      for (const path of ['/admin', '/admin/families', '/admin/round', '/admin/tools', '/admin/activity']) {
+        await checkPage(page, path, path);
+      }
 
       await freezeDate(page, DAY_TWO);
       await checkPage(page, '/today', 'next morning');

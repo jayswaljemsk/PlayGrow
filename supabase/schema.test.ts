@@ -36,7 +36,15 @@ beforeAll(async () => {
   await db.exec(`
     create role anon nologin; create role authenticated nologin;
     create schema auth;
-    create table auth.users (id uuid primary key, raw_user_meta_data jsonb default '{}');
+    create table auth.users (
+      id uuid primary key,
+      email text,
+      email_confirmed_at timestamptz,
+      last_sign_in_at timestamptz,
+      created_at timestamptz not null default now(),
+      raw_user_meta_data jsonb default '{}',
+      raw_app_meta_data jsonb default '{}'
+    );
     create function auth.uid() returns uuid language sql stable as
       $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
     grant usage on schema public, auth to anon, authenticated;
@@ -54,6 +62,9 @@ beforeAll(async () => {
   );
   await db.exec(
     readFileSync(join(import.meta.dirname, 'migrations', '20261107010000_parent_phone.sql'), 'utf8'),
+  );
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261107020000_founder_portal.sql'), 'utf8'),
   );
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
@@ -165,7 +176,8 @@ describe('database security rules', () => {
     await expect(as(A, 'select pilot_summary()')).rejects.toThrow(/Not allowed/);
     await db.exec(`insert into admins (user_id) values ('${B}')`);
     const [row] = await as<{ pilot_summary: { families: number } }>(B, 'select pilot_summary()');
-    expect(row?.pilot_summary.families).toBe(2);
+    // The founder's own account is left out of the results.
+    expect(row?.pilot_summary.families).toBe(1);
   });
 
   it('rejects unknown analytics events', async () => {
@@ -320,5 +332,198 @@ describe('parent phone number', () => {
     await db.query('delete from auth.users where id = $1', [P]);
     const { rows } = await db.query('select 1 from public.profiles where phone = $1', [NUMBER]);
     expect(rows).toEqual([]);
+  });
+});
+
+describe('founder portal', () => {
+  const FOUNDER = '00000000-0000-4000-8000-0000000000a1';
+  const PARENT = '00000000-0000-4000-8000-0000000000a2';
+  const TESTER = '00000000-0000-4000-8000-0000000000a3';
+  const SECRET_NOTE = 'private moment note';
+  type Family = {
+    id: string;
+    name: string;
+    email: string;
+    phone: string | null;
+    email_confirmed: boolean;
+    consented: boolean;
+    cohort: string;
+    sign_in_methods: string[];
+    last_contact_kind: string | null;
+    children: { nickname: string; band: string; days_done: number; last_played_on: string | null }[];
+  };
+  const families = async () => {
+    const [row] = await as<{ admin_families: Family[] }>(FOUNDER, 'select admin_families()');
+    return row?.admin_families ?? [];
+  };
+  const family = async (id: string) => (await families()).find((f) => f.id === id);
+  const summary = async (scope?: string) => {
+    const sql = scope ? `select pilot_summary('${scope}')` : 'select pilot_summary()';
+    const [row] = await as<{ pilot_summary: { families: number; metrics: { plays: number } } }>(FOUNDER, sql);
+    return row?.pilot_summary;
+  };
+
+  beforeAll(async () => {
+    await db.exec(`
+      insert into auth.users (id, email, email_confirmed_at, raw_user_meta_data, raw_app_meta_data) values
+        ('${FOUNDER}', 'founder@example.test', now(), '{"display_name":"Founder"}', '{"providers":["email"]}'),
+        ('${PARENT}', 'parent@example.test', now(), '{"display_name":"Meera"}', '{"providers":["google"]}'),
+        ('${TESTER}', 'tester@example.test', null, '{"display_name":"Tester"}', '{"providers":["email"]}');
+      insert into admins (user_id) values ('${FOUNDER}');
+      insert into consents (user_id, policy_version, is_adult, is_parent_or_guardian, pilot_research)
+        values ('${PARENT}', '2026-11', true, true, false);
+      update profiles set phone = '+919876543210' where id = '${PARENT}';
+      insert into children (id, user_id, nickname, birth_year, birth_month, band) values
+        ('00000000-0000-4000-8000-0000000000c1', '${PARENT}', 'Chiku', 2023, 3, 'A');
+      alter table plays disable trigger plays_rules;
+      insert into plays (user_id, child_id, day, game_id, played_on, version, enjoyment, level_fit, note) values
+        ('${PARENT}', '00000000-0000-4000-8000-0000000000c1', 1, 'P-A-01', '2026-11-10', 'full', 'happy', 'easy',
+         '${SECRET_NOTE}');
+      alter table plays enable trigger plays_rules;
+    `);
+  });
+
+  it('shows a family what they need for support', async () => {
+    const f = await family(PARENT);
+    expect(f).toMatchObject({
+      name: 'Meera',
+      email: 'parent@example.test',
+      phone: '+919876543210',
+      email_confirmed: true,
+      consented: true,
+      cohort: 'unsorted',
+      sign_in_methods: ['google'],
+    });
+    expect(f?.children).toEqual([
+      expect.objectContaining({ nickname: 'Chiku', band: 'A', days_done: 1, last_played_on: '2026-11-10' }),
+    ]);
+    expect((await family(TESTER))?.email_confirmed).toBe(false);
+  });
+
+  it('never includes notes, feedback, survey answers or birth dates', async () => {
+    const text = JSON.stringify(await family(PARENT));
+    expect(text).not.toContain(SECRET_NOTE);
+    expect(text).not.toContain('happy');
+    expect(text).not.toContain('level_fit');
+    expect(text).not.toContain('birth');
+    expect(text).not.toContain('answers');
+  });
+
+  it.each([
+    ['admin_families()'],
+    ['admin_activity()'],
+    [`admin_set_cohort('${PARENT}', 'test')`],
+    [`admin_record('${PARENT}', 'whatsapp_opened', 'reminder')`],
+  ])('refuses %s to a parent', async (call) => {
+    await expect(as(PARENT, `select ${call}`)).rejects.toThrow(/Not allowed/);
+  });
+
+  it.each([
+    ['admin_families()'],
+    ['admin_activity()'],
+    [`admin_set_cohort('${PARENT}', 'test')`],
+    [`admin_record('${PARENT}', 'whatsapp_opened', 'reminder')`],
+    ['is_admin()'],
+  ])('refuses %s to a signed-out visitor', async (call) => {
+    await expect(as(null, `select ${call}`)).rejects.toThrow(/permission denied/);
+  });
+
+  it.each(['admin_log', 'admin_family_tags', 'admin_invites'])('keeps %s closed', async (table) => {
+    await expect(as(FOUNDER, `select * from ${table}`)).rejects.toThrow(/permission denied/);
+    await expect(as(PARENT, `select * from ${table}`)).rejects.toThrow(/permission denied/);
+  });
+
+  it('tells each person only about themselves', async () => {
+    expect(await as(FOUNDER, 'select is_admin() as yes')).toEqual([{ yes: true }]);
+    expect(await as(PARENT, 'select is_admin() as yes')).toEqual([{ yes: false }]);
+  });
+
+  it('leaves test families out of the results, and can narrow to recruited families', async () => {
+    const before = await summary();
+    await as(FOUNDER, `select admin_set_cohort('${TESTER}', 'test')`);
+    expect((await summary())?.families).toBe((before?.families ?? 0) - 1);
+
+    expect((await summary('recruited'))?.families).toBe(0);
+    await as(FOUNDER, `select admin_set_cohort('${PARENT}', 'recruited')`);
+    const recruited = await summary('recruited');
+    expect(recruited?.families).toBe(1);
+    expect(recruited?.metrics.plays).toBe(1);
+    expect((await family(PARENT))?.cohort).toBe('recruited');
+
+    await as(FOUNDER, `select admin_set_cohort('${PARENT}', 'unsorted')`);
+    expect((await family(PARENT))?.cohort).toBe('unsorted');
+    await expect(as(FOUNDER, `select admin_set_cohort('${PARENT}', 'nonsense')`)).rejects.toThrow(/check/);
+  });
+
+  it('logs what founders do, and only known actions', async () => {
+    await as(FOUNDER, `select admin_record('${PARENT}', 'whatsapp_opened', 'reminder')`);
+    await expect(as(FOUNDER, `select admin_record('${PARENT}', 'made_up', null)`)).rejects.toThrow(
+      /Unknown action/,
+    );
+    expect((await family(PARENT))?.last_contact_kind).toBe('reminder');
+
+    const [row] = await as<{ admin_activity: Record<string, string>[] }>(FOUNDER, 'select admin_activity()');
+    const entries = row?.admin_activity ?? [];
+    expect(entries.map((e) => e.action)).toEqual(
+      expect.arrayContaining(['viewed_families', 'whatsapp_opened', 'cohort_changed']),
+    );
+    expect(entries.find((e) => e.action === 'whatsapp_opened')).toMatchObject({
+      admin_email: 'founder@example.test',
+      family_name: 'Meera',
+      detail: 'reminder',
+    });
+  });
+
+  it('logs opening the list only once in 30 minutes', async () => {
+    await families();
+    await families();
+    const { rows } = await db.query(
+      `select count(*)::int as n from admin_log where action = 'viewed_families'`,
+    );
+    expect(rows).toEqual([{ n: 1 }]);
+  });
+
+  describe('founder accounts by email', () => {
+    const SUPPORT = '00000000-0000-4000-8000-0000000000a4';
+    const isFounder = async () => {
+      const { rows } = await db.query('select 1 from admins where user_id = $1', [SUPPORT]);
+      return rows.length === 1;
+    };
+
+    it('waits until the address is confirmed, so nobody can claim it by signing up', async () => {
+      await db.query('insert into auth.users (id, email) values ($1, $2)', [
+        SUPPORT,
+        'playgrow.support@gmail.com',
+      ]);
+      expect(await isFounder()).toBe(false);
+      await db.query('update auth.users set email_confirmed_at = now() where id = $1', [SUPPORT]);
+      expect(await isFounder()).toBe(true);
+    });
+
+    it('promotes a Google sign-in straight away, whatever the capitals', async () => {
+      await db.query('delete from auth.users where id = $1', [SUPPORT]);
+      await db.query('insert into auth.users (id, email, email_confirmed_at) values ($1, $2, now())', [
+        SUPPORT,
+        'PlayGrow.Support@gmail.com',
+      ]);
+      expect(await isFounder()).toBe(true);
+      await db.query('delete from auth.users where id = $1', [SUPPORT]);
+    });
+
+    it('promotes nobody else', async () => {
+      const { rows } = await db.query(
+        `select 1 from admins a join auth.users u on u.id = a.user_id where u.email = 'parent@example.test'`,
+      );
+      expect(rows).toEqual([]);
+    });
+  });
+
+  it('forgets a family that leaves, but keeps the record of what was done', async () => {
+    await db.query('delete from auth.users where id = $1', [PARENT]);
+    const { rows } = await db.query(`select family_id from admin_log where action = 'whatsapp_opened'`);
+    expect(rows).toEqual([{ family_id: null }]);
+    expect(await family(PARENT)).toBeUndefined();
+    const tags = await db.query('select 1 from admin_family_tags where user_id = $1', [PARENT]);
+    expect(tags.rows).toEqual([]);
   });
 });

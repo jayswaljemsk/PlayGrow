@@ -1,9 +1,11 @@
+import { useQuery } from '@tanstack/react-query';
 import {
   CalendarPlus,
   ChevronRight,
   ClipboardList,
   Download,
   KeyRound,
+  LayoutDashboard,
   LogOut,
   Mail,
   MessageCircle,
@@ -607,8 +609,23 @@ function HelpRows() {
 
 function AccountRows({ onChangePassword }: { onChangePassword: () => void }) {
   const { store, leaveAccount, account } = useFamily();
+  const founder = useQuery({
+    queryKey: ['is-admin', account?.id],
+    queryFn: () => store.isAdmin(),
+    enabled: Boolean(account),
+    staleTime: Number.POSITIVE_INFINITY,
+  });
   return (
     <Card className="divide-y divide-line/70 overflow-hidden">
+      {founder.data ? (
+        <Link to="/admin" className={rowClass}>
+          <RowIcon>
+            <LayoutDashboard className="size-4" />
+          </RowIcon>
+          <RowText title="Founder portal" description="Pilot numbers, families and messages." />
+          <ChevronRight className="size-4 shrink-0 text-ink-3" />
+        </Link>
+      ) : null}
       <button type="button" onClick={onChangePassword} className={rowClass}>
         <RowIcon tone="ink">
           <KeyRound className="size-4" />

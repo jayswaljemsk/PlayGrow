@@ -1,5 +1,6 @@
 import {
   addChild,
+  beFounder,
   createAccount,
   DAY_TWO,
   expect,
@@ -250,7 +251,8 @@ test.describe('founder WhatsApp messages', () => {
   test('a game copies with its safety line', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await setUpFamily(page);
-    await page.goto('/admin');
+    await beFounder(page);
+    await page.goto('/admin/tools');
     await expect(page.getByRole('heading', { name: 'WhatsApp messages' })).toBeVisible();
 
     await page.getByLabel('Age group').selectOption({ index: 2 });
@@ -273,7 +275,8 @@ test.describe('founder WhatsApp messages', () => {
 
   test('the keep-aside list covers every age group', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/admin');
+    await beFounder(page);
+    await page.goto('/admin/tools');
     await page.getByRole('button', { name: 'Keep-aside list' }).click();
     await page.getByLabel('Week').selectOption({ label: 'Week 2 (send on Day 7)' });
     const message = page.locator('pre');

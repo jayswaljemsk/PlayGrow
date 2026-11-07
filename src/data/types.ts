@@ -24,6 +24,49 @@ export const POLICY_VERSION = '2026-11';
 // Must match Supabase → Authentication → Email → Minimum password length.
 export const MIN_PASSWORD = 8;
 
+/** Which families a founder counts: tests never count, and recruited ones can stand alone. */
+export type Cohort = 'unsorted' | 'recruited' | 'test';
+export type ResultScope = 'all' | 'recruited';
+export type AdminRecordAction = 'whatsapp_opened' | 'confirmation_email_sent' | 'password_email_sent';
+
+/** What a founder sees of a child: never birth dates, Moment Notes or feedback. */
+export interface AdminChild {
+  id: string;
+  nickname: string;
+  band: BandId;
+  addedOn: string;
+  daysDone: number;
+  lastPlayedOn: string | null;
+}
+
+export interface AdminFamily {
+  id: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  language: Language;
+  reminderTime: string;
+  joinedAt: string;
+  emailConfirmed: boolean;
+  lastSignInAt: string | null;
+  signInMethods: string[];
+  consented: boolean;
+  research: boolean;
+  isAdmin: boolean;
+  cohort: Cohort;
+  lastContactAt: string | null;
+  lastContactKind: string | null;
+  children: AdminChild[];
+}
+
+export interface AdminLogEntry {
+  at: string;
+  adminEmail: string | null;
+  action: string;
+  familyName: string | null;
+  detail: string | null;
+}
+
 export interface Account {
   id: string;
   email: string;
@@ -145,9 +188,18 @@ export interface Store {
   exportData(): Promise<unknown>;
   deleteAccount(): Promise<void>;
   /** Aggregate pilot numbers. Founders only (checked in the database). */
-  pilotSummary(): Promise<Record<string, unknown>>;
+  /** Founder portal. Everything below is refused unless the caller is a founder. */
+  isAdmin(): Promise<boolean>;
+  adminFamilies(): Promise<AdminFamily[]>;
+  adminSetCohort(familyId: string, cohort: Cohort): Promise<void>;
+  /** Logs what a founder did for a family. `kind` says which message or email. */
+  adminRecord(familyId: string, action: AdminRecordAction, kind?: string): Promise<void>;
+  adminActivity(): Promise<AdminLogEntry[]>;
+  pilotSummary(scope?: ResultScope): Promise<Record<string, unknown>>;
   /** Anonymous plays and surveys of research opt-ins. Founders only. */
-  pilotExport(): Promise<{ plays: Record<string, unknown>[]; surveys: Record<string, unknown>[] }>;
+  pilotExport(
+    scope?: ResultScope,
+  ): Promise<{ plays: Record<string, unknown>[]; surveys: Record<string, unknown>[] }>;
 }
 
 export class UserFacingError extends Error {}

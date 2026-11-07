@@ -30,7 +30,7 @@ With no expert review, the safety net is the incident process below, so the **su
 - [x] 20 games × 4 levels in the app, validated at build time
 - [x] Phone-Down Mode, 3-tap feedback, Busy Parent SOS, Calm Corner, Moment Notes
 - [x] Baseline, Day 7, Day 14 and endline surveys
-- [x] Monitoring dashboard: daily plays, feedback, drop-offs by band, go/no-go scorecard
+- [x] Founder Portal: go/no-go scorecard, sign-up funnel, per-family status, email controls, one-tap WhatsApp round, Recruited and Test tags, activity log
 - [x] Anonymous data export
 - [x] Works with poor or no internet: one online visit saves every screen, played voice notes replay, finished games sync later
 - [x] Password reset, password change while signed in, data download, account deletion
@@ -68,13 +68,14 @@ Medical emergencies are never handled through PlayGrow: tell the family to call 
 | What | Where | When deleted |
 |---|---|---|
 | Accounts, children, plays, notes | Supabase (Mumbai), per-family access rules | Immediately when a parent deletes; otherwise when the account closes |
-| WhatsApp number (optional) | Supabase, on the parent's profile; never in exports or the dashboard | When the parent removes it or deletes the account |
+| WhatsApp number (optional) | Supabase, on the parent's profile; founders see it in the portal, never in exports | When the parent removes it or deletes the account |
+| Family tags and founder activity log | Supabase, closed tables reached only through founder-checked functions | Tags with the account; log entries stay but stop pointing at a family who leaves |
 | Consent records | Supabase | Kept while the law requires |
 | Survey answers | Supabase, research opt-ins only | Identifiable answers within 12 months of the pilot ending |
 | Copy for offline use | The parent's own phone | On sign-out |
 | Exports | Founders' computers; anonymous family codes, no names or notes | Delete after analysis |
 
-**Access:** only founders listed in the `admins` table see the dashboard, and it shows totals only. Protect the Supabase and Cloudflare accounts with strong passwords and two-factor sign-in.
+**Access:** only founders listed in the `admins` table can open the Founder Portal at `/admin`. It shows individual families for support: parent name, email, WhatsApp number and sign-in status, and each child's nickname, age group and days played. It never shows Moment Notes, survey answers, per-child feedback or birth dates, and every founder action is logged under Activity (Doc 09 §2.1). This goes beyond the research's "aggregate or parent-level" default, by founders' decision on 7 Nov, and the privacy notice says so; include it in the lawyer's review. Reports and exports stay anonymous. Protect the Supabase and Cloudflare accounts with strong passwords and two-factor sign-in.
 
 ## Measured speed (live site, 6 Nov)
 
@@ -92,7 +93,7 @@ These are lab figures. Check them on a real budget phone during the 12–13 Nov 
 
 - **Backups:** Supabase's Free plan has no automatic backups. Download the pilot export from the dashboard every week and keep a copy somewhere safe. It holds the anonymous plays and surveys for the report; it can't restore accounts.
 - **After the pilot:** a Free project pauses after a week of low activity, keeping its data. Moving to a domain later keeps accounts and progress, because they stay in Supabase, but families sign in again at the new address and reinstall the home-screen icon. Move between pilot cohorts, not in the middle of one.
-- **Open sign-ups:** the dashboard counts everyone who joins, including people who weren't screened, so its numbers may not match the families you recruited. To keep results clean for investors, send the link only to recruited families and don't post it publicly during the pilot. Anyone can also use up the limit of 30 emails an hour, which would delay sign-up and reset emails for everyone until the hour passes.
+- **Open sign-ups:** anyone with the link can join, so tag each family in the Founder Portal. **Recruited** families can be viewed and exported on their own for investors, and **Test** accounts are left out of every number. Anyone can also use up the limit of 30 emails an hour, which would delay sign-up and reset emails for everyone until the hour passes.
 - **WhatsApp numbers** are optional and not verified, so a typing mistake won't be caught. They are saved on the profile, not as a login, so Supabase's Users page keeps showing "-" under Phone. To see them, open Supabase → Table Editor → `profiles`. Use them only for reminders, the game and support, as the privacy notice promises.
 - **Reminders** are a calendar event on the parent's phone, plus your WhatsApp messages. Push notifications are not built: they need more infrastructure and don't work on iPhone unless the app is installed.
 - **Consent** records a parent's declaration. The verifiable method under DPDP Rule 10 needs a lawyer's advice before core obligations apply (around May 2027).

@@ -20,7 +20,12 @@ const app = {
   privacy: lazy(() => import('./features/Privacy').then((m) => ({ Component: m.Privacy }))),
   auth: lazy(() => import('./features/Auth').then((m) => ({ Component: m.Auth }))),
   welcome: lazy(() => import('./features/Onboarding').then((m) => ({ Component: m.Onboarding }))),
-  admin: lazy(() => import('./features/Admin').then((m) => ({ Component: m.Admin }))),
+  admin: lazy(() => import('./features/admin/AdminApp').then((m) => ({ Component: m.AdminApp }))),
+  adminOverview: lazy(() => import('./features/admin/Overview').then((m) => ({ Component: m.Overview }))),
+  adminFamilies: lazy(() => import('./features/admin/Families').then((m) => ({ Component: m.Families }))),
+  adminRound: lazy(() => import('./features/admin/Round').then((m) => ({ Component: m.Round }))),
+  adminTools: lazy(() => import('./features/admin/Tools').then((m) => ({ Component: m.Tools }))),
+  adminActivity: lazy(() => import('./features/admin/Activity').then((m) => ({ Component: m.Activity }))),
   shell: lazy(() => import('./app/Shell').then((m) => ({ Component: m.AppShell }))),
   today: lazy(() => import('./features/Today').then((m) => ({ Component: m.Today }))),
   journey: lazy(() => import('./features/Journey').then((m) => ({ Component: m.Journey }))),
@@ -51,7 +56,17 @@ const router = createBrowserRouter([
       { path: '/auth', lazy: app.auth },
       { path: '/reset-password', lazy: app.reset },
       { path: '/welcome', lazy: app.welcome },
-      { path: '/admin', lazy: app.admin },
+      {
+        path: '/admin',
+        lazy: app.admin,
+        children: [
+          { index: true, lazy: app.adminOverview },
+          { path: 'families', lazy: app.adminFamilies },
+          { path: 'round', lazy: app.adminRound },
+          { path: 'tools', lazy: app.adminTools },
+          { path: 'activity', lazy: app.adminActivity },
+        ],
+      },
       {
         lazy: app.shell,
         children: [

@@ -5,7 +5,9 @@ import { journeyState } from '../domain/journey';
 import { ACCOUNT_EXISTS, WRONG_LOGIN } from './friendlyError';
 import {
   type Account,
+  type AdminFamily,
   type Child,
+  type Cohort,
   type Play,
   POLICY_VERSION,
   type Profile,
@@ -21,11 +23,23 @@ interface DemoFamily {
   plays: Play[];
   skips: { childId: string; skippedOn: string; reason: string }[];
   surveys?: Record<string, Record<string, unknown>>;
+  /** Details only the founder portal shows. Tests set these to stage a family. */
+  joinedAt?: string;
+  emailConfirmed?: boolean;
+  cohort?: Cohort;
+}
+
+interface DemoLog {
+  at: string;
+  action: string;
+  familyEmail: string | null;
+  detail: string | null;
 }
 
 interface DemoDb {
   families: Record<string, DemoFamily>;
   currentEmail: string | null;
+  adminLog?: DemoLog[];
 }
 
 const KEY = 'playgrow-demo-v1';
@@ -64,6 +78,63 @@ export function createDemoStore(): Store {
   };
   const commit = () => save(db);
   const delay = () => new Promise((r) => setTimeout(r, 120));
+  /** Browser tests opt in to being a founder, as an entry in the admins table does on the real site. */
+  const demoFounder = () => {
+    try {
+      return localStorage.getItem('playgrow-demo-founder') === '1';
+    } catch {
+      return false;
+    }
+  };
+  const requireFounder = () => {
+    if (!demoFounder()) throw new UserFacingError('This page is for the PlayGrow team only.');
+  };
+  const familyById = (id: string) => Object.values(db.families).find((f) => f.account.id === id);
+  const log = (action: string, familyEmail: string | null, detail: string | null) => {
+    db.adminLog = [...(db.adminLog ?? []), { at: new Date().toISOString(), action, familyEmail, detail }];
+  };
+  const counted = (scope: 'all' | 'recruited') =>
+    Object.values(db.families).filter((f) =>
+      scope === 'recruited' ? f.cohort === 'recruited' : f.cohort !== 'test',
+    );
+  const toAdminFamily = (f: DemoFamily): AdminFamily => {
+    const contact = [...(db.adminLog ?? [])]
+      .reverse()
+      .find((l) => l.action === 'whatsapp_opened' && l.familyEmail === f.account.email);
+    return {
+      id: f.account.id,
+      name: f.profile.displayName,
+      email: f.account.email,
+      phone: f.profile.phone ?? null,
+      language: f.profile.language,
+      reminderTime: f.profile.reminderTime,
+      joinedAt: f.joinedAt ?? new Date().toISOString(),
+      emailConfirmed: f.emailConfirmed ?? true,
+      lastSignInAt: null,
+      signInMethods: f.account.googleOnly ? ['google'] : ['email'],
+      consented: f.consents.length > 0,
+      research: f.consents.at(-1)?.pilotResearch ?? false,
+      isAdmin: false,
+      cohort: f.cohort ?? 'unsorted',
+      lastContactAt: contact?.at ?? null,
+      lastContactKind: contact?.detail ?? null,
+      children: f.children.map((c) => {
+        const plays = f.plays.filter((p) => p.childId === c.id);
+        return {
+          id: c.id,
+          nickname: c.nickname,
+          band: c.band,
+          addedOn: c.createdAt.slice(0, 10),
+          daysDone: plays.length,
+          lastPlayedOn:
+            plays
+              .map((p) => p.playedOn)
+              .sort()
+              .at(-1) ?? null,
+        };
+      }),
+    };
+  };
   const addFamily = (email: string, displayName: string, googleOnly: boolean) => {
     const id = crypto.randomUUID();
     db.families[email] = {
@@ -253,8 +324,42 @@ export function createDemoStore(): Store {
       commit();
       emit();
     },
-    async pilotExport() {
-      const fams = Object.values(db.families);
+    async isAdmin() {
+      return demoFounder();
+    },
+    async adminFamilies() {
+      requireFounder();
+      failIfAsked();
+      log('viewed_families', null, null);
+      commit();
+      return Object.values(db.families).map(toAdminFamily);
+    },
+    async adminSetCohort(familyId, cohort) {
+      requireFounder();
+      failIfAsked();
+      const f = familyById(familyId);
+      if (f) f.cohort = cohort;
+      log('cohort_changed', f?.account.email ?? null, cohort);
+      commit();
+    },
+    async adminRecord(familyId, action, kind) {
+      requireFounder();
+      log(action, familyById(familyId)?.account.email ?? null, kind ?? null);
+      commit();
+    },
+    async adminActivity() {
+      requireFounder();
+      return [...(db.adminLog ?? [])].reverse().map((l) => ({
+        at: l.at,
+        adminEmail: db.currentEmail,
+        action: l.action,
+        familyName: l.familyEmail ? (db.families[l.familyEmail]?.profile.displayName ?? null) : null,
+        detail: l.detail,
+      }));
+    },
+    async pilotExport(scope = 'all') {
+      requireFounder();
+      const fams = counted(scope);
       return {
         plays: fams.flatMap((f) => f.plays) as unknown as Record<string, unknown>[],
         surveys: fams.flatMap((f) =>
@@ -262,8 +367,9 @@ export function createDemoStore(): Store {
         ),
       };
     },
-    async pilotSummary() {
-      const fams = Object.values(db.families);
+    async pilotSummary(scope = 'all') {
+      requireFounder();
+      const fams = counted(scope);
       const plays = fams.flatMap((f) => f.plays);
       const count = (xs: (string | null)[]) => {
         const out: Record<string, number> = {};
@@ -274,6 +380,8 @@ export function createDemoStore(): Store {
         families: fams.length,
         children_by_band: count(fams.flatMap((f) => f.children.map((c) => c.band))),
         plays_by_day: count(plays.map((p) => String(p.day))),
+        plays_by_date: count(plays.map((p) => p.playedOn)),
+        metrics: { children: fams.flatMap((f) => f.children).length, plays: plays.length },
         enjoyment: count(plays.map((p) => p.enjoyment)),
         level_fit: count(plays.map((p) => p.levelFit)),
         skip_reasons: count(fams.flatMap((f) => f.skips.map((s) => s.reason))),

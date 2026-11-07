@@ -91,3 +91,8 @@ export async function saveTheGame(page: Page) {
   await page.getByRole('button', { name: 'The full game' }).click();
   await expect(page.getByText(/is saved\. Three quick taps/)).toBeVisible();
 }
+
+/** Makes this browser's demo account a founder, as an entry in the admins table does on the real site. */
+export async function beFounder(page: Page) {
+  await page.addInitScript(() => localStorage.setItem('playgrow-demo-founder', '1'));
+}

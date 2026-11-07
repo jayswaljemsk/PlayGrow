@@ -4,6 +4,7 @@ import { config } from '../lib/env';
 import { ACCOUNT_EXISTS, friendlyMessage, WRONG_CURRENT_PASSWORD } from './friendlyError';
 import {
   type Account,
+  type AdminFamily,
   type Child,
   type Play,
   POLICY_VERSION,
@@ -60,6 +61,74 @@ function friendly(error: { message: string } | null): never | void {
   console.error('[supabase]', error.message);
   throw new UserFacingError(friendlyMessage(error.message));
 }
+
+function founderOnly(error: { message: string } | null) {
+  if (error && /Not allowed/.test(error.message)) {
+    throw new UserFacingError('This page is for the PlayGrow team only.');
+  }
+  friendly(error);
+}
+
+interface AdminLogRow {
+  at: string;
+  admin_email: string | null;
+  action: string;
+  family_name: string | null;
+  detail: string | null;
+}
+interface AdminFamilyRow {
+  id: string;
+  name: string;
+  email: string | null;
+  phone: string | null;
+  language: AdminFamily['language'];
+  reminder_time: string;
+  joined_at: string;
+  email_confirmed: boolean;
+  last_sign_in_at: string | null;
+  sign_in_methods: string[];
+  consented: boolean;
+  research: boolean;
+  is_admin: boolean;
+  cohort: AdminFamily['cohort'];
+  last_contact_at: string | null;
+  last_contact_kind: string | null;
+  children: {
+    id: string;
+    nickname: string;
+    band: BandId;
+    added_on: string;
+    days_done: number;
+    last_played_on: string | null;
+  }[];
+}
+
+const toAdminFamily = (r: AdminFamilyRow): AdminFamily => ({
+  id: r.id,
+  name: r.name,
+  email: r.email ?? '',
+  phone: r.phone,
+  language: r.language,
+  reminderTime: r.reminder_time,
+  joinedAt: r.joined_at,
+  emailConfirmed: r.email_confirmed,
+  lastSignInAt: r.last_sign_in_at,
+  signInMethods: r.sign_in_methods,
+  consented: r.consented,
+  research: r.research,
+  isAdmin: r.is_admin,
+  cohort: r.cohort,
+  lastContactAt: r.last_contact_at,
+  lastContactKind: r.last_contact_kind,
+  children: r.children.map((c) => ({
+    id: c.id,
+    nickname: c.nickname,
+    band: c.band,
+    addedOn: c.added_on,
+    daysDone: c.days_done,
+    lastPlayedOn: c.last_played_on,
+  })),
+});
 
 export function createSupabaseStore(): Store {
   const sb: SupabaseClient = createClient(config.supabaseUrl, config.supabaseKey, {
@@ -354,19 +423,43 @@ export function createSupabaseStore(): Store {
       friendly(error);
       await sb.auth.signOut({ scope: 'local' });
     },
-    async pilotExport() {
-      const { data, error } = await sb.rpc('pilot_export');
-      if (error && /Not allowed/.test(error.message)) {
-        throw new UserFacingError('This page is for PlayGrow founders only.');
-      }
-      friendly(error);
+    async isAdmin() {
+      // A failed check means "not a founder": parents must never see an error for this.
+      const { data, error } = await sb.rpc('is_admin');
+      return !error && data === true;
+    },
+    async adminFamilies() {
+      const { data, error } = await sb.rpc('admin_families');
+      founderOnly(error);
+      return ((data ?? []) as AdminFamilyRow[]).map(toAdminFamily);
+    },
+    async adminSetCohort(familyId, cohort) {
+      const { error } = await sb.rpc('admin_set_cohort', { family: familyId, new_cohort: cohort });
+      founderOnly(error);
+    },
+    async adminRecord(familyId, action, kind) {
+      const { error } = await sb.rpc('admin_record', { family: familyId, what: action, kind: kind ?? null });
+      founderOnly(error);
+    },
+    async adminActivity() {
+      const { data, error } = await sb.rpc('admin_activity');
+      founderOnly(error);
+      return ((data ?? []) as AdminLogRow[]).map((r) => ({
+        at: r.at,
+        adminEmail: r.admin_email,
+        action: r.action,
+        familyName: r.family_name,
+        detail: r.detail,
+      }));
+    },
+    async pilotExport(scope = 'all') {
+      const { data, error } = await sb.rpc('pilot_export', { scope });
+      founderOnly(error);
       return data as { plays: Record<string, unknown>[]; surveys: Record<string, unknown>[] };
     },
-    async pilotSummary() {
-      const { data, error } = await sb.rpc('pilot_summary');
-      if (error && /Not allowed/.test(error.message))
-        throw new UserFacingError('This page is for PlayGrow founders only.');
-      friendly(error);
+    async pilotSummary(scope = 'all') {
+      const { data, error } = await sb.rpc('pilot_summary', { scope });
+      founderOnly(error);
       return data as Record<string, unknown>;
     },
   };

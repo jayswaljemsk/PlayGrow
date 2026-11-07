@@ -1,3 +1,4 @@
+import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, Check, Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
@@ -15,11 +16,30 @@ import { authPageAfterReturn } from '../lib/emailLink';
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function Onboarding() {
-  const { account, accountLoading, loading, loadFailed, consented, children: kids, profile } = useFamily();
+  const {
+    store,
+    account,
+    accountLoading,
+    loading,
+    loadFailed,
+    consented,
+    children: kids,
+    profile,
+  } = useFamily();
   const { hash, search } = useLocation();
+  // A founder's own account isn't a family, so it doesn't need the parent's setup steps.
+  const askFounder = Boolean(account) && !loading && !consented && !search.includes('as=parent');
+  const founder = useQuery({
+    queryKey: ['is-admin', account?.id],
+    queryFn: () => store.isAdmin(),
+    enabled: askFounder,
+    staleTime: Number.POSITIVE_INFINITY,
+  });
   if (accountLoading || (account && loading)) return <FullPageSpinner />;
   if (!account) return <Navigate to={authPageAfterReturn(search, hash)} replace />;
   if (loadFailed) return <LoadFailed />;
+  if (askFounder && founder.isPending) return <FullPageSpinner />;
+  if (askFounder && founder.data) return <Navigate to="/admin" replace />;
   return (
     <OnboardingSteps alreadySetUp={consented && kids.length > 0 && Boolean(profile)} consented={consented} />
   );
