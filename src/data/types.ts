@@ -92,6 +92,8 @@ export interface Store {
   }): Promise<{ needsEmailConfirm: boolean }>;
   signIn(input: { email: string; password: string }): Promise<void>;
   sendPasswordReset(email: string): Promise<void>;
+  /** Sends a fresh confirmation link to a parent who hasn't confirmed their email yet. */
+  resendConfirmation(email: string): Promise<void>;
   /** Sets a new password for the signed-in parent (used after a reset link). */
   updatePassword(password: string): Promise<void>;
   signOut(): Promise<void>;

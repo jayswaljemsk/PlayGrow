@@ -1,6 +1,6 @@
 import { ArrowRight, Check, Plus, Trash2 } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { DemoBanner, FullPageSpinner, LoadFailed } from '../app/chrome';
 import { useFamily } from '../app/family';
 import { ChildAvatar } from '../components/ChildSwitcher';
@@ -8,13 +8,15 @@ import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components
 import { getBand } from '../content';
 import { type Language, UserFacingError } from '../data';
 import { bandFor } from '../domain/journey';
+import { emailLinkFailed } from '../lib/emailLink';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function Onboarding() {
   const { account, accountLoading, loading, loadFailed, consented, children: kids, profile } = useFamily();
+  const { hash } = useLocation();
   if (accountLoading || (account && loading)) return <FullPageSpinner />;
-  if (!account) return <Navigate to="/auth" replace />;
+  if (!account) return <Navigate to={emailLinkFailed(hash) ? '/auth?link=expired' : '/auth'} replace />;
   if (loadFailed) return <LoadFailed />;
   return (
     <OnboardingSteps alreadySetUp={consented && kids.length > 0 && Boolean(profile)} consented={consented} />

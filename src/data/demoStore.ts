@@ -102,6 +102,9 @@ export function createDemoStore(): Store {
     async sendPasswordReset() {
       await delay();
     },
+    async resendConfirmation() {
+      await delay();
+    },
     async signOut() {
       db.currentEmail = null;
       commit();

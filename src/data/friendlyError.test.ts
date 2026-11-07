@@ -26,6 +26,9 @@ describe('friendlyMessage', () => {
     expect(friendlyMessage('email rate limit exceeded')).toBe(
       'Too many tries. Please wait a minute and try again.',
     );
+    expect(friendlyMessage('For security purposes, you can only request this after 42 seconds.')).toBe(
+      'Too many tries. Please wait a minute and try again.',
+    );
     expect(friendlyMessage('Failed to fetch')).toBe('No internet connection. Please try again.');
   });
 

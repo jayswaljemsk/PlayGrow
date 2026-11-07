@@ -1,3 +1,5 @@
+export const EMAIL_NOT_CONFIRMED = 'Please confirm your email first. Check your inbox.';
+
 /** Turns a database or auth error into a short, kind message for parents. */
 export function friendlyMessage(m: string): string {
   if (/already done/i.test(m)) return 'Today’s new game is already done. Come back tomorrow!';
@@ -6,11 +8,12 @@ export function friendlyMessage(m: string): string {
   if (/already registered|already exists/i.test(m)) {
     return 'An account with this email already exists. Please sign in.';
   }
-  if (/Email not confirmed/i.test(m)) return 'Please confirm your email first. Check your inbox.';
+  if (/Email not confirmed/i.test(m)) return EMAIL_NOT_CONFIRMED;
   if (/password/i.test(m) && /characters|weak|short/i.test(m)) {
     return 'Please choose a stronger password (at least 8 characters).';
   }
-  if (/rate limit|too many/i.test(m)) return 'Too many tries. Please wait a minute and try again.';
+  if (/rate limit|too many|only request this after/i.test(m))
+    return 'Too many tries. Please wait a minute and try again.';
   // The mail server refused or failed: nothing the parent typed is wrong.
   if (/error sending .*email|smtp|5\.7\.\d/i.test(m)) {
     return 'We couldn’t send the email just now. Please try again in a few minutes.';

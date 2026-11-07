@@ -107,6 +107,14 @@ export function createSupabaseStore(): Store {
       });
       friendly(error);
     },
+    async resendConfirmation(email) {
+      const { error } = await sb.auth.resend({
+        type: 'signup',
+        email: email.trim(),
+        options: { emailRedirectTo: `${location.origin}/welcome` },
+      });
+      friendly(error);
+    },
     async signOut() {
       await sb.auth.signOut();
     },

@@ -5,6 +5,7 @@ import { DemoBanner } from '../app/chrome';
 import { useFamily } from '../app/family';
 import { Button, Card, Field, inputClass, Logo, Notice } from '../components/ui';
 import { UserFacingError } from '../data';
+import { EMAIL_NOT_CONFIRMED } from '../data/friendlyError';
 
 // Must match Supabase → Authentication → Email → Minimum password length.
 export const MIN_PASSWORD = 8;
@@ -16,7 +17,13 @@ export function Auth() {
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
+  const linkFailed = params.get('link') === 'expired';
+  const [info, setInfo] = useState<string | null>(
+    linkFailed
+      ? 'That email link has expired or was already used. If you’ve already confirmed, just sign in. If not, type your email below and we’ll send a new link.'
+      : null,
+  );
+  const [canResend, setCanResend] = useState(linkFailed);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
 
@@ -42,6 +49,7 @@ export function Auth() {
           displayName: form.name,
         });
         if (needsEmailConfirm) {
+          setCanResend(true);
           setInfo(
             'Almost there! We sent you an email. Tap the link in it to confirm, then come back and sign in.',
           );
@@ -54,6 +62,25 @@ export function Auth() {
       navigate(mode === 'signup' ? '/welcome' : '/today', { replace: true });
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Something went wrong. Please try again.');
+      if (err instanceof UserFacingError && err.message === EMAIL_NOT_CONFIRMED) setCanResend(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function resend() {
+    setError(null);
+    setInfo(null);
+    if (!form.email) {
+      setError('Type your email first, then tap “Send a new confirmation email”.');
+      return;
+    }
+    setBusy(true);
+    try {
+      await store.resendConfirmation(form.email);
+      setInfo('If that email still needs confirming, a new link is on its way. Please check spam too.');
+    } catch (err) {
+      setError(err instanceof UserFacingError ? err.message : 'Could not send the email. Please try again.');
     } finally {
       setBusy(false);
     }
@@ -161,6 +188,16 @@ export function Auth() {
               {mode === 'signup' ? 'Create account' : 'Sign in'}
             </Button>
           </form>
+          {canResend ? (
+            <button
+              type="button"
+              onClick={resend}
+              disabled={busy}
+              className="mt-3 w-full text-center text-sm font-semibold text-neel hover:underline"
+            >
+              Send a new confirmation email
+            </button>
+          ) : null}
           {mode === 'signin' ? (
             <button
               type="button"
