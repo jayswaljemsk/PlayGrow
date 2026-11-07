@@ -564,18 +564,10 @@ function HelpRows() {
 }
 
 function AccountRows() {
-  const { store } = useFamily();
+  const { store, leaveAccount } = useFamily();
   return (
     <Card className="overflow-hidden">
-      <button
-        type="button"
-        onClick={async () => {
-          await store.signOut();
-          // Full reload: clears every cached family query from memory.
-          window.location.replace('/');
-        }}
-        className={rowClass}
-      >
+      <button type="button" onClick={() => leaveAccount(() => store.signOut())} className={rowClass}>
         <RowIcon tone="ink">
           <LogOut className="size-4" />
         </RowIcon>
@@ -674,7 +666,7 @@ function RemoveSheet({ child, onClose }: { child: Child | null; onClose: () => v
 }
 
 function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { store } = useFamily();
+  const { store, leaveAccount } = useFamily();
   const [typed, setTyped] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -708,9 +700,7 @@ function DeleteSheet({ open, onClose }: { open: boolean; onClose: () => void }) 
             onClick={async () => {
               setBusy(true);
               try {
-                await store.deleteAccount();
-                // Full reload: clears every cached family query from memory.
-                window.location.replace('/');
+                await leaveAccount(() => store.deleteAccount());
               } catch (err) {
                 setError(
                   err instanceof UserFacingError ? err.message : 'Could not delete. Please try again.',

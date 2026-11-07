@@ -20,6 +20,10 @@ interface FamilyValue {
   activeChildId: string | null;
   setActiveChildId: (id: string) => void;
   refresh: () => Promise<void>;
+  /** True while signing out or deleting the account, so nothing redirects to sign-in. */
+  leaving: boolean;
+  /** Runs a sign-out or account deletion, then reloads on the home page. */
+  leaveAccount: (action: () => Promise<void>) => Promise<void>;
 }
 
 const FamilyContext = createContext<FamilyValue | null>(null);
@@ -58,6 +62,7 @@ export function FamilyProvider({ children: node }: { children: ReactNode }) {
   const qc = useQueryClient();
   const today = useToday();
   const [activeChildId, setActive] = useState<string | null>(readActive);
+  const [leaving, setLeaving] = useState(false);
 
   const accountQ = useQuery({
     queryKey: ['account'],
@@ -131,6 +136,18 @@ export function FamilyProvider({ children: node }: { children: ReactNode }) {
         }
       },
       refresh: () => qc.invalidateQueries({ queryKey: ['family'] }),
+      leaving,
+      leaveAccount: async (action) => {
+        setLeaving(true);
+        try {
+          await action();
+          // Full reload: clears every cached family query from memory.
+          window.location.replace('/');
+        } catch (err) {
+          setLeaving(false);
+          throw err;
+        }
+      },
     }),
     [
       account,
@@ -146,6 +163,7 @@ export function FamilyProvider({ children: node }: { children: ReactNode }) {
       today,
       resolvedActive,
       qc,
+      leaving,
     ],
   );
 

@@ -11,10 +11,22 @@ import { AppUiProvider, useAppUi } from './ui';
 
 /** Gate: signed in → consented → at least one child. Otherwise route to the right step. */
 export function RequireFamily({ children }: { children: ReactNode }) {
-  const { account, accountLoading, loading, loadFailed, consented, children: kids, profile } = useFamily();
+  const {
+    account,
+    accountLoading,
+    loading,
+    loadFailed,
+    consented,
+    children: kids,
+    profile,
+    leaving,
+  } = useFamily();
   const location = useLocation();
   if (accountLoading || (account && loading)) return <FullPageSpinner />;
-  if (!account) return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
+  if (!account) {
+    if (leaving) return <FullPageSpinner />;
+    return <Navigate to="/auth" replace state={{ from: location.pathname }} />;
+  }
   // Without this, a failed load looks like "no children" and restarts onboarding.
   if (loadFailed) return <LoadFailed />;
   if (!consented || kids.length === 0 || !profile) return <Navigate to="/welcome" replace />;
