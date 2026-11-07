@@ -10,7 +10,7 @@ import { soundOf, wordMatch, wordsToCompare } from './voice-plan';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'voice-output');
-const MODEL = 'gemini-2.5-flash';
+const MODEL = process.env.VOICE_CHECK_MODEL ?? 'gemini-3.5-flash-lite';
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 const key = readFileSync(join(ROOT, '.env.local'), 'utf8')
@@ -59,6 +59,7 @@ async function transcribe(wav: Buffer, language: string): Promise<string> {
       `https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`,
       {
         method: 'POST',
+        signal: AbortSignal.timeout(120_000),
         headers: { 'x-goog-api-key': key ?? '', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           contents: [
@@ -99,7 +100,14 @@ for (const name of files) {
   const wav = readFileSync(path);
   const stats = measure(wav);
   const language = name.slice(-2);
-  const heard = await transcribe(wav, language);
+  let heard: string;
+  try {
+    heard = await transcribe(wav, language);
+  } catch (err) {
+    report.push({ name, ...stats, problems: ['not transcribed'] });
+    console.log(`${name}: ${stats.seconds.toFixed(1)}s  <-- not transcribed: ${(err as Error).message}`);
+    continue;
+  }
   const match = wordMatch(wordsToCompare(script(name)), wordsToCompare(heard));
   const cueSpoken = /short pause|long pause|dhyaan rahe dhyaan|<\w/i.test(heard.replace(/dhyaan rahe/gi, ''));
   const problems = [

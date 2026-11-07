@@ -1,6 +1,7 @@
 // Makes voice notes with the voice model, only for the files named:
 //   npx tsx scripts/voice-notes.ts P-A-02-hi P-A-04-hi
 // Files already made are skipped unless --redo is given. Needs GEMINI_API_KEY in .env.local.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIRECTIONS } from './voice-directions';
@@ -8,6 +9,12 @@ import { assertWordsUnchanged, joinWavs, planSegments, VOICE_ID, VOICE_MODEL } f
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'voice-output');
+const PARTS = join(OUT, 'parts');
+// The free tier allows 3 requests a minute.
+const REQUEST_GAP_MS = 21_000;
+/** Changes when the words or direction change, so an old part is never reused by mistake. */
+const partId = (text: string, style: string) =>
+  createHash('sha256').update(`${style}\n${text}`).digest('hex').slice(0, 10);
 
 function apiKey(): string {
   const line = readFileSync(join(ROOT, '.env.local'), 'utf8')
@@ -40,7 +47,8 @@ async function speak(key: string, text: string, style: string): Promise<Buffer> 
     } catch (err) {
       const message = (err as Error).message;
       const limited = /^(429|500|503)\b/.test(message);
-      if (!limited || attempt >= 6) throw err;
+      // The daily limit won't lift by waiting, so stop straight away.
+      if (!limited || /per day/i.test(message) || attempt >= 6) throw err;
       const wait = 30 * attempt;
       console.log(`  Waiting ${wait} sec: ${message.slice(0, 90)}`);
       await sleep(wait * 1000);
@@ -100,16 +108,29 @@ async function main() {
     return { name, segments };
   });
 
-  mkdirSync(OUT, { recursive: true });
+  mkdirSync(PARTS, { recursive: true });
   const key = apiKey();
+  let spoke = false;
   for (const { name, segments } of jobs) {
     const file = join(OUT, `${name}.wav`);
     if (existsSync(file) && !redo) {
       console.log(`${name}: already made, skipped`);
       continue;
     }
+    // Each finished part is kept, so hitting a limit halfway through a note wastes nothing.
     const parts: Buffer[] = [];
-    for (const segment of segments) parts.push(await speak(key, segment.text, segment.style));
+    for (const [index, segment] of segments.entries()) {
+      const partFile = join(PARTS, `${name}.${index}.${partId(segment.text, segment.style)}.wav`);
+      if (existsSync(partFile) && !redo) {
+        parts.push(readFileSync(partFile));
+        continue;
+      }
+      if (spoke) await sleep(REQUEST_GAP_MS);
+      const part = await speak(key, segment.text, segment.style);
+      spoke = true;
+      writeFileSync(partFile, part);
+      parts.push(part);
+    }
     const wav = joinWavs(parts);
     writeFileSync(file, wav);
     console.log(`${name}: ${((wav.length - 44) / 48_000).toFixed(1)} sec, ${segments.length} part(s)`);
