@@ -7,7 +7,7 @@ Goal: **launch to pilot families between 16 and 20 Nov 2026** (founders' decisio
 - The app's day starts at 3 am India time for everyone.
 - Launch window is 16–20 Nov. Start small if you can, because it's easier to help a few families well in the first days.
 - The pilot runs on `playgrow.app-devs.workers.dev` with no bought domain. A domain and larger hosting come after the pilot results and investment.
-- Voice notes use an AI woman's voice from Gemini 3.8 Flash TTS (founder's decision, 7 Nov), replacing the research plan's recorded female and male native speakers. A native speaker still checks every file before upload. Check in the end-of-pilot interviews whether fathers and grandfathers felt included.
+- Voice notes use an AI woman's voice, Rina, from Gemini 3.8 Flash TTS (founder's decision, 7 Nov), replacing the research plan's recorded female and male native speakers. A native speaker still checks every file before upload. Check in the end-of-pilot interviews whether fathers and grandfathers felt included.
 - Google sign-in is included alongside email (founder's decision, 7 Nov) because it makes joining much easier. Without a domain, Google's screen shows the Supabase address, so the sign-in page tells parents to expect it.
 
 - **Launching without an expert review of the scripts** (founders' decision, replacing the research plan's review step). Claude read all 80 for safety and clarity and fixed what it found ([SCRIPT_CHANGES.md](SCRIPT_CHANGES.md)). The status line in each script file stays DRAFT, because that field records whether the expert review happened.
