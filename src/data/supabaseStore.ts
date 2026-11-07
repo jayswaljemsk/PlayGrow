@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { BandId } from '../content/types';
+import { formatEmail, formatName } from '../domain/names';
 import { config } from '../lib/env';
 import { ACCOUNT_EXISTS, friendlyMessage, WRONG_CURRENT_PASSWORD } from './friendlyError';
 import {
@@ -165,10 +166,10 @@ export function createSupabaseStore(): Store {
     },
     async signUp({ email, password, displayName }) {
       const { data, error } = await sb.auth.signUp({
-        email: email.trim(),
+        email: formatEmail(email),
         password,
         options: {
-          data: { display_name: displayName.trim() },
+          data: { display_name: formatName(displayName) },
           emailRedirectTo: `${location.origin}/welcome`,
         },
       });
@@ -179,7 +180,7 @@ export function createSupabaseStore(): Store {
       return { needsEmailConfirm: !data.session };
     },
     async signIn({ email, password }) {
-      const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+      const { error } = await sb.auth.signInWithPassword({ email: formatEmail(email), password });
       friendly(error);
     },
     async signInWithGoogle() {
@@ -194,7 +195,7 @@ export function createSupabaseStore(): Store {
       friendly(error);
     },
     async sendPasswordReset(email) {
-      const { error } = await sb.auth.resetPasswordForEmail(email.trim(), {
+      const { error } = await sb.auth.resetPasswordForEmail(formatEmail(email), {
         redirectTo: `${location.origin}/reset-password`,
       });
       friendly(error);
@@ -202,7 +203,7 @@ export function createSupabaseStore(): Store {
     async resendConfirmation(email) {
       const { error } = await sb.auth.resend({
         type: 'signup',
-        email: email.trim(),
+        email: formatEmail(email),
         options: { emailRedirectTo: `${location.origin}/welcome` },
       });
       friendly(error);
@@ -224,7 +225,7 @@ export function createSupabaseStore(): Store {
     },
     async updateProfile(patch) {
       const row: Record<string, unknown> = { updated_at: new Date().toISOString() };
-      if (patch.displayName !== undefined) row.display_name = patch.displayName.trim();
+      if (patch.displayName !== undefined) row.display_name = formatName(patch.displayName);
       if (patch.language !== undefined) row.language = patch.language;
       if (patch.reminderTime !== undefined) row.reminder_time = patch.reminderTime;
       if (patch.phone !== undefined) row.phone = patch.phone;
@@ -237,7 +238,7 @@ export function createSupabaseStore(): Store {
       // Users shows the same name the parent sees in the app.
       if (patch.displayName !== undefined) {
         const { error: authError } = await sb.auth.updateUser({
-          data: { display_name: patch.displayName.trim() },
+          data: { display_name: formatName(patch.displayName) },
         });
         friendly(authError);
       }
@@ -318,7 +319,7 @@ export function createSupabaseStore(): Store {
         .from('children')
         .insert({
           user_id: await uid(),
-          nickname: input.nickname.trim(),
+          nickname: formatName(input.nickname),
           birth_year: input.birthYear,
           birth_month: input.birthMonth,
           band: input.band,
@@ -329,7 +330,10 @@ export function createSupabaseStore(): Store {
       return toChild(data as ChildRow);
     },
     async renameChild(id, nickname) {
-      const { error } = await sb.from('children').update({ nickname: nickname.trim() }).eq('id', id);
+      const { error } = await sb
+        .from('children')
+        .update({ nickname: formatName(nickname) })
+        .eq('id', id);
       friendly(error);
     },
     async removeChild(id) {

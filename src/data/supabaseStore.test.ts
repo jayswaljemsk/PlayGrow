@@ -74,6 +74,24 @@ describe('signUp', () => {
     await expect(signUp()).rejects.toThrow('An account with this email already exists. Please sign in.');
   });
 
+  it('tidies the name and email before they are saved', async () => {
+    auth.signUp.mockResolvedValue({
+      data: { user: { identities: [{ provider: 'email' }] }, session: null },
+      error: null,
+    });
+    await createSupabaseStore().signUp({
+      email: '  Parent@GMAIL.com ',
+      password: 'a sentence',
+      displayName: 'pRiYa   sHARMA',
+    });
+    expect(auth.signUp).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: 'parent@gmail.com',
+        options: expect.objectContaining({ data: { display_name: 'Priya Sharma' } }),
+      }),
+    );
+  });
+
   it('asks a new parent to confirm their email', async () => {
     auth.signUp.mockResolvedValue({
       data: { user: { identities: [{ provider: 'email' }] }, session: null },

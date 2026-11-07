@@ -10,6 +10,7 @@ import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components
 import { getBand } from '../content';
 import { type Language, UserFacingError } from '../data';
 import { bandFor } from '../domain/journey';
+import { formatName } from '../domain/names';
 import { emptyPhone, normalizePhone } from '../domain/phone';
 import { authPageAfterReturn } from '../lib/emailLink';
 
@@ -103,7 +104,13 @@ function ConsentStep() {
     setError(null);
     try {
       // The details go first, so a failure here doesn't leave a consent to repeat on retry.
-      await store.updateProfile(number ? { language, phone: number } : { language });
+      // A name from Google arrives as Google has it, so this is its first chance to be tidied.
+      const name = profile?.displayName ?? '';
+      await store.updateProfile({
+        language,
+        ...(number ? { phone: number } : {}),
+        ...(name && formatName(name) !== name ? { displayName: name } : {}),
+      });
       await store.recordConsent({ isAdult: true, isParentOrGuardian: true, pilotResearch: research });
       await refresh();
     } catch (err) {

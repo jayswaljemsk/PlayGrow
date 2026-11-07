@@ -2,6 +2,7 @@
 // Mirrors the database rules so the app behaves the same as in production.
 // Passwords are not checked or stored: demo data never leaves this browser.
 import { journeyState } from '../domain/journey';
+import { formatEmail, formatName } from '../domain/names';
 import { ACCOUNT_EXISTS, WRONG_LOGIN } from './friendlyError';
 import {
   type Account,
@@ -139,7 +140,12 @@ export function createDemoStore(): Store {
     const id = crypto.randomUUID();
     db.families[email] = {
       account: { id, email, googleOnly },
-      profile: { id, displayName: displayName.trim() || 'Parent', language: 'hi', reminderTime: '18:30' },
+      profile: {
+        id,
+        displayName: formatName(displayName) || 'Parent',
+        language: 'hi',
+        reminderTime: '18:30',
+      },
       consents: [],
       children: [],
       plays: [],
@@ -164,7 +170,7 @@ export function createDemoStore(): Store {
     },
     async signUp({ email, displayName }) {
       await delay();
-      const key = email.trim().toLowerCase();
+      const key = formatEmail(email);
       if (db.families[key]) throw new UserFacingError(ACCOUNT_EXISTS);
       addFamily(key, displayName, false);
       db.currentEmail = key;
@@ -183,7 +189,7 @@ export function createDemoStore(): Store {
     },
     async signIn({ email }) {
       await delay();
-      const key = email.trim().toLowerCase();
+      const key = formatEmail(email);
       if (!db.families[key]) throw new UserFacingError(WRONG_LOGIN);
       db.currentEmail = key;
       commit();
@@ -204,7 +210,11 @@ export function createDemoStore(): Store {
       return current()?.profile ?? null;
     },
     async updateProfile(patch) {
-      Object.assign(family().profile, patch);
+      Object.assign(
+        family().profile,
+        patch,
+        patch.displayName === undefined ? {} : { displayName: formatName(patch.displayName) },
+      );
       commit();
     },
     async updatePassword() {
@@ -252,7 +262,7 @@ export function createDemoStore(): Store {
         id: crypto.randomUUID(),
         createdAt: new Date().toISOString(),
         ...input,
-        nickname: input.nickname.trim(),
+        nickname: formatName(input.nickname),
       };
       f.children.push(child);
       commit();
@@ -260,7 +270,7 @@ export function createDemoStore(): Store {
     },
     async renameChild(id, nickname) {
       const c = family().children.find((x) => x.id === id);
-      if (c) c.nickname = nickname.trim();
+      if (c) c.nickname = formatName(nickname);
       commit();
     },
     async removeChild(id) {

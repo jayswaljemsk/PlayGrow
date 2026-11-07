@@ -42,6 +42,7 @@ import { getBand } from '../content';
 import { type Child, type Language, MIN_PASSWORD, UserFacingError } from '../data';
 import { SAME_PASSWORD } from '../data/friendlyError';
 import { journeyState, PILOT_DAYS } from '../domain/journey';
+import { formatName } from '../domain/names';
 import { normalizePhone, phoneToDraft } from '../domain/phone';
 import { config } from '../lib/env';
 import { downloadReminder } from '../lib/reminder';
@@ -254,7 +255,7 @@ function DetailsForm() {
   const number = normalizePhone(phone);
   const savedNumber = profile?.phone ?? null;
   const dirty =
-    name.trim() !== (profile?.displayName ?? '') ||
+    formatName(name) !== (profile?.displayName ?? '') ||
     language !== profile?.language ||
     reminder !== profile?.reminderTime ||
     number !== savedNumber;
@@ -266,12 +267,14 @@ function DetailsForm() {
     setError(null);
     try {
       await store.updateProfile({
-        displayName: name.trim(),
+        displayName: formatName(name),
         language,
         reminderTime: reminder,
         ...(number === savedNumber ? {} : { phone: number }),
       });
       await refresh();
+      // Show the name as it was saved, or the form would look unsaved.
+      setName(formatName(name));
       toast('Your details are saved');
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
@@ -838,7 +841,7 @@ function RenameSheet({ child, onClose }: { child: Child; onClose: () => void }) 
   const [name, setName] = useState(child.nickname);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const unchanged = name.trim() === child.nickname;
+  const unchanged = formatName(name) === child.nickname;
   return (
     <Sheet open onClose={onClose} title="Edit nickname">
       <form
