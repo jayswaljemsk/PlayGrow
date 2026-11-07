@@ -7,7 +7,9 @@ Goal: **launch to pilot families between 16 and 20 Nov 2026** (founders' decisio
 - The app's day starts at 3 am India time for everyone.
 - Launch window is 16–20 Nov. Start small if you can, because it's easier to help a few families well in the first days.
 
-**Scripts:** Claude read all 80 for safety and clarity and fixed what it found ([SCRIPT_CHANGES.md](SCRIPT_CHANGES.md)). They stay marked DRAFT, because this isn't expert sign-off. The research plan's rule was *no script reaches a family until it is signed off*. Going ahead without expert review is the founders' decision to make. **Recommendation:** at minimum, have one paediatrician or early-childhood expert read Band A (ages 2–3) before launch.
+- **Launching without an expert review of the scripts** (founders' decision, replacing the research plan's review step). Claude read all 80 for safety and clarity and fixed what it found ([SCRIPT_CHANGES.md](SCRIPT_CHANGES.md)). The status line in each script file stays DRAFT, because that field records whether the expert review happened.
+
+With no expert review, the safety net is the incident process below, so the **support contact and incident owner must be in place before the first family joins**.
 
 ## Who does what
 
@@ -33,11 +35,12 @@ Goal: **launch to pilot families between 16 and 20 Nov 2026** (founders' decisio
 - [x] Security: per-family database rules with tests, no secrets in code, security headers
 
 **Founders (only you can do these)**
-- [ ] **All 80 scripts reviewed:** ECD expert, safety, language, then 2–3 parent tests. All are still marked DRAFT.
+- [x] **All 80 scripts read for safety and clarity** by Claude, with fixes applied. No expert review (founders' decision, 7 Nov).
+- [ ] 2–3 parents try a few games for real before launch
 - [ ] **Audio recorded** for all scripts in Hindi and English. The app shows the written script until then.
 - [ ] Consent form, screener and interview guide finalised
 - [ ] **Incident owner named** (see below)
-- [ ] **Real email sending connected. This blocks launch.** Supabase's built-in email only delivers to the project's own team, at 2 messages an hour. Until custom SMTP is connected, parents can't confirm a sign-up or reset a password, and the branded templates in `supabase/email-templates/` can't be applied.
+- [ ] **Real email sending connected. This blocks launch.** Supabase's built-in email only delivers to the project's own team, at 2 messages an hour. Until custom SMTP is connected, parents can't confirm a sign-up or reset a password, and the branded templates in `supabase/email-templates/` can't be applied. See "Connecting email" in [SETUP.md](SETUP.md).
 - [ ] Privacy notice reviewed by a lawyer; Hindi version checked by a native reviewer
 - [ ] Decision memo template ready
 

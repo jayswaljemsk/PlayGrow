@@ -26,6 +26,22 @@
    ```
 7. Copy **Project URL** and **publishable key** (Project Settings → API). These are public values.
 
+### Connecting email
+
+Two ways to meet step 5. Both go in Authentication → Emails → SMTP Settings.
+
+| | Gmail (no domain) | Resend (needs a domain) |
+|---|---|---|
+| Cost | Free | Free plan, plus the cost of a domain |
+| Limit | 500 emails a day | 100 a day, 3,000 a month |
+| Parents see | your Gmail address | your own domain, more professional |
+| Host | `smtp.gmail.com` | shown in Resend's SMTP settings |
+| Port | `587` | shown in Resend's SMTP settings |
+| Username | the full Gmail address | shown in Resend's SMTP settings |
+| Password | a Google app password | a Resend API key |
+
+For Gmail: use a dedicated address rather than a personal one, turn on 2-Step Verification, then create an app password. Only ever paste the password into Supabase. Never put it in chat, in code or in a `.env` file in this repo.
+
 ## 2. Cloudflare (hosting + media)
 
 A free Cloudflare account is enough; hosting needs no card. (R2 storage does need a card on file, which is why voice notes use Supabase Storage for now.)

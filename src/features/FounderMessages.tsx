@@ -36,7 +36,6 @@ export function FounderMessages() {
       : week
         ? keepAsideMessage(week, bandNames)
         : '';
-  const unreviewed = kind === 'game' ? [bandId].filter(isDraft) : BANDS.filter(isDraft);
 
   async function copy() {
     setCopyFailed(false);
@@ -135,16 +134,6 @@ export function FounderMessages() {
         )}
       </div>
 
-      {unreviewed.length ? (
-        <div className="mt-4">
-          <Notice tone="warn">
-            <strong className="font-semibold">Not reviewed yet.</strong> Scripts for{' '}
-            {unreviewed.map((b) => bandNames[b]).join(', ')} are still drafts. The pilot plan says no script
-            reaches a family until it’s signed off.
-          </Notice>
-        </div>
-      ) : null}
-
       <pre className="mt-4 rounded-2xl bg-paper-2 p-4 font-sans text-sm leading-relaxed whitespace-pre-wrap text-ink-2">
         {message}
       </pre>
@@ -176,9 +165,4 @@ export function FounderMessages() {
       </div>
     </Card>
   );
-}
-
-function isDraft(band: BandId) {
-  const { status } = getBand(band);
-  return status !== 'APPROVED' && status !== 'PUBLISHED';
 }

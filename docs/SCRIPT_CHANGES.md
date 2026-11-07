@@ -2,7 +2,7 @@
 
 On 7 Nov 2026 Claude (AI) read all 80 pilot scripts for safety, clarity and warmth, at the founders' request. The games were strong, so they were not rewritten. These are the only changes, and they apply to the app's copy in `content/scripts/`. **The originals in the research folder are unchanged**, so reviewers should use the app's copy.
 
-**This is not expert sign-off.** All 80 scripts are still marked DRAFT. An AI read can't replace a qualified early-childhood and child-safety reviewer, or testing with real families.
+**This is not expert sign-off.** The founders decided on 7 Nov 2026 to launch without an expert review, so the scripts' status stays DRAFT, recording that the review didn't happen. If an expert or a family reports a problem, fix it in `content/scripts/` and add it here.
 
 ## Safety
 

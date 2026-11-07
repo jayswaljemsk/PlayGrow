@@ -228,7 +228,7 @@ test.describe('family settings', () => {
 });
 
 test.describe('founder WhatsApp messages', () => {
-  test('a game copies with its safety line and warns while it is a draft', async ({ page, context }) => {
+  test('a game copies with its safety line', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await setUpFamily(page);
     await page.goto('/admin');
@@ -236,7 +236,6 @@ test.describe('founder WhatsApp messages', () => {
 
     await page.getByLabel('Age group').selectOption({ index: 2 });
     await page.getByLabel('Day', { exact: true }).selectOption({ label: 'Day 5' });
-    await expect(page.getByText('Not reviewed yet.')).toBeVisible();
     await expect(page.getByText('P-C-05-hi.mp3')).toBeVisible();
 
     await page.getByRole('button', { name: 'Copy message' }).click();
