@@ -14,3 +14,6 @@ coverage/
 .dev.vars.*
 .vscode/
 .idea/
+
+# Generated voice notes, before they are checked and uploaded
+voice-output/

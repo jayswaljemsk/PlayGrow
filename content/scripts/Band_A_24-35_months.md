@@ -69,8 +69,8 @@
 **Why it works:** Moving like animals builds strong bodies and balance, and copying your moves helps your child pay attention.
 **Bonus moment:** name body parts at bath time.
 
-**🎧 Audio — Hinglish:** "Aaj hum jungle ki sair pe chalenge! Thodi jagah khaali kar lijiye. Pehle… haathi! Bade-bade kadam: dhum… dhum! Phir khargosh: chhote-chhote hop! Phir saanp: pet ke bal sssss! Aur chidiya: haath hilao, panjon pe chalo! Aap bhi saath mein kijiye, jitna funny utna achha! Aakhir mein… thaka hua sher ban ke let jaiye, aur dheere-dheere saans lijiye. Chaliye, jungle shuru!"
-**🎧 Audio — English:** "Today we're going on a jungle walk! Clear a little space. First… an elephant: big heavy stomps, dhum, dhum! Then a rabbit: tiny hops! Then a snake: slide on your tummies, ssss! Then a bird: flap your arms and tiptoe! Do it together. The sillier you are, the better! At the end, be a sleepy lion: lie down and breathe slowly. Into the jungle!"
+**🎧 Audio — Hinglish:** "Aaj hum jungle ki sair pe chalenge! Thodi jagah khaali kar lijiye. Pehle… haathi! Bade-bade kadam: dhum… dhum! Phir khargosh: chhote-chhote hop! Phir saanp: pet ke bal sssss! Aur chidiya: haath hilao, panjon pe chalo! Aap bhi saath mein kijiye, jitna funny utna achha! Aakhir mein… thaka hua sher ban ke let jaiye, aur dheere-dheere saans lijiye. Chaliye, jungle shuru! Dhyaan rahe: Bed ya sofa pe koodna nahi, aur dekh lijiye farsh phislan wala na ho."
+**🎧 Audio — English:** "Today we're going on a jungle walk! Clear a little space. First… an elephant: big heavy stomps, dhum, dhum! Then a rabbit: tiny hops! Then a snake: slide on your tummies, ssss! Then a bird: flap your arms and tiptoe! Do it together. The sillier you are, the better! At the end, be a sleepy lion: lie down and breathe slowly. Into the jungle! Safety: No jumping on beds or sofas, and check the floor isn't slippery."
 
 ---
 
@@ -102,8 +102,8 @@
 **Bonus moment:** count the pressure-cooker whistles together.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
-**🎧 Audio — Hinglish:** "Aaj hum ginti khelenge! Teen badi cheezein le lijiye: teen roti, ya teen badi chammach. Ek line mein rakhiye. Har ek ko chhoo ke boliye: ek… do… teen. Aur phir total boliye: teen chammach! Phir bachche ki ungli pakad ke saath mein giniye. Din bhar mauke dhoondiye: seedhiyan, taaliyan, jumps. Ginti har jagah hai!"
-**🎧 Audio — English:** "Today we're counting! Take three big things: three rotis or three big spoons. Line them up. Touch each one as you count: one… two… three. Then say the total: three spoons! Now hold your child's finger and count together. Look for chances all day: stairs, claps, jumps. Numbers are everywhere!"
+**🎧 Audio — Hinglish:** "Aaj hum ginti khelenge! Teen badi cheezein le lijiye: teen roti, ya teen badi chammach. Ek line mein rakhiye. Har ek ko chhoo ke boliye: ek… do… teen. Aur phir total boliye: teen chammach! Phir bachche ki ungli pakad ke saath mein giniye. Din bhar mauke dhoondiye: seedhiyan, taaliyan, jumps. Ginti har jagah hai! Dhyaan rahe: Sirf badi cheezein lijiye."
+**🎧 Audio — English:** "Today we're counting! Take three big things: three rotis or three big spoons. Line them up. Touch each one as you count: one… two… three. Then say the total: three spoons! Now hold your child's finger and count together. Look for chances all day: stairs, claps, jumps. Numbers are everywhere! Safety: Use big items only."
 
 ---
 
@@ -135,8 +135,8 @@
 **Bonus moment:** at bedtime ask, "Aaj ka best part kya tha?"
 **📘 Micro-lesson today:** ML3, Praise the effort, not the child.
 
-**🎧 Audio — Hinglish:** "Aaj ka khel hai Feelings Mirror! Shishe ke saamne baithiye, ya aamne-saamne. Ek bada sa khush chehra banaiye: 'Khush!' Bachcha copy karega. Phir udaas chehra: 'Udaas.' Phir hairaan: 'Arre!' Ab bachche ko koi bhi chehra banane dijiye, aur aap uski copy kijiye aur naam boliye. Aakhir mein… ek pyaari si jhappi!"
-**🎧 Audio — English:** "Today's game is the Feelings Mirror! Sit in front of a mirror, or face to face. Make a big happy face: 'Happy!' Your child copies. Then a sad face: 'Sad.' Then surprised: 'Oh!' Now let your child make any face, and you copy it and name it. End with a big hug!"
+**🎧 Audio — Hinglish:** "Aaj ka khel hai Feelings Mirror! Shishe ke saamne baithiye, ya aamne-saamne. Ek bada sa khush chehra banaiye: 'Khush!' Bachcha copy karega. Phir udaas chehra: 'Udaas.' Phir hairaan: 'Arre!' Ab bachche ko koi bhi chehra banane dijiye, aur aap uski copy kijiye aur naam boliye. Aakhir mein… ek pyaari si jhappi! Dhyaan rahe: Deewar wala shisha lijiye, ya shisha khud pakadiye. Khula kaanch ka shisha nahi."
+**🎧 Audio — English:** "Today's game is the Feelings Mirror! Sit in front of a mirror, or face to face. Make a big happy face: 'Happy!' Your child copies. Then a sad face: 'Sad.' Then surprised: 'Oh!' Now let your child make any face, and you copy it and name it. End with a big hug! Safety: Use a wall mirror or hold the mirror yourself. No loose glass mirrors."
 
 ---
 
@@ -167,8 +167,8 @@
 **Why it works:** Hiding games make your child hold a picture in mind. That's working memory, a skill used in all learning.
 **Bonus moment:** "I spy something round" on your walk.
 
-**🎧 Audio — Hinglish:** "Aaj khelenge 'Kahan Gaya?' Do steel katori aur ek pyaara khilona le lijiye. Bachche ke saamne khilona dikhaiye… aur katori se dhak dijiye. 'Kahan gaya?' Bachcha katori uthayega… 'Mil gaya!' Phir do katoriyan… ek ke neeche chhupaiye. Phir bachche ko chhupane dijiye, aur aap drama ke saath dhoondiye! Paanch-chhe baar khel ke ruk jaiye… jab tak maza aa raha ho."
-**🎧 Audio — English:** "Today's game is 'Where did it go?' Take two steel bowls and a favourite toy. Show the toy… then cover it with a bowl. 'Where did it go?' Your child lifts the bowl: 'Found it!' Then use two bowls and hide it under one. Let your child hide it for you, and search with lots of drama! Play five or six times and stop while it's still fun."
+**🎧 Audio — Hinglish:** "Aaj khelenge 'Kahan Gaya?' Do steel katori aur ek pyaara khilona le lijiye. Bachche ke saamne khilona dikhaiye… aur katori se dhak dijiye. 'Kahan gaya?' Bachcha katori uthayega… 'Mil gaya!' Phir do katoriyan… ek ke neeche chhupaiye. Phir bachche ko chhupane dijiye, aur aap drama ke saath dhoondiye! Paanch-chhe baar khel ke ruk jaiye… jab tak maza aa raha ho. Dhyaan rahe: Khilona itna bada ho ki toilet-roll ke chhed se na nikle."
+**🎧 Audio — English:** "Today's game is 'Where did it go?' Take two steel bowls and a favourite toy. Show the toy… then cover it with a bowl. 'Where did it go?' Your child lifts the bowl: 'Found it!' Then use two bowls and hide it under one. Let your child hide it for you, and search with lots of drama! Play five or six times and stop while it's still fun. Safety: Use a toy too big to pass through a toilet-roll opening."
 
 ---
 
@@ -329,8 +329,8 @@
 **Why it works:** Stop-and-go games give children fun practice in controlling their body on purpose, an early self-control skill.
 **Bonus moment:** play "Papa says" with tiny moves while waiting in a queue.
 
-**🎧 Audio — Hinglish:** "Aaj khelenge Statue! Thodi jagah banaiye. Taali bajaiye ya gaana gaaiye, aur saath mein naachiye! Phir achanak taali roko aur boliye 'Statue!' Dono ruk jaiye, funny chehra banake! 'Ek, do, teen… chalo!' Aur phir dance! Paanch-chhe baar kijiye. Bachcha hilega, bilkul theek hai. Hasna zaroori hai!"
-**🎧 Audio — English:** "Today we play Statue! Clear a little space. Clap or sing, and dance together! Then suddenly stop and shout 'Statue!' Both freeze with a funny face! 'One, two, three… go!' and dance again. Play five or six rounds. Wobbly statues are perfectly fine. Laughing is the most important part!"
+**🎧 Audio — Hinglish:** "Aaj khelenge Statue! Thodi jagah banaiye. Taali bajaiye ya gaana gaaiye, aur saath mein naachiye! Phir achanak taali roko aur boliye 'Statue!' Dono ruk jaiye, funny chehra banake! 'Ek, do, teen… chalo!' Aur phir dance! Paanch-chhe baar kijiye. Bachcha hilega, bilkul theek hai. Hasna zaroori hai! Dhyaan rahe: Farsh khaali rakhiye, aur bed pe dance nahi."
+**🎧 Audio — English:** "Today we play Statue! Clear a little space. Clap or sing, and dance together! Then suddenly stop and shout 'Statue!' Both freeze with a funny face! 'One, two, three… go!' and dance again. Play five or six rounds. Wobbly statues are perfectly fine. Laughing is the most important part! Safety: Keep the floor clear, and no dancing on beds."
 
 ---
 
@@ -365,8 +365,8 @@
 **Why it works:** Toddlers naturally love to help, and saying thank-you (not giving sweets) keeps that helping spirit strong. Practising calm breathing when happy makes it easier to use when upset.
 **📘 Micro-lesson today:** ML7, Naming feelings helps calm them. **Calm Corner** is now unlocked in the app.
 
-**🎧 Audio — Hinglish:** "Aaj aapka bachcha banega Chhota Helper! Ek-ek kaam dijiye: 'Papa ki chappal le aao', 'Chammach basket mein daalo'. Har baar dil se shukriya boliye: 'Tumne ghar ki help ki!' Toffee ya sticker nahi: aapka shukriya hi inaam hai. Phir dono let jaiye, teddy ko bachche ke pet pe rakhiye. Dheere saans andar, teddy upar… saans bahar, teddy neeche. Teen baar. Yeh hamara shaant hone ka tareeka hai!"
-**🎧 Audio — English:** "Today your child is the Little Helper! Give one small job at a time: 'Bring Papa's slippers', 'Put the spoon in the basket'. Thank them warmly each time: 'You helped our family!' No sweets or stickers. Your thanks is the reward. Then lie down and put a teddy on your child's tummy. Breathe in slowly, teddy goes up… breathe out, teddy goes down. Three times. That's our calm-down trick!"
+**🎧 Audio — Hinglish:** "Aaj aapka bachcha banega Chhota Helper! Ek-ek kaam dijiye: 'Papa ki chappal le aao', 'Chammach basket mein daalo'. Har baar dil se shukriya boliye: 'Tumne ghar ki help ki!' Toffee ya sticker nahi: aapka shukriya hi inaam hai. Phir dono let jaiye, teddy ko bachche ke pet pe rakhiye. Dheere saans andar, teddy upar… saans bahar, teddy neeche. Teen baar. Yeh hamara shaant hone ka tareeka hai! Dhyaan rahe: Koi bhaari, garam, nukeeli ya tootne wali cheez nahi, aur kaanch bilkul nahi."
+**🎧 Audio — English:** "Today your child is the Little Helper! Give one small job at a time: 'Bring Papa's slippers', 'Put the spoon in the basket'. Thank them warmly each time: 'You helped our family!' No sweets or stickers. Your thanks is the reward. Then lie down and put a teddy on your child's tummy. Breathe in slowly, teddy goes up… breathe out, teddy goes down. Three times. That's our calm-down trick! Safety: Nothing heavy, hot, sharp or breakable, and no glass."
 
 ---
 
@@ -397,8 +397,8 @@
 **Why it works:** Sorting asks your child to hold a rule in mind and follow it, a building block of thinking skills.
 **Bonus moment:** match socks from the laundry.
 
-**🎧 Audio — Hinglish:** "Aaj khelenge 'Chhaanto!' Chaar mozey aur chaar badi chammach mila dijiye, aur do basket rakhiye. Boliye: 'Mozey yahan, chammach wahan.' Ek-ek cheez bachche ko dijiye: 'Yeh kahan jayega?' Aakhir mein saath mein check kijiye. Phir mozon ko chhaantiye: Papa ke bade mozey, aur bachche ke chhote mozey! Maza aaye toh silly version: mozey chammach wali basket mein!"
-**🎧 Audio — English:** "Today's game: sort it! Mix four socks and four big spoons, and put out two baskets. Say: 'Socks here, spoons there.' Hand your child one thing at a time: 'Where does this go?' Check together at the end. Then sort the socks: Papa's big socks and your child's small socks! For a laugh, try the silly version: socks in the spoon basket!"
+**🎧 Audio — Hinglish:** "Aaj khelenge 'Chhaanto!' Chaar mozey aur chaar badi chammach mila dijiye, aur do basket rakhiye. Boliye: 'Mozey yahan, chammach wahan.' Ek-ek cheez bachche ko dijiye: 'Yeh kahan jayega?' Aakhir mein saath mein check kijiye. Phir mozon ko chhaantiye: Papa ke bade mozey, aur bachche ke chhote mozey! Maza aaye toh silly version: mozey chammach wali basket mein! Dhyaan rahe: Sirf badi cheezein lijiye."
+**🎧 Audio — English:** "Today's game: sort it! Mix four socks and four big spoons, and put out two baskets. Say: 'Socks here, spoons there.' Hand your child one thing at a time: 'Where does this go?' Check together at the end. Then sort the socks: Papa's big socks and your child's small socks! For a laugh, try the silly version: socks in the spoon basket! Safety: Use big items only."
 
 ---
 
@@ -527,8 +527,8 @@
 **Why it works:** Words like *up, under, inside* help children think about space, which later helps with maths and building. Use them just as much with girls as with boys.
 **📘 Micro-lesson today:** ML10, Use space words.
 
-**🎧 Audio — Hinglish:** "Aaj khazana dhoondenge! Bachche ke saamne khilona takiye ke neeche chhupaiye aur boliye 'Takiye ke neeche!' Bachcha dhoondhega… 'Neeche se mila!' Phir kursi ke upar, phir basket ke andar. Har baar word bolo aur haath se dikhao. Phir bachcha chhupayega, aur aap dhoondhoge! Upar, neeche, andar: aaj ke magic words."
-**🎧 Audio — English:** "Today we hunt for treasure! While your child watches, hide a toy under a pillow and say 'Under the pillow!' They find it: 'Found it under!' Then on the chair, then in the basket. Say the word and show it with your hand each time. Then your child hides it for you! Under, on, in: today's magic words."
+**🎧 Audio — Hinglish:** "Aaj khazana dhoondenge! Bachche ke saamne khilona takiye ke neeche chhupaiye aur boliye 'Takiye ke neeche!' Bachcha dhoondhega… 'Neeche se mila!' Phir kursi ke upar, phir basket ke andar. Har baar word bolo aur haath se dikhao. Phir bachcha chhupayega, aur aap dhoondhoge! Upar, neeche, andar: aaj ke magic words. Dhyaan rahe: Oonchi shelf, bhaari almaari, seedhi ya balcony ke paas kuch mat chhupaiye."
+**🎧 Audio — English:** "Today we hunt for treasure! While your child watches, hide a toy under a pillow and say 'Under the pillow!' They find it: 'Found it under!' Then on the chair, then in the basket. Say the word and show it with your hand each time. Then your child hides it for you! Under, on, in: today's magic words. Safety: Don't hide things on high shelves, in cupboards with heavy items, or near stairs or balconies."
 
 ---
 
@@ -591,8 +591,8 @@
 **Why it works:** Turn-taking games give children practice in waiting and sharing, the basics of playing with others.
 **📘 Micro-lesson today:** ML11, Siblings: one game, two levels.
 
-**🎧 Audio — Hinglish:** "Aaj ka khel: Meri Baari, Teri Baari! Zameen pe aamne-saamne baithiye, pair failake. Ball bachche ki taraf ghumaiye: 'Meri baari!' Bachcha wapas: 'Teri baari!' Har baar yahi words. Phir katoriyon ka tower, baari-baari se: ek aap, ek bachcha. Didi ya Bhaiya ghar pe hain? Unhe bhi bulaiye! Intezaar karna seekhna, khel-khel mein."
-**🎧 Audio — English:** "Today's game: My Turn, Your Turn! Sit facing each other on the floor, legs open. Roll the ball to your child: 'My turn!' They roll it back: 'Your turn!' Use the same words every time. Then build a tower of bowls, taking turns: one for you, one for your child. Is an older brother or sister home? Invite them in! Learning to wait, through play."
+**🎧 Audio — Hinglish:** "Aaj ka khel: Meri Baari, Teri Baari! Zameen pe aamne-saamne baithiye, pair failake. Ball bachche ki taraf ghumaiye: 'Meri baari!' Bachcha wapas: 'Teri baari!' Har baar yahi words. Phir katoriyon ka tower, baari-baari se: ek aap, ek bachcha. Didi ya Bhaiya ghar pe hain? Unhe bhi bulaiye! Intezaar karna seekhna, khel-khel mein. Dhyaan rahe: Sirf naram ball lijiye."
+**🎧 Audio — English:** "Today's game: My Turn, Your Turn! Sit facing each other on the floor, legs open. Roll the ball to your child: 'My turn!' They roll it back: 'Your turn!' Use the same words every time. Then build a tower of bowls, taking turns: one for you, one for your child. Is an older brother or sister home? Invite them in! Learning to wait, through play. Safety: Use a soft ball only."
 
 ---
 

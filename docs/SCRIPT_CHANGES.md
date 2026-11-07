@@ -45,6 +45,12 @@ On 7 Nov 2026 Claude (AI) read all 80 pilot scripts for safety, clarity and warm
 | D Day 9 | Spelling: "Mai" became "Main" |
 | D Day 11 | Respectful form for Mummy: "uska" became "unka" |
 
+## Voice notes now say the safety warning
+
+On 7 Nov 2026 a check found that many voice notes left out the game's safety warning, so a parent who only listened could miss it, including choking warnings. Each of these 44 games now ends its voice script, in both languages, with a short line from its written safety note, opening "Dhyaan rahe:" or "Safety:". The written pages didn't change, and the new Hinglish needs a native speaker's check.
+
+A: 2, 3, 4, 5, 10, 11, 12, 16, 18. B: 1, 3, 5, 9, 10, 11, 12, 16, 18, 19. C: 1, 2, 3, 5, 6, 9, 11, 12, 14, 16, 17, 19. D: 1, 2, 3, 5, 6, 9, 10, 11, 12, 13, 16, 18, 19.
+
 ## Kept in place
 
 `src/content/content.test.ts` now checks every script on each build: internal codes, claims such as IQ or "smarter", ranking children, and items such as matches, chillies and coins in Band A.

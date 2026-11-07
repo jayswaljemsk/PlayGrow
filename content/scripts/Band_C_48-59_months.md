@@ -34,8 +34,8 @@
 **Bonus moment:** count the stairs up *and* down.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
-**🎧 Audio — Hinglish:** "Namaste! Aaj Commentator ke Naye Shabd! Bachcha khele, aap do minute commentary kariye, describing words ke saath: dheere-dheere, dhyaan se, chamakdaar, tez! Phir chammach-mic bachche ko dijiye. Aap kuch funny kariye, aur bachcha bataye, har line mein ek describing word: 'Mummy dheere-dheere chal rahi hai!' Do-teen baar swap kariye. Aakhir mein 'best word' ka award!"
-**🎧 Audio — English:** "Hello! Today's game is the Describing Commentator! While your child plays, commentate for two minutes using describing words: slowly, carefully, shiny, fast! Then hand over the spoon-mic. You do something silly, and your child describes it, with one describing word in every sentence: 'Mummy is walking slowly!' Swap a few times. Finish with a 'best word' award!"
+**🎧 Audio — Hinglish:** "Namaste! Aaj Commentator ke Naye Shabd! Bachcha khele, aap do minute commentary kariye, describing words ke saath: dheere-dheere, dhyaan se, chamakdaar, tez! Phir chammach-mic bachche ko dijiye. Aap kuch funny kariye, aur bachcha bataye, har line mein ek describing word: 'Mummy dheere-dheere chal rahi hai!' Do-teen baar swap kariye. Aakhir mein 'best word' ka award! Dhyaan rahe: Masti safe rakhiye."
+**🎧 Audio — English:** "Hello! Today's game is the Describing Commentator! While your child plays, commentate for two minutes using describing words: slowly, carefully, shiny, fast! Then hand over the spoon-mic. You do something silly, and your child describes it, with one describing word in every sentence: 'Mummy is walking slowly!' Swap a few times. Finish with a 'best word' award! Safety: Keep silly actions safe."
 
 ---
 
@@ -66,8 +66,8 @@
 **Why it works:** Remembering a chain of moves practises working memory while getting the heart pumping. Children need lots of active play every day.
 **Bonus moment:** body-part quiz at bath time.
 
-**🎧 Audio — Hinglish:** "Aaj Janwar Ki Chain! Pehle warm-up: medhak jump, kekda chaal, bhaalu chaal, aur ek pair pe flamingo! Phir teen janwar ki chain boliye: 'Medhak, kekda, bhaalu!' Isi order mein kamre ke us paar. Wapas aate hue bachcha chain yaad karke lead karega! Phir chaar janwar. Aakhir mein bachcha ek naya janwar banayega, aur sab try karenge!"
-**🎧 Audio — English:** "Today: the Animal Chain! Warm up with frog jumps, crab walks, bear walks and a one-leg flamingo! Then call a chain of three: 'Frog, crab, bear!' Cross the room in that order. On the way back, your child remembers the chain and leads! Then try four animals. Finally, your child invents a brand-new animal move, and everyone tries it!"
+**🎧 Audio — Hinglish:** "Aaj Janwar Ki Chain! Pehle warm-up: medhak jump, kekda chaal, bhaalu chaal, aur ek pair pe flamingo! Phir teen janwar ki chain boliye: 'Medhak, kekda, bhaalu!' Isi order mein kamre ke us paar. Wapas aate hue bachcha chain yaad karke lead karega! Phir chaar janwar. Aakhir mein bachcha ek naya janwar banayega, aur sab try karenge! Dhyaan rahe: Farsh khaali rakhiye, tiles pe mozey nahi, aur crab aur bear walk dari ya carpet pe kijiye."
+**🎧 Audio — English:** "Today: the Animal Chain! Warm up with frog jumps, crab walks, bear walks and a one-leg flamingo! Then call a chain of three: 'Frog, crab, bear!' Cross the room in that order. On the way back, your child remembers the chain and leads! Then try four animals. Finally, your child invents a brand-new animal move, and everyone tries it! Safety: Keep the floor clear, no socks on tiles, and do crab and bear walks on a dari or carpet."
 
 ---
 
@@ -99,8 +99,8 @@
 **Bonus moment:** count pressure-cooker whistles, and guess how many before it's done.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
-**🎧 Audio — Hinglish:** "Aaj Zyada, Kam, Ek Aur! Do plate lijiye, ek mein teen cheezein, doosri mein paanch. Poochiye: 'Kis mein zyada?' Pehle andaza, phir gin ke check! Phir dono ko barabar kaise karein? Phir 'Ek aur' game: 'Tumhare paas chaar hain, ek aur toh?' Aakhir mein har number pe jump karte hue bees tak ginti! Gyarah se unees dheere, wahan mushkil hota hai!"
-**🎧 Audio — English:** "Today: More, Less, One More! Take two plates: three things on one, five on the other. Ask: 'Which has more?' Guess first, then count to check! How can we make them the same? Then play 'one more': 'You have four, if I give you one more?' Finish by counting to twenty with a jump on every number. Go slowly through the teens, they're tricky!"
+**🎧 Audio — Hinglish:** "Aaj Zyada, Kam, Ek Aur! Do plate lijiye, ek mein teen cheezein, doosri mein paanch. Poochiye: 'Kis mein zyada?' Pehle andaza, phir gin ke check! Phir dono ko barabar kaise karein? Phir 'Ek aur' game: 'Tumhare paas chaar hain, ek aur toh?' Aakhir mein har number pe jump karte hue bees tak ginti! Gyarah se unees dheere, wahan mushkil hota hai! Dhyaan rahe: Chhoti cheezein gin ke dijiye, gin ke wapas lijiye, aur paas rahiye."
+**🎧 Audio — English:** "Today: More, Less, One More! Take two plates: three things on one, five on the other. Ask: 'Which has more?' Guess first, then count to check! How can we make them the same? Then play 'one more': 'You have four, if I give you one more?' Finish by counting to twenty with a jump on every number. Go slowly through the teens, they're tricky! Safety: Count small items out and back in, and stay close."
 
 ---
 
@@ -164,8 +164,8 @@
 **Why it works:** Keeping track of two hidden things through moves is a stretch for working memory, a skill that supports following instructions and learning.
 **Bonus moment:** "I spy something that starts with *k*".
 
-**🎧 Audio — Hinglish:** "Aaj Do Khilone, Chaar Katori! Chaar katori ulti rakhiye. Bachche ke saamne do alag khilone, do alag katori ke neeche chhupaiye. 'Gaadi kahan? Gudiya kahan?' Pehle bole, phir uthaye! Phir ek swap, phir do swap. Galat ho toh koi baat nahi, dheere se phir! Phir bachcha jaadugar banega aur aapka test lega!"
-**🎧 Audio — English:** "Today: Two Toys, Four Bowls! Turn four bowls upside down. While your child watches, hide two different toys under two bowls. 'Where's the car? Where's the doll?' Your child answers first, then lifts! Add one swap, then two. Wrong? No problem, try again slowly! Then your child is the magician and tests you!"
+**🎧 Audio — Hinglish:** "Aaj Do Khilone, Chaar Katori! Chaar katori ulti rakhiye. Bachche ke saamne do alag khilone, do alag katori ke neeche chhupaiye. 'Gaadi kahan? Gudiya kahan?' Pehle bole, phir uthaye! Phir ek swap, phir do swap. Galat ho toh koi baat nahi, dheere se phir! Phir bachcha jaadugar banega aur aapka test lega! Dhyaan rahe: Chhote khilone gin ke dijiye aur gin ke wapas lijiye."
+**🎧 Audio — English:** "Today: Two Toys, Four Bowls! Turn four bowls upside down. While your child watches, hide two different toys under two bowls. 'Where's the car? Where's the doll?' Your child answers first, then lifts! Add one swap, then two. Wrong? No problem, try again slowly! Then your child is the magician and tests you! Safety: Count small toys out and back in."
 
 ---
 
@@ -196,8 +196,8 @@
 **Why it works:** Shaping letters and counting corners builds the hand control and shape knowledge children use when they start to write.
 **Bonus moment:** set the plates and spoons for dinner, counting each.
 
-**🎧 Audio — Hinglish:** "Aaj Clay Se Naam Aur Shape! Aate ka clay lijiye, haldi milake rang bhi kar sakte hain. Lambe saanp banaiye, phir bachche ke naam ka pehla akshar! Kaagaz pe bada likh dijiye, copy karne ke liye. Phir gola, tribhuj, chaukor: kitne kone? Gino! Phir ek fruit basket: teen kele, do seb. Aakhir mein bachcha apni best cheez plate pe sajayega!"
-**🎧 Audio — English:** "Today: Clay Names and Shapes! Take some atta clay. Add turmeric for colour if you like. Roll long snakes and shape the first letter of your child's name; write it big on paper to copy. Then a circle, a triangle, a square: how many corners? Count them! Then make a fruit basket: three bananas, two apples. Your child displays their best creation on a plate!"
+**🎧 Audio — Hinglish:** "Aaj Clay Se Naam Aur Shape! Aate ka clay lijiye, haldi milake rang bhi kar sakte hain. Lambe saanp banaiye, phir bachche ke naam ka pehla akshar! Kaagaz pe bada likh dijiye, copy karne ke liye. Phir gola, tribhuj, chaukor: kitne kone? Gino! Phir ek fruit basket: teen kele, do seb. Aakhir mein bachcha apni best cheez plate pe sajayega! Dhyaan rahe: Kaccha aata khana nahi, namak sirf chutki bhar, aur gehun ki allergy dekh lijiye."
+**🎧 Audio — English:** "Today: Clay Names and Shapes! Take some atta clay. Add turmeric for colour if you like. Roll long snakes and shape the first letter of your child's name; write it big on paper to copy. Then a circle, a triangle, a square: how many corners? Count them! Then make a fruit basket: three bananas, two apples. Your child displays their best creation on a plate! Safety: No eating raw dough, just a pinch of salt, and check for wheat allergy."
 
 ---
 
@@ -295,8 +295,8 @@
 **Play it again:** on Day 14 and Day 19.
 **📘 Micro-lesson today:** ML6, Say the numbers as you move.
 
-**🎧 Audio — Hinglish:** "Aaj Chhoti Saanp-Seedhi! Kaagaz pe bees box banaiye: ek se das ek line mein, aur gyarah se bees wapas aati line mein. Do seedhi, chaar se nau, gyarah se solah, aur ek saanp, atharah se terah. Katori mein chits: ek, ek, do, do, teen, teen. Chit uthao, aur chalte hue har box ka number bolo: 'saat, aath, nau!' Saanp aaye toh 'koi baat nahi!' Aaj do-teen game kheliye!"
-**🎧 Audio — English:** "Today: Junior Snakes and Ladders! Draw twenty boxes on paper: one to ten in a row, then eleven to twenty coming back. Add two ladders, four to nine and eleven to sixteen, and one snake, eighteen down to thirteen. Put six chits in a bowl: one, one, two, two, three, three. Pick a chit, and say each box number as you move: 'seven, eight, nine!' A snake? 'No problem!' Play two or three games today!"
+**🎧 Audio — Hinglish:** "Aaj Chhoti Saanp-Seedhi! Kaagaz pe bees box banaiye: ek se das ek line mein, aur gyarah se bees wapas aati line mein. Do seedhi, chaar se nau, gyarah se solah, aur ek saanp, atharah se terah. Katori mein chits: ek, ek, do, do, teen, teen. Chit uthao, aur chalte hue har box ka number bolo: 'saat, aath, nau!' Saanp aaye toh 'koi baat nahi!' Aaj do-teen game kheliye! Dhyaan rahe: Chhote pieces gin ke dijiye aur gin ke wapas lijiye."
+**🎧 Audio — English:** "Today: Junior Snakes and Ladders! Draw twenty boxes on paper: one to ten in a row, then eleven to twenty coming back. Add two ladders, four to nine and eleven to sixteen, and one snake, eighteen down to thirteen. Put six chits in a bowl: one, one, two, two, three, three. Pick a chit, and say each box number as you move: 'seven, eight, nine!' A snake? 'No problem!' Play two or three games today! Safety: Count small game pieces out and back in."
 
 ---
 
@@ -364,8 +364,8 @@
 **Why it works:** Real family jobs build competence and kindness. Having words and a plan for big feelings makes calming down easier.
 **📘 Micro-lesson today:** ML7. **Calm Corner** is now unlocked. Stick your thermometer on the fridge!
 
-**🎧 Audio — Hinglish:** "Aaj Ghar Ke Kaam aur Feelings Thermometer! Pehle bachcha table lagaye: kitne log khayenge? Utni chammach! Phir mozon ke jode milaye. Is hafte ka ek apna kaam chune! Phir kaagaz pe thermometer banaiye: hara matlab shaant, peela matlab pareshaan, laal matlab bahut gussa. 'Abhi tum kis rang pe ho?' Phir teen shaant hone ke tareeke chuniye aur draw kariye: balloon saans, takiya dabao, paanch tak gino. Fridge pe chipka dijiye!"
-**🎧 Audio — English:** "Today: Family Jobs and the Feelings Thermometer! First your child sets the table: how many people are eating? That many spoons! Then match sock pairs. Let them pick one job of their own for this week! Then draw a thermometer: green is calm, yellow is upset, red is very angry. 'What colour are you now?' Choose three calm-down tools and draw them: balloon breath, squeeze a pillow, count to five. Stick it on the fridge!"
+**🎧 Audio — Hinglish:** "Aaj Ghar Ke Kaam aur Feelings Thermometer! Pehle bachcha table lagaye: kitne log khayenge? Utni chammach! Phir mozon ke jode milaye. Is hafte ka ek apna kaam chune! Phir kaagaz pe thermometer banaiye: hara matlab shaant, peela matlab pareshaan, laal matlab bahut gussa. 'Abhi tum kis rang pe ho?' Phir teen shaant hone ke tareeke chuniye aur draw kariye: balloon saans, takiya dabao, paanch tak gino. Fridge pe chipka dijiye! Dhyaan rahe: Kaanch, nukeeli ya garam cheez nahi, aur pet ka kaam bade ke saath."
+**🎧 Audio — English:** "Today: Family Jobs and the Feelings Thermometer! First your child sets the table: how many people are eating? That many spoons! Then match sock pairs. Let them pick one job of their own for this week! Then draw a thermometer: green is calm, yellow is upset, red is very angry. 'What colour are you now?' Choose three calm-down tools and draw them: balloon breath, squeeze a pillow, count to five. Stick it on the fridge! Safety: No glass, sharp or hot items, and pet care with an adult present."
 
 ---
 
@@ -396,8 +396,8 @@
 **Why it works:** Switching sorting rules is very similar to tasks scientists use to study flexible thinking. Practising it helps children adapt when things change.
 **Bonus moment:** sort laundry by person, then by colour.
 
-**🎧 Audio — Hinglish:** "Aaj Rule Badlo! Alag rang aur alag type ki cheezein lijiye: laal-hari sabziyan, ya rangeen chammach aur clips. Pehle rang se chhaantiye. Phir taali bajao: 'Rule badlo!' Ab type ya shape se! Phir wapas. Har baar bachcha bataye: 'Yeh yahan kyun?' Phir bachcha taali bajayega aur aapka rule badlega!"
-**🎧 Audio — English:** "Today: Switch the Rule! Take things that differ in colour and in type: red and green vegetables, or coloured spoons and pegs. Sort by colour first. Then clap: 'Switch the rule!' Now sort by type or shape! Then switch back. Each time, your child explains: 'Why does this go here?' Then your child claps and switches the rule for you!"
+**🎧 Audio — Hinglish:** "Aaj Rule Badlo! Alag rang aur alag type ki cheezein lijiye: laal-hari sabziyan, ya rangeen chammach aur clips. Pehle rang se chhaantiye. Phir taali bajao: 'Rule badlo!' Ab type ya shape se! Phir wapas. Har baar bachcha bataye: 'Yeh yahan kyun?' Phir bachcha taali bajayega aur aapka rule badlega! Dhyaan rahe: Dher mein aisi koi cheez nahi jo aankhon mein lage. Chhoti cheezein gin ke rakhiye."
+**🎧 Audio — English:** "Today: Switch the Rule! Take things that differ in colour and in type: red and green vegetables, or coloured spoons and pegs. Sort by colour first. Then clap: 'Switch the rule!' Now sort by type or shape! Then switch back. Each time, your child explains: 'Why does this go here?' Then your child claps and switches the rule for you! Safety: Keep anything that stings eyes out of the pile, and count small items."
 
 ---
 
@@ -459,8 +459,8 @@
 **Inclusion:** a child who can't walk can be the commander; directions can be pointed.
 **Why it works:** Giving step-by-step instructions makes children plan ahead and use number and direction words. Laughing with Papa makes it a memory.
 
-**🎧 Audio — Hinglish:** "Aaj Family Day! Pehle bachche ka pasandida khel, thoda mushkil karke. Phir Saanp-Seedhi Jr ka rematch! Phir… Papa Robot! Papa robot banenge jo bilkul wahi karega jo bola jaaye. Bachcha command dega: 'Do kadam aage, daayein ghoomo, mozaa uthao!' Command saaf na ho toh robot boley 'Error!' Phir role badliye. Aur 'Ruko!' bolte hi robot freeze!"
-**🎧 Audio — English:** "It's Family Day! First your child's favourite game, a little harder. Then a Junior Snakes and Ladders rematch! Then… Papa Robot! Papa becomes a robot that does exactly what it's told. Your child gives commands: 'Two steps forward, turn right, pick up the sock!' If a command isn't clear, the robot says 'Error!' Then swap roles. And when anyone says 'Stop!', the robot freezes!"
+**🎧 Audio — Hinglish:** "Aaj Family Day! Pehle bachche ka pasandida khel, thoda mushkil karke. Phir Saanp-Seedhi Jr ka rematch! Phir… Papa Robot! Papa robot banenge jo bilkul wahi karega jo bola jaaye. Bachcha command dega: 'Do kadam aage, daayein ghoomo, mozaa uthao!' Command saaf na ho toh robot boley 'Error!' Phir role badliye. Aur 'Ruko!' bolte hi robot freeze! Dhyaan rahe: Raasta khaali rakhiye, robot dheere chale, aur furniture pe chadhna nahi."
+**🎧 Audio — English:** "It's Family Day! First your child's favourite game, a little harder. Then a Junior Snakes and Ladders rematch! Then… Papa Robot! Papa becomes a robot that does exactly what it's told. Your child gives commands: 'Two steps forward, turn right, pick up the sock!' If a command isn't clear, the robot says 'Error!' Then swap roles. And when anyone says 'Stop!', the robot freezes! Safety: Keep the path clear, robots walk slowly, and no climbing on furniture."
 
 ---
 
@@ -523,8 +523,8 @@
 **Why it works:** Copying designs from memory builds spatial thinking and the eye–hand skills linked to school readiness. Use lots of space words!
 **📘 Micro-lesson today:** ML10, Use space words.
 
-**🎧 Audio — Hinglish:** "Aaj Dekho, Yaad Karo, Banao! Steel ke glass, katori, dabbe lijiye. Aap chaar cheezon ka ek design banaiye. Bachcha das second dhyaan se dekhe, gin ke! Phir dupatte se dhak dijiye, aur bachcha yaad se wahi design banaye. Phir saath mein milaiye: kya same, kya alag? Upar, neeche, bagal mein: yeh words zaroor boliye. Phir bachcha design banayega aur aapki yaaddasht check karega!"
-**🎧 Audio — English:** "Today: Look, Remember, Build! Take steel glasses, bowls and boxes. Build a design with four pieces. Your child studies it for ten seconds, counting! Cover it with a dupatta, and your child builds the same design from memory. Then compare together: what's the same, what's different? Use the words on top, under and next to. Then your child builds one and tests your memory!"
+**🎧 Audio — Hinglish:** "Aaj Dekho, Yaad Karo, Banao! Steel ke glass, katori, dabbe lijiye. Aap chaar cheezon ka ek design banaiye. Bachcha das second dhyaan se dekhe, gin ke! Phir dupatte se dhak dijiye, aur bachcha yaad se wahi design banaye. Phir saath mein milaiye: kya same, kya alag? Upar, neeche, bagal mein: yeh words zaroor boliye. Phir bachcha design banayega aur aapki yaaddasht check karega! Dhyaan rahe: Kaanch nahi, sirf steel, aur neeche hi rakhiye."
+**🎧 Audio — English:** "Today: Look, Remember, Build! Take steel glasses, bowls and boxes. Build a design with four pieces. Your child studies it for ten seconds, counting! Cover it with a dupatta, and your child builds the same design from memory. Then compare together: what's the same, what's different? Use the words on top, under and next to. Then your child builds one and tests your memory! Safety: No glass, steel only, and stack low."
 
 ---
 
@@ -555,8 +555,8 @@
 **Why it works:** Using tongs and threading strengthens the finger muscles and hand control children need for writing, buttoning and cutting.
 **Bonus moment:** smell spices and guess them.
 
-**🎧 Audio — Hinglish:** "Aaj Chimta Aur Toran! Roti wala chimta lijiye, sirf khel ke liye, garam nahi. Cotton ke gole ek katori se doosri mein, chimte se! Ginte jaiye. Phir straw ke tukde ek chhote dhaage mein piro ke toran banaiye. Gale mein kabhi nahi pehenna. Matar ka mausam hai? Matar chheelna bhi badhiya kaam hai! Aakhir mein toran darwaze ke handle pe sajaiye!"
-**🎧 Audio — English:** "Today: Tongs and Threading! Use chapati tongs, just for play, never hot. Move cotton balls from one bowl to another with the tongs, counting as you go! Then thread straw pieces onto a short string to make a door garland. It's never worn around the neck. Peas in season? Shelling peas is a great job too! At the end, hang it on a door handle for someone special to find!"
+**🎧 Audio — Hinglish:** "Aaj Chimta Aur Toran! Roti wala chimta lijiye, sirf khel ke liye, garam nahi. Cotton ke gole ek katori se doosri mein, chimte se! Ginte jaiye. Phir straw ke tukde ek chhote dhaage mein piro ke toran banaiye. Gale mein kabhi nahi pehenna. Matar ka mausam hai? Matar chheelna bhi badhiya kaam hai! Aakhir mein toran darwaze ke handle pe sajaiye! Dhyaan rahe: Dhaaga 30 centimetre se chhota ho, aur gale mein kabhi nahi. Chimta sirf khel ke liye, garam nahi. Chhoti cheezon pe nazar rakhiye."
+**🎧 Audio — English:** "Today: Tongs and Threading! Use chapati tongs, just for play, never hot. Move cotton balls from one bowl to another with the tongs, counting as you go! Then thread straw pieces onto a short string to make a door garland. It's never worn around the neck. Peas in season? Shelling peas is a great job too! At the end, hang it on a door handle for someone special to find! Safety: Keep string under 30 centimetres and never around the neck. Use the chimta for play only, never hot, and watch small items."
 
 ---
 
@@ -619,8 +619,8 @@
 **Why it works:** Spotting and extending patterns is linked to later maths skills, and India's rangoli tradition is full of them!
 **Optional rematch:** Saanp-Seedhi Jr (Day 9). One more game makes 3+ sessions.
 
-**🎧 Audio — Hinglish:** "Aaj aap aur bachcha Pattern Jasoos hain! Chammach-kaanta-chammach-kaanta: aage kya? Phir patta-patta-phool, aur chammach-kaanta-katori! Phir ek pattern mein jaan-boojh ke galti daaliye: jasoos dhoondhega aur theek karega! Phir pattern ko action mein badliye: chammach matlab taali, kaanta matlab jump! Aur aaj Saanp-Seedhi Jr ka rematch bhi?"
-**🎧 Audio — English:** "Today you're both Pattern Detectives! Spoon, fork, spoon, fork: what comes next? Then leaf, leaf, flower, and spoon, fork, bowl! Then make a pattern with a mistake on purpose: the detective finds and fixes it! Then turn the pattern into actions: spoon means clap, fork means jump! And how about a Snakes and Ladders rematch today?"
+**🎧 Audio — Hinglish:** "Aaj aap aur bachcha Pattern Jasoos hain! Chammach-kaanta-chammach-kaanta: aage kya? Phir patta-patta-phool, aur chammach-kaanta-katori! Phir ek pattern mein jaan-boojh ke galti daaliye: jasoos dhoondhega aur theek karega! Phir pattern ko action mein badliye: chammach matlab taali, kaanta matlab jump! Aur aaj Saanp-Seedhi Jr ka rematch bhi? Dhyaan rahe: Kaante dheere se, nok neeche karke, aur chhote kaagaz ke tukdon pe nazar rakhiye."
+**🎧 Audio — English:** "Today you're both Pattern Detectives! Spoon, fork, spoon, fork: what comes next? Then leaf, leaf, flower, and spoon, fork, bowl! Then make a pattern with a mistake on purpose: the detective finds and fixes it! Then turn the pattern into actions: spoon means clap, fork means jump! And how about a Snakes and Ladders rematch today? Safety: Use forks gently, prongs down, and watch small paper bits."
 
 ---
 

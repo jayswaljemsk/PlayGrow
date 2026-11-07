@@ -1,0 +1,102 @@
+// Makes voice notes with the voice model, only for the files named:
+//   npx tsx scripts/voice-notes.ts P-A-02-hi P-A-04-hi
+// Files already made are skipped unless --redo is given. Needs GEMINI_API_KEY in .env.local.
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIRECTIONS } from './voice-directions';
+import { assertWordsUnchanged, joinWavs, planSegments, VOICE_ID, VOICE_MODEL } from './voice-plan';
+
+const ROOT = join(import.meta.dirname, '..');
+const OUT = join(ROOT, 'voice-output');
+
+function apiKey(): string {
+  const line = readFileSync(join(ROOT, '.env.local'), 'utf8')
+    .split(/\r?\n/)
+    .find((l) => l.startsWith('GEMINI_API_KEY='));
+  const key = line?.slice('GEMINI_API_KEY='.length).trim();
+  if (!key) throw new Error('GEMINI_API_KEY is missing from .env.local');
+  return key;
+}
+
+function loadScript(gameId: string, language: 'hi' | 'en'): string {
+  const band = gameId.split('-')[1]?.toLowerCase();
+  const file = join(ROOT, 'src/content/generated', `band-${band}.json`);
+  const games = JSON.parse(readFileSync(file, 'utf8')).games as {
+    id: string;
+    audioScript: { hi: string; en: string };
+  }[];
+  const game = games.find((g) => g.id === gameId);
+  if (!game) throw new Error(`No game called ${gameId}`);
+  return game.audioScript[language];
+}
+
+async function speak(key: string, text: string, style: string): Promise<Buffer> {
+  const response = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    method: 'POST',
+    headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: VOICE_MODEL,
+      input: [
+        {
+          type: 'user_input',
+          content: [{ type: 'text', text, annotations: [{ type: 'speech_metadata', style }] }],
+        },
+      ],
+      response_format: { type: 'audio' },
+      generation_config: { speech_config: [{ voice: VOICE_ID }] },
+    }),
+  });
+  const body = (await response.json()) as {
+    error?: { status?: string; message?: string };
+    steps?: { type: string; content?: { type: string; data?: string }[] }[];
+  };
+  if (!response.ok) {
+    throw new Error(`${response.status} ${body.error?.status}: ${body.error?.message?.slice(0, 200)}`);
+  }
+  const audio = body.steps
+    ?.filter((s) => s.type === 'model_output')
+    .flatMap((s) => s.content ?? [])
+    .find((c) => c.type === 'audio');
+  if (!audio?.data) throw new Error('The response had no audio');
+  return Buffer.from(audio.data, 'base64');
+}
+
+async function main() {
+  const args = process.argv.slice(2);
+  const redo = args.includes('--redo');
+  const names = args.filter((a) => !a.startsWith('--'));
+  if (names.length === 0) throw new Error('Name the files to make, such as P-A-02-hi');
+
+  // Check every file before spending anything on the first.
+  const jobs = names.map((name) => {
+    const match = /^(P-[A-D]-\d{2})-(hi|en)$/.exec(name);
+    if (!match) throw new Error(`Not a voice note name: ${name}`);
+    const [, gameId = '', language] = match;
+    const direction = DIRECTIONS[gameId];
+    if (!direction) throw new Error(`No direction written yet for ${gameId}`);
+    const script = loadScript(gameId, language as 'hi' | 'en');
+    const segments = planSegments(script, direction, language as 'hi' | 'en');
+    assertWordsUnchanged(script, segments);
+    return { name, segments };
+  });
+
+  mkdirSync(OUT, { recursive: true });
+  const key = apiKey();
+  for (const { name, segments } of jobs) {
+    const file = join(OUT, `${name}.wav`);
+    if (existsSync(file) && !redo) {
+      console.log(`${name}: already made, skipped`);
+      continue;
+    }
+    const parts: Buffer[] = [];
+    for (const segment of segments) parts.push(await speak(key, segment.text, segment.style));
+    const wav = joinWavs(parts);
+    writeFileSync(file, wav);
+    console.log(`${name}: ${((wav.length - 44) / 48_000).toFixed(1)} sec, ${segments.length} part(s)`);
+  }
+}
+
+main().catch((err: Error) => {
+  console.error(`Stopped: ${err.message}`);
+  process.exit(1);
+});

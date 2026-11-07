@@ -34,8 +34,8 @@
 **Bonus moment:** count the stairs up and down.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
-**🎧 Audio — Hinglish:** "Namaste! Aaj aap commentator hain! Phone ulta rakhiye, bachche ke paas baithiye, aur teen minute tak jo bhi woh kar raha hai, cricket commentary ki tarah boliye. Phir ek chammach ko mic banaiye aur bachche ko dijiye: 'Ab tum commentator!' Aap kuch funny kijiye: ek pair pe kood, robot chaal. Bachcha batayega aap kya kar rahe ho. Uske words ko thoda bada karke wapas boliye. Show shuru!"
-**🎧 Audio — English:** "Hello! Today you're the commentator! Put your phone face down, sit near your child, and for three minutes describe whatever they're doing, like cricket commentary. Then turn a spoon into a mic and hand it over: 'Now you're the commentator!' Do something silly: hop on one leg, walk like a robot. Your child describes what you're doing. Repeat their words with a little more added. Showtime!"
+**🎧 Audio — Hinglish:** "Namaste! Aaj aap commentator hain! Phone ulta rakhiye, bachche ke paas baithiye, aur teen minute tak jo bhi woh kar raha hai, cricket commentary ki tarah boliye. Phir ek chammach ko mic banaiye aur bachche ko dijiye: 'Ab tum commentator!' Aap kuch funny kijiye: ek pair pe kood, robot chaal. Bachcha batayega aap kya kar rahe ho. Uske words ko thoda bada karke wapas boliye. Show shuru! Dhyaan rahe: Masti safe rakhiye: furniture se koodna nahi."
+**🎧 Audio — English:** "Hello! Today you're the commentator! Put your phone face down, sit near your child, and for three minutes describe whatever they're doing, like cricket commentary. Then turn a spoon into a mic and hand it over: 'Now you're the commentator!' Do something silly: hop on one leg, walk like a robot. Your child describes what you're doing. Repeat their words with a little more added. Showtime! Safety: Keep silly actions safe: no jumping off furniture."
 
 ---
 
@@ -99,8 +99,8 @@
 **Bonus moment:** count the pressure-cooker whistles.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
-**🎧 Audio — Hinglish:** "Aaj khelenge 'Mujhe Do!' Paanch chammach rakhiye. Boliye: 'Mujhe teen chammach do!' Bachcha gin ke dega. Phir saath mein check kijiye: ek, do, teen! Phir chaar, paanch. Phir bachcha aapse maangega, aur aap kabhi-kabhi jaan-boojh ke galti kijiye, taaki woh check kare! Aakhir mein do plate: kis mein zyada? Ginti ka maza!"
-**🎧 Audio — English:** "Today's game is 'Give Me!' Put out five spoons. Say: 'Give me three spoons!' Your child counts them out. Check together: one, two, three! Try four and five. Then your child asks you, and sometimes make a mistake on purpose so they can check you! Finish with two plates: which one has more? Counting fun!"
+**🎧 Audio — Hinglish:** "Aaj khelenge 'Mujhe Do!' Paanch chammach rakhiye. Boliye: 'Mujhe teen chammach do!' Bachcha gin ke dega. Phir saath mein check kijiye: ek, do, teen! Phir chaar, paanch. Phir bachcha aapse maangega, aur aap kabhi-kabhi jaan-boojh ke galti kijiye, taaki woh check kare! Aakhir mein do plate: kis mein zyada? Ginti ka maza! Dhyaan rahe: Chhoti cheezein gin ke dijiye aur gin ke wapas lijiye."
+**🎧 Audio — English:** "Today's game is 'Give Me!' Put out five spoons. Say: 'Give me three spoons!' Your child counts them out. Check together: one, two, three! Try four and five. Then your child asks you, and sometimes make a mistake on purpose so they can check you! Finish with two plates: which one has more? Counting fun! Safety: Count small items out and back in."
 
 ---
 
@@ -164,8 +164,8 @@
 **Why it works:** Following a hidden toy through a swap makes your child hold and update a picture in mind. That's working memory practice.
 **Bonus moment:** "I spy something round" on a walk.
 
-**🎧 Audio — Hinglish:** "Aaj Katori Ka Jaadu! Teen katori ulti rakhiye. Bachche ke saamne ek ke neeche khilona chhupaiye. Phir dheere se us katori ko doosri se swap kijiye: 'Ab kahan hai?' Bachcha batayega! Aasan lage to do baar swap. Galat ho to koi baat nahi, phir se dheere. Phir bachcha jaadugar banega aur aapke saath khelega!"
-**🎧 Audio — English:** "Today: the magic bowl trick! Put three bowls upside down. While your child watches, hide a toy under one. Then slowly swap that bowl with another: 'Where is it now?' Your child points! When it's easy, do two swaps. A wrong guess? No problem, try again slowly. Then your child becomes the magician and plays with you!"
+**🎧 Audio — Hinglish:** "Aaj Katori Ka Jaadu! Teen katori ulti rakhiye. Bachche ke saamne ek ke neeche khilona chhupaiye. Phir dheere se us katori ko doosri se swap kijiye: 'Ab kahan hai?' Bachcha batayega! Aasan lage to do baar swap. Galat ho to koi baat nahi, phir se dheere. Phir bachcha jaadugar banega aur aapke saath khelega! Dhyaan rahe: Agar bachcha cheezein munh mein daalta hai, toh khilona itna bada ho ki toilet-roll ke chhed se na nikle."
+**🎧 Audio — English:** "Today: the magic bowl trick! Put three bowls upside down. While your child watches, hide a toy under one. Then slowly swap that bowl with another: 'Where is it now?' Your child points! When it's easy, do two swaps. A wrong guess? No problem, try again slowly. Then your child becomes the magician and plays with you! Safety: If your child puts things in their mouth, use a toy too big to pass through a toilet-roll opening."
 
 ---
 
@@ -295,8 +295,8 @@
 **Play it again:** on Day 14 and Day 19.
 **📘 Micro-lesson today:** ML6, Say the numbers as you move.
 
-**🎧 Audio — Hinglish:** "Aaj ka khel bahut khaas hai: Number Path! Kaagaz pe ek line mein das box banaiye, ek se das tak number likhiye. Ek sikka uchhaliye: head matlab ek, tail matlab do. Ab apna mohra aage badhaiye, aur jis box pe aaye, uska number boliye: 'chaar, paanch!' Shuru se 'ek, do' nahi, box ka number! Pehle das tak pahunchne wala jeetega. Aaj teen baar kheliye, aur is hafte phir se!"
-**🎧 Audio — English:** "Today's game is extra special: the Number Path! Draw ten boxes in a line on paper and number them one to ten. Toss a coin: heads is one, tails is two. Move your piece, saying the number of each box you land on: 'four, five!' Not 'one, two', the box numbers! First to ten wins. Play three times today, and again later this week!"
+**🎧 Audio — Hinglish:** "Aaj ka khel bahut khaas hai: Number Path! Kaagaz pe ek line mein das box banaiye, ek se das tak number likhiye. Ek sikka uchhaliye: head matlab ek, tail matlab do. Ab apna mohra aage badhaiye, aur jis box pe aaye, uska number boliye: 'chaar, paanch!' Shuru se 'ek, do' nahi, box ka number! Pehle das tak pahunchne wala jeetega. Aaj teen baar kheliye, aur is hafte phir se! Dhyaan rahe: Chhote pieces gin ke dijiye aur gin ke wapas lijiye. Sikka use karein toh khud uchhaliye aur baad mein apne paas rakhiye."
+**🎧 Audio — English:** "Today's game is extra special: the Number Path! Draw ten boxes in a line on paper and number them one to ten. Toss a coin: heads is one, tails is two. Move your piece, saying the number of each box you land on: 'four, five!' Not 'one, two', the box numbers! First to ten wins. Play three times today, and again later this week! Safety: Count small game pieces out and back in. If you use a coin, you toss it and keep it afterwards."
 
 ---
 
@@ -327,8 +327,8 @@
 **Why it works:** Stop-go games are a fun way to practise self-control: stopping your body even when it wants to keep going.
 **Bonus moment:** "Papa says" in a waiting line.
 
-**🎧 Audio — Hinglish:** "Aaj Tez-Dheere-Statue! Teen signal sikhaiye: tez taali matlab jagah pe tez daudo, dheere taali matlab slow motion, aur taali band matlab… Statue! Pehle har ek practice kijiye, phir mix kijiye. Kabhi lamba ruk ke surprise do! Phir bachcha taali bajayega aur aap kheloge, aur thoda hil ke drama zaroor kariye!"
-**🎧 Audio — English:** "Today: Fast, Slow, Statue! Teach three signals: fast claps mean run on the spot, slow claps mean slow motion, and no claps mean… Statue! Practise each one, then mix them up. Add a long surprise pause! Then let your child be the clapper while you play, and be a wobbly, dramatic statue!"
+**🎧 Audio — Hinglish:** "Aaj Tez-Dheere-Statue! Teen signal sikhaiye: tez taali matlab jagah pe tez daudo, dheere taali matlab slow motion, aur taali band matlab… Statue! Pehle har ek practice kijiye, phir mix kijiye. Kabhi lamba ruk ke surprise do! Phir bachcha taali bajayega aur aap kheloge, aur thoda hil ke drama zaroor kariye! Dhyaan rahe: Chikne farsh pe mozey nahi, aur nukeele kone se door rahiye."
+**🎧 Audio — English:** "Today: Fast, Slow, Statue! Teach three signals: fast claps mean run on the spot, slow claps mean slow motion, and no claps mean… Statue! Practise each one, then mix them up. Add a long surprise pause! Then let your child be the clapper while you play, and be a wobbly, dramatic statue! Safety: No socks on smooth floors, and keep clear of sharp corners."
 
 ---
 
@@ -363,8 +363,8 @@
 **Why it works:** Children this age love real jobs. Thanks, not rewards, keeps them wanting to help. Practising calm breathing when happy makes it easier to use in a tantrum.
 **📘 Micro-lesson today:** ML7. **Calm Corner** is now unlocked.
 
-**🎧 Audio — Hinglish:** "Aaj aapka bachcha banega Super Helper! Do-step wale kaam dijiye: 'Towel uthao aur kursi pe rakho.' Pehle bachcha mission dohraye, phir kare! Paudhon ko chhote mug se paani bhi de sakte hain. Har baar dil se shukriya: inaam nahi, shukriya. Phir Balloon Breath: pet pe haath, saans andar, pet balloon jaisa bada; saans bahar 'sssss', balloon chhota. Teen baar. Gussa aaye toh yahi karenge!"
-**🎧 Audio — English:** "Today your child is a Super Helper! Give two-step jobs: 'Pick up the towel and put it on the chair.' Your child repeats the mission, then does it! They can water plants with a small mug too. Thank them warmly each time: thanks, not prizes. Then Balloon Breath: hands on tummy, breathe in and the tummy grows like a balloon; breathe out 'sssss' and it shrinks. Three times. That's what we'll do when we feel angry!"
+**🎧 Audio — Hinglish:** "Aaj aapka bachcha banega Super Helper! Do-step wale kaam dijiye: 'Towel uthao aur kursi pe rakho.' Pehle bachcha mission dohraye, phir kare! Paudhon ko chhote mug se paani bhi de sakte hain. Har baar dil se shukriya: inaam nahi, shukriya. Phir Balloon Breath: pet pe haath, saans andar, pet balloon jaisa bada; saans bahar 'sssss', balloon chhota. Teen baar. Gussa aaye toh yahi karenge! Dhyaan rahe: Koi garam, bhaari, nukeeli ya tootne wali cheez nahi. Paani sirf chhote mug se, aur gira hua paani pochh dijiye."
+**🎧 Audio — English:** "Today your child is a Super Helper! Give two-step jobs: 'Pick up the towel and put it on the chair.' Your child repeats the mission, then does it! They can water plants with a small mug too. Thank them warmly each time: thanks, not prizes. Then Balloon Breath: hands on tummy, breathe in and the tummy grows like a balloon; breathe out 'sssss' and it shrinks. Three times. That's what we'll do when we feel angry! Safety: Nothing hot, heavy, sharp or breakable. Use water only with a small mug, and wipe up spills."
 
 ---
 
@@ -395,8 +395,8 @@
 **Why it works:** Switching from one sorting rule to another trains flexible thinking, which children use to adapt when plans change.
 **Bonus moment:** sort the laundry: Papa's, Mummy's, mine.
 
-**🎧 Audio — Hinglish:** "Aaj Rang Phir Size! Laal aur neele mozey mila dijiye: bade aur chhote. Pehla rule: rang! Laal ek basket, neela doosri. Phir sab mila ke naya rule: size! Bade yahan, chhote wahan. Dekhiye, wahi mozaa ab doosri basket mein! Aur maze ke liye silly sort: bade cheezein chhoti basket mein! Galti ho toh hasiye aur phir se."
-**🎧 Audio — English:** "Today: Colour, then Size! Mix red and blue socks, big ones and small ones. First rule: colour! Red in one basket, blue in the other. Then mix them up for a new rule: size! Big here, small there. Look, the same sock goes to a different basket now! For fun, try a silly sort: big things in the small basket! Mistakes? Laugh and try again."
+**🎧 Audio — Hinglish:** "Aaj Rang Phir Size! Laal aur neele mozey mila dijiye: bade aur chhote. Pehla rule: rang! Laal ek basket, neela doosri. Phir sab mila ke naya rule: size! Bade yahan, chhote wahan. Dekhiye, wahi mozaa ab doosri basket mein! Aur maze ke liye silly sort: bade cheezein chhoti basket mein! Galti ho toh hasiye aur phir se. Dhyaan rahe: Agar bachcha cheezein munh mein daalta hai, toh sirf badi cheezein lijiye."
+**🎧 Audio — English:** "Today: Colour, then Size! Mix red and blue socks, big ones and small ones. First rule: colour! Red in one basket, blue in the other. Then mix them up for a new rule: size! Big here, small there. Look, the same sock goes to a different basket now! For fun, try a silly sort: big things in the small basket! Mistakes? Laugh and try again. Safety: If your child puts things in their mouth, use big items only."
 
 ---
 
@@ -522,8 +522,8 @@
 **Why it works:** Following directions with words like *behind* and *between* builds spatial thinking and listening. Use these words with girls as much as boys.
 **📘 Micro-lesson today:** ML10, Use space words.
 
-**🎧 Audio — Hinglish:** "Aaj Do-Kadam Khazana! Bachcha aankhein band kare, aap khazana chhupaiye. Phir do kadam ka clue: 'Darwaze ke peeche jao, phir basket ke andar dekho!' Bachcha pehle clue dohraye, phir dhoondhe! Naye words use kijiye: peeche, andar, bagal mein, beech mein. Phir bachcha chhupayega aur aapko clue dega!"
-**🎧 Audio — English:** "Today: the Two-Step Treasure Hunt! Your child closes their eyes while you hide a treasure. Then give a two-step clue: 'Go behind the door, then look inside the basket!' Your child repeats the clue, then searches! Use new words: behind, inside, next to, between. Then your child hides it and gives you the clues!"
+**🎧 Audio — Hinglish:** "Aaj Do-Kadam Khazana! Bachcha aankhein band kare, aap khazana chhupaiye. Phir do kadam ka clue: 'Darwaze ke peeche jao, phir basket ke andar dekho!' Bachcha pehle clue dohraye, phir dhoondhe! Naye words use kijiye: peeche, andar, bagal mein, beech mein. Phir bachcha chhupayega aur aapko clue dega! Dhyaan rahe: Oonchi shelf, bhaari almaari, seedhi, balcony ya chulhe ke paas kuch mat chhupaiye."
+**🎧 Audio — English:** "Today: the Two-Step Treasure Hunt! Your child closes their eyes while you hide a treasure. Then give a two-step clue: 'Go behind the door, then look inside the basket!' Your child repeats the clue, then searches! Use new words: behind, inside, next to, between. Then your child hides it and gives you the clues! Safety: Don't hide things on high shelves, in heavy cupboards, or near stairs, balconies or the stove."
 
 ---
 
@@ -586,8 +586,8 @@
 **Why it works:** Taking turns to speak and listen is a key social skill, and children feel important when the family listens to them.
 **📘 Micro-lesson today:** ML11, Siblings: one game, two levels.
 
-**🎧 Audio — Hinglish:** "Aaj khaane pe khel: Bolne Wali Chammach! Rule: jiske haath mein chammach, sirf wahi bolega, baaki sab sunenge. Aap shuru kariye: 'Aaj mujhe sabse achha laga jab…' phir chammach aage. Har koi bolega, aur bachcha intezaar karna seekhega. Doosra sawaal: 'Agar tum janwar hote toh kaunse?' Har bolne wale ko shukriya!"
-**🎧 Audio — English:** "Today's dinner game: the Talking Spoon! Rule: only the person holding the spoon speaks. Everyone else listens. You start: 'Today my favourite part was…' then pass the spoon. Everyone takes a turn, and your child practises waiting. Second question: 'If you were an animal, which one would you be?' Thank each speaker!"
+**🎧 Audio — Hinglish:** "Aaj khaane pe khel: Bolne Wali Chammach! Rule: jiske haath mein chammach, sirf wahi bolega, baaki sab sunenge. Aap shuru kariye: 'Aaj mujhe sabse achha laga jab…' phir chammach aage. Har koi bolega, aur bachcha intezaar karna seekhega. Doosra sawaal: 'Agar tum janwar hote toh kaunse?' Har bolne wale ko shukriya! Dhyaan rahe: Chammach lekar daudna nahi, aur lakdi ya plastic ki chammach lijiye."
+**🎧 Audio — English:** "Today's dinner game: the Talking Spoon! Rule: only the person holding the spoon speaks. Everyone else listens. You start: 'Today my favourite part was…' then pass the spoon. Everyone takes a turn, and your child practises waiting. Second question: 'If you were an animal, which one would you be?' Thank each speaker! Safety: No running with the spoon, and use a wooden or plastic one."
 
 ---
 
@@ -618,8 +618,8 @@
 **Why it works:** Copying rhythms means listening, remembering and waiting your turn. That's memory and self-control, through music.
 **Optional rematch:** Number Path (Day 9). One more game makes 3+ sessions.
 
-**🎧 Audio — Hinglish:** "Aaj Meri Taal Copy Karo! Steel ki plate, dabba aur chammach le lijiye. Pehle thoda free bajaiye. Phir aap bajaiye 'thak-thak' aur bachcha copy karega! Phir teen beat: 'thak… thak-thak'. Plate aur dabba mila ke bhi! Phir bachcha taal banayega aur aap copy kariye. Aakhir mein band baaja parade! Aur haan, aaj Number Path ka ek rematch bhi ho jaaye?"
-**🎧 Audio — English:** "Today: Copy My Beat! Take steel plates, a steel box and spoons. Play freely for a minute. Then play 'tap-tap' and your child copies! Then three beats: 'tap… tap-tap'. Mix the plate and the box! Then your child makes a beat and you copy it. Finish with a band parade! And how about a Number Path rematch today?"
+**🎧 Audio — Hinglish:** "Aaj Meri Taal Copy Karo! Steel ki plate, dabba aur chammach le lijiye. Pehle thoda free bajaiye. Phir aap bajaiye 'thak-thak' aur bachcha copy karega! Phir teen beat: 'thak… thak-thak'. Plate aur dabba mila ke bhi! Phir bachcha taal banayega aur aap copy kariye. Aakhir mein band baaja parade! Aur haan, aaj Number Path ka ek rematch bhi ho jaaye? Dhyaan rahe: Kaanch aur kata hua tin nahi, shaker band hon, aur chammach chehre se door rakhiye."
+**🎧 Audio — English:** "Today: Copy My Beat! Take steel plates, a steel box and spoons. Play freely for a minute. Then play 'tap-tap' and your child copies! Then three beats: 'tap… tap-tap'. Mix the plate and the box! Then your child makes a beat and you copy it. Finish with a band parade! And how about a Number Path rematch today? Safety: No glass and no cut-open tins, sealed shakers only, and keep spoons away from faces."
 
 ---
 

@@ -34,8 +34,8 @@
 **Bonus moment:** count the stairs in 2s.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
-**🎧 Audio — Hinglish:** "Namaste! Aaj aapka bachcha banega reporter: Live Khabar! Chammach ka mic aur dabbe ka camera banaiye, asli phone nahi. Ghar ki koi khabar chuniye: khana ban raha hai, baarish, Didi ki drawing. Bachcha batayega: kaun, kya, kahan, kab! Aap anchor banke ek sawaal poochiye: 'Aage kya hoga?' Phir Dadi ka interview! Aakhir mein: 'Yeh thi aaj ki khabar, dhanyavaad!'"
-**🎧 Audio — English:** "Hello! Today your child is a news reporter! Make a spoon mic and a cardboard-box camera, not a real phone. Pick a family news story: dinner cooking, the rain, a sibling's drawing. Your child reports who, what, where and when! You're the anchor: ask one follow-up question: 'What happens next?' Then an interview with Grandma! End with: 'That's today's news, thank you!'"
+**🎧 Audio — Hinglish:** "Namaste! Aaj aapka bachcha banega reporter: Live Khabar! Chammach ka mic aur dabbe ka camera banaiye, asli phone nahi. Ghar ki koi khabar chuniye: khana ban raha hai, baarish, Didi ki drawing. Bachcha batayega: kaun, kya, kahan, kab! Aap anchor banke ek sawaal poochiye: 'Aage kya hoga?' Phir Dadi ka interview! Aakhir mein: 'Yeh thi aaj ki khabar, dhanyavaad!' Dhyaan rahe: Rasoi ki khabar chulhe se door rehkar."
+**🎧 Audio — English:** "Hello! Today your child is a news reporter! Make a spoon mic and a cardboard-box camera, not a real phone. Pick a family news story: dinner cooking, the rain, a sibling's drawing. Your child reports who, what, where and when! You're the anchor: ask one follow-up question: 'What happens next?' Then an interview with Grandma! End with: 'That's today's news, thank you!' Safety: Report from the kitchen at a safe distance from the stove."
 
 ---
 
@@ -66,8 +66,8 @@
 **Why it works:** Planning and remembering movement sequences works memory and coordination together, and helps children reach the daily activity they need.
 **Bonus moment:** a bath-time body-part quiz in English and Hindi.
 
-**🎧 Audio — Hinglish:** "Aaj Janwar Relay! Do chappal se start aur finish banaiye. Kekda ban ke jao, kangaroo ban ke wapas aao, aur ginti boliye! Agli baar apni hi ginti se jaldi? Phir bhaalu chaal aur ek pair pe flamingo! Aakhir mein bachcha chaar steps ka Janwar Dance banayega, aur aapko sikhayega! Poore parivaar ke saamne performance!"
-**🎧 Audio — English:** "Today: the Animal Relay! Use two slippers as start and finish. Go there as a crab, come back as a kangaroo, and count out loud! Can you beat your own count next time? Then a bear walk and one-leg flamingo hops! Finally, your child designs a four-move animal dance and teaches it to you! Perform it for the whole family!"
+**🎧 Audio — Hinglish:** "Aaj Janwar Relay! Do chappal se start aur finish banaiye. Kekda ban ke jao, kangaroo ban ke wapas aao, aur ginti boliye! Agli baar apni hi ginti se jaldi? Phir bhaalu chaal aur ek pair pe flamingo! Aakhir mein bachcha chaar steps ka Janwar Dance banayega, aur aapko sikhayega! Poore parivaar ke saamne performance! Dhyaan rahe: Farsh khaali rakhiye, tiles pe mozey nahi, aur bear aur crab walk dari ya carpet pe kijiye."
+**🎧 Audio — English:** "Today: the Animal Relay! Use two slippers as start and finish. Go there as a crab, come back as a kangaroo, and count out loud! Can you beat your own count next time? Then a bear walk and one-leg flamingo hops! Finally, your child designs a four-move animal dance and teaches it to you! Perform it for the whole family! Safety: Keep the floor clear, no socks on tiles, and do bear and crab walks on a dari or carpet."
 
 ---
 
@@ -99,8 +99,8 @@
 **Bonus moment:** count pressure-cooker whistles and predict how many more.
 **📘 Micro-lesson today:** ML2, Busy Parent SOS.
 
-**🎧 Audio — Hinglish:** "Aaj Jodo Aur Baanto! Das chhoti cheezein lijiye. Kahani wale sawaal: 'Paanch kele the, Papa ne do kha liye, kitne bache?' Bachcha cheezon se karke dikhayega! Phir baantna: chhe biscuit, aap, bachcha aur teddy, sabko barabar! Phir jooton ke jodon se do-do ki ginti: do, chaar, chhe! Aakhir mein bachcha aapse ek kahani wala sawaal poochega!"
-**🎧 Audio — English:** "Today: Add and Share! Take ten small things. Tell story sums: 'There were five bananas. Papa ate two. How many are left?' Your child acts it out with the objects! Then share: six biscuits between you, your child and teddy, equally! Then count shoe pairs in twos: two, four, six! Finally, your child makes up a story sum for you!"
+**🎧 Audio — Hinglish:** "Aaj Jodo Aur Baanto! Das chhoti cheezein lijiye. Kahani wale sawaal: 'Paanch kele the, Papa ne do kha liye, kitne bache?' Bachcha cheezon se karke dikhayega! Phir baantna: chhe biscuit, aap, bachcha aur teddy, sabko barabar! Phir jooton ke jodon se do-do ki ginti: do, chaar, chhe! Aakhir mein bachcha aapse ek kahani wala sawaal poochega! Dhyaan rahe: Chhoti cheezein gin ke wapas lijiye, aur khane ki cheez ho toh allergy dekh lijiye."
+**🎧 Audio — English:** "Today: Add and Share! Take ten small things. Tell story sums: 'There were five bananas. Papa ate two. How many are left?' Your child acts it out with the objects! Then share: six biscuits between you, your child and teddy, equally! Then count shoe pairs in twos: two, four, six! Finally, your child makes up a story sum for you! Safety: Count small items back, and check for allergies if using food."
 
 ---
 
@@ -164,8 +164,8 @@
 **Why it works:** Searching with clues and remembering where you've looked practises working memory and planning, and giving clues makes children think about what others know.
 **Bonus moment:** "I spy something that starts with *m*".
 
-**🎧 Audio — Hinglish:** "Aaj Garam-Thanda Khazana! Bachcha aankhein band karke tees tak gine, aap teen khazane chhupaiye. Phir clue: door ho toh 'thanda', paas ho toh 'garam', bahut paas toh 'BAHUT GARAM!' Bachcha yaad rakhe ki kahan-kahan dekh liya. Phir role badlo: bachcha chhupaye aur aapko clue de! Teesre round mein sirf jagah wale clue: 'parde ke peeche, neeche ki taraf.'"
-**🎧 Audio — English:** "Today: the Hot-Cold Treasure Hunt! Your child closes their eyes and counts to thirty while you hide three treasures. Then give clues: far away is 'cold', close is 'warm', very close is 'HOT!' Your child remembers where they've already looked. Then swap: your child hides and gives you clues! In round three, use place words only: 'behind the curtain, near the bottom.'"
+**🎧 Audio — Hinglish:** "Aaj Garam-Thanda Khazana! Bachcha aankhein band karke tees tak gine, aap teen khazane chhupaiye. Phir clue: door ho toh 'thanda', paas ho toh 'garam', bahut paas toh 'BAHUT GARAM!' Bachcha yaad rakhe ki kahan-kahan dekh liya. Phir role badlo: bachcha chhupaye aur aapko clue de! Teesre round mein sirf jagah wale clue: 'parde ke peeche, neeche ki taraf.' Dhyaan rahe: Oonchi shelf, bhaari almaari, chulhe, balcony ya seedhi ke paas kuch mat chhupaiye."
+**🎧 Audio — English:** "Today: the Hot-Cold Treasure Hunt! Your child closes their eyes and counts to thirty while you hide three treasures. Then give clues: far away is 'cold', close is 'warm', very close is 'HOT!' Your child remembers where they've already looked. Then swap: your child hides and gives you clues! In round three, use place words only: 'behind the curtain, near the bottom.' Safety: Don't hide things on high shelves, in cupboards with heavy items, or near the stove, balconies or stairs."
 
 ---
 
@@ -196,8 +196,8 @@
 **Why it works:** Planning a creation and telling a structured story about it practises thinking ahead, and builds the storytelling skills that support reading and writing.
 **Bonus moment:** set the table for everyone, counting plates and spoons.
 
-**🎧 Audio — Hinglish:** "Aaj Clay Ki Duniya! Pehle bachcha plan kare: kya banayenge? Khet, zoo, ya tyohaar ki thali? Phir paanch ya zyada cheezein banaiye: janwar, ghar, ped, khana! Plate pe sajaiye. Phir bachcha us duniya ki kahani sunaye: shuruaat, ek problem, aur ant! Kahani ka naam likhiye, aur poore parivaar ko dikhaiye!"
-**🎧 Audio — English:** "Today: Clay World! First your child plans: what will we make? A farm, a zoo, a festival plate? Then make five or more things: animals, a house, trees, food! Arrange them on a plate. Then your child tells a story about that world, with a beginning, a problem and an ending! Write down the story's title and show the family!"
+**🎧 Audio — Hinglish:** "Aaj Clay Ki Duniya! Pehle bachcha plan kare: kya banayenge? Khet, zoo, ya tyohaar ki thali? Phir paanch ya zyada cheezein banaiye: janwar, ghar, ped, khana! Plate pe sajaiye. Phir bachcha us duniya ki kahani sunaye: shuruaat, ek problem, aur ant! Kahani ka naam likhiye, aur poore parivaar ko dikhaiye! Dhyaan rahe: Kaccha aata khana nahi, namak sirf chutki bhar, gehun ki allergy dekh lijiye, aur bahar ki tehni-patti ke baad haath dhoiye."
+**🎧 Audio — English:** "Today: Clay World! First your child plans: what will we make? A farm, a zoo, a festival plate? Then make five or more things: animals, a house, trees, food! Arrange them on a plate. Then your child tells a story about that world, with a beginning, a problem and an ending! Write down the story's title and show the family! Safety: No eating raw dough, just a pinch of salt, check for wheat allergy, and wash hands after outdoor twigs and leaves."
 
 ---
 
@@ -295,8 +295,8 @@
 **Play it again:** on Day 14 and Day 19.
 **📘 Micro-lesson today:** ML6, Say the numbers as you move.
 
-**🎧 Audio — Hinglish:** "Aaj Saanp-Seedhi! Ghar mein board hai toh wahi, warna kaagaz pe ek se tees tak teen line banaiye. Seedhiyan aur saanp bachcha khud banaye! Har chaal se pehle andaza: 'Tum saat pe ho, chaar aaye, kahan pahunchoge?' Phir chalte hue har number boliye! Beech mein poochiye: 'Tees tak kitne aur?' Saanp kaate toh 'Koi baat nahi!' Aaj do game kheliye, aur bachcha apna khud ka board design kare!"
-**🎧 Audio — English:** "Today: Snakes and Ladders! Use your board if you have one, or draw one to thirty on paper in three rows. Let your child draw the snakes and ladders! Before each move, predict: 'You're on seven and rolled four. Where will you land?' Then move, saying each number! Ask: 'How many more to thirty?' Bitten by a snake? 'No problem!' Play two games today, and let your child design their own board!"
+**🎧 Audio — Hinglish:** "Aaj Saanp-Seedhi! Ghar mein board hai toh wahi, warna kaagaz pe ek se tees tak teen line banaiye. Seedhiyan aur saanp bachcha khud banaye! Har chaal se pehle andaza: 'Tum saat pe ho, chaar aaye, kahan pahunchoge?' Phir chalte hue har number boliye! Beech mein poochiye: 'Tees tak kitne aur?' Saanp kaate toh 'Koi baat nahi!' Aaj do game kheliye, aur bachcha apna khud ka board design kare! Dhyaan rahe: Pieces gin ke dijiye aur gin ke wapas lijiye."
+**🎧 Audio — English:** "Today: Snakes and Ladders! Use your board if you have one, or draw one to thirty on paper in three rows. Let your child draw the snakes and ladders! Before each move, predict: 'You're on seven and rolled four. Where will you land?' Then move, saying each number! Ask: 'How many more to thirty?' Bitten by a snake? 'No problem!' Play two games today, and let your child design their own board! Safety: Count game pieces out and back in."
 
 ---
 
@@ -327,8 +327,8 @@
 **Why it works:** Stopping, switching attention to a picture and holding a pose combines self-control with flexible thinking, the kind of practice used in research self-regulation games.
 **Bonus moment:** "Papa says" in a waiting line.
 
-**🎧 Audio — Hinglish:** "Aaj Statue Ki Tasveer! Pehle kaagaz pe stick-figure poses banaiye: haath upar, ek pair upar, aeroplane, star. Bachcha bhi banaye! Phir taali pe dance, aur rukte hi ek tasveer dikhaiye. Bachcha usi pose mein statue! Paanch tak ruko. Phir mushkil round: sirf tab ruko jab 'statue' bhi bolo aur taali bhi bajao! Phir bachcha leader banega!"
-**🎧 Audio — English:** "Today: Statue Pictures! First draw stick-figure poses on paper: arms up, one leg up, aeroplane, star. Your child can draw some too! Dance to your claps, and when you stop, hold up a picture. Your child freezes in that pose! Hold for five. Then the tricky round: freeze only when you say 'statue' AND clap! Then your child leads!"
+**🎧 Audio — Hinglish:** "Aaj Statue Ki Tasveer! Pehle kaagaz pe stick-figure poses banaiye: haath upar, ek pair upar, aeroplane, star. Bachcha bhi banaye! Phir taali pe dance, aur rukte hi ek tasveer dikhaiye. Bachcha usi pose mein statue! Paanch tak ruko. Phir mushkil round: sirf tab ruko jab 'statue' bhi bolo aur taali bhi bajao! Phir bachcha leader banega! Dhyaan rahe: Ek pair wale pose deewar ke paas, aur farsh khaali rakhiye."
+**🎧 Audio — English:** "Today: Statue Pictures! First draw stick-figure poses on paper: arms up, one leg up, aeroplane, star. Your child can draw some too! Dance to your claps, and when you stop, hold up a picture. Your child freezes in that pose! Hold for five. Then the tricky round: freeze only when you say 'statue' AND clap! Then your child leads! Safety: Do one-leg poses near a wall, and keep the floor clear."
 
 ---
 
@@ -363,8 +363,8 @@
 **Why it works:** Planning help for others builds kindness and responsibility. Talking about big feelings *after* they pass helps children learn what works for them next time.
 **📘 Micro-lesson today:** ML7. **Calm Corner** is now unlocked.
 
-**🎧 Audio — Hinglish:** "Aaj Helper Plan Aur Toofan Ke Baad! Bachcha is hafte ka apna kaam chune aur uska job card draw kare, fridge pe! Phir kisi ke liye surprise help plan karo, jaise Dadi ke liye paani, aur aaj hi karo! Phir ek puppet ki kahani: use bahut gussa aaya tha. Bachcha puppet se chaar sawaal poochega: Kya hua? Kya feel hua? Kya help kiya? Agli baar kya karoge? Phir dheere se: 'Tumhare saath kabhi aisa hua?' Bas suniye."
-**🎧 Audio — English:** "Today: the Helper Plan and After-the-Storm Talk! Your child picks their family job for the week and draws a job card for the fridge! Then plan a surprise kindness, like water for Grandma, and do it today! Then a puppet remembers getting really angry. Your child asks it four questions: What happened? How did you feel? What helped? What will you try next time? Then gently ask: 'Has that happened to you?' And just listen."
+**🎧 Audio — Hinglish:** "Aaj Helper Plan Aur Toofan Ke Baad! Bachcha is hafte ka apna kaam chune aur uska job card draw kare, fridge pe! Phir kisi ke liye surprise help plan karo, jaise Dadi ke liye paani, aur aaj hi karo! Phir ek puppet ki kahani: use bahut gussa aaya tha. Bachcha puppet se chaar sawaal poochega: Kya hua? Kya feel hua? Kya help kiya? Agli baar kya karoge? Phir dheere se: 'Tumhare saath kabhi aisa hua?' Bas suniye. Dhyaan rahe: Aise kaam jinmein garam, nukeeli, bhaari ya tootne wali cheez na ho."
+**🎧 Audio — English:** "Today: the Helper Plan and After-the-Storm Talk! Your child picks their family job for the week and draws a job card for the fridge! Then plan a surprise kindness, like water for Grandma, and do it today! Then a puppet remembers getting really angry. Your child asks it four questions: What happened? How did you feel? What helped? What will you try next time? Then gently ask: 'Has that happened to you?' And just listen. Safety: Choose jobs without hot, sharp, heavy or breakable items."
 
 ---
 
@@ -395,8 +395,8 @@
 **Why it works:** Figuring out a hidden rule and changing your mind when the evidence changes is flexible thinking, a core skill for learning.
 **Bonus moment:** sort the laundry by a secret rule.
 
-**🎧 Audio — Hinglish:** "Aaj Mera Rule Pehchano! Ghar ki bees cheezein mila dijiye aur do bowl rakhiye: Haan aur Nahi. Aap ek secret rule sochiye, jaise 'jo ludhak sakti hain'. Ek-ek cheez sahi bowl mein daaliye, bachcha rule guess karega, test bhi kar sakta hai! Sahi guess pe thinking ki taareef. Phir role badlo: bachcha secret rule banayega! Galat andaze se seekhna, yahi asli scientist ka kaam hai."
-**🎧 Audio — English:** "Today: Guess My Rule! Mix twenty household things and set out two bowls: Yes and No. Think of a secret rule, like 'things that roll'. Put each item in the right bowl; your child guesses the rule and can test ideas! Praise the thinking when they get it. Then swap: your child makes a secret rule! Learning from wrong guesses is exactly what scientists do."
+**🎧 Audio — Hinglish:** "Aaj Mera Rule Pehchano! Ghar ki bees cheezein mila dijiye aur do bowl rakhiye: Haan aur Nahi. Aap ek secret rule sochiye, jaise 'jo ludhak sakti hain'. Ek-ek cheez sahi bowl mein daaliye, bachcha rule guess karega, test bhi kar sakta hai! Sahi guess pe thinking ki taareef. Phir role badlo: bachcha secret rule banayega! Galat andaze se seekhna, yahi asli scientist ka kaam hai. Dhyaan rahe: Dher mein nukeele chaaku ya tootne wali cheez nahi, aur chhoti cheezein gin lijiye."
+**🎧 Audio — English:** "Today: Guess My Rule! Mix twenty household things and set out two bowls: Yes and No. Think of a secret rule, like 'things that roll'. Put each item in the right bowl; your child guesses the rule and can test ideas! Praise the thinking when they get it. Then swap: your child makes a secret rule! Learning from wrong guesses is exactly what scientists do. Safety: No sharp knives or breakables in the pile, and count small items."
 
 ---
 
@@ -432,8 +432,8 @@
 **Why it works:** Family mealtime conversation is full of rich words and ideas, and a phone-free table turns eating into connecting.
 **📘 Micro-lesson today:** ML8, Replacing the mealtime phone, gently.
 
-**🎧 Audio — Hinglish:** "Aaj khana sab ke liye bina phone ke, aur saath mein Sawaalon Ka Dabba! Khaane se pehle bachche ke saath chits pe sawaal likhiye: 'Agar tum janwar hote toh kaunsa?', 'Tumhari superpower kya hoti?', 'Dadi, aapka bachpan ka khel?' Khaane pe baari-baari chit nikaalo aur jawab do! Bachcha sabse ek sawaal poochega. Aakhir mein khane ko chef stars! Aaj phone ki chhutti!"
-**🎧 Audio — English:** "Today, a phone-free meal for everyone, plus the Question Jar! Before eating, write questions on chits with your child: 'If you were an animal, which one?', 'What would your superpower be?', 'Grandma, what game did you play as a child?' At the meal, take turns picking a chit and answering! Your child asks everyone a question. Finish with chef stars for the food! Phones get the day off!"
+**🎧 Audio — Hinglish:** "Aaj khana sab ke liye bina phone ke, aur saath mein Sawaalon Ka Dabba! Khaane se pehle bachche ke saath chits pe sawaal likhiye: 'Agar tum janwar hote toh kaunsa?', 'Tumhari superpower kya hoti?', 'Dadi, aapka bachpan ka khel?' Khaane pe baari-baari chit nikaalo aur jawab do! Bachcha sabse ek sawaal poochega. Aakhir mein khane ko chef stars! Aaj phone ki chhutti! Dhyaan rahe: Baith ke khaiye, munh bhar ke baat nahi, garam cheez parosna nahi, aur zabardasti kabhi mat khilaiye."
+**🎧 Audio — English:** "Today, a phone-free meal for everyone, plus the Question Jar! Before eating, write questions on chits with your child: 'If you were an animal, which one?', 'What would your superpower be?', 'Grandma, what game did you play as a child?' At the meal, take turns picking a chit and answering! Your child asks everyone a question. Finish with chef stars for the food! Phones get the day off! Safety: Sit while eating, no talking with a full mouth, nothing hot to serve, and never force-feed."
 
 ---
 
@@ -527,8 +527,8 @@
 **Why it works:** Building, testing and improving builds spatial thinking and persistence, and shows children that mistakes are how we learn.
 **📘 Micro-lesson today:** ML10, Use space words.
 
-**🎧 Audio — Hinglish:** "Aaj aapka bachcha engineer hai: Pul Banao! Do kitaabein ek haath ki doori pe rakhiye. Challenge: ek kaagaz ka pul jo khilona gaadi utha sake! Pehle plan, phir test. Seedha kaagaz jhuk jayega: 'Kyun?' Phir fold karo, roll karo, double karo, aur dobara test! Chammach ek-ek karke rakho aur gino. Har galti se seekhna, yahi engineer ka kaam hai!"
-**🎧 Audio — English:** "Today your child is an engineer: Build a Bridge! Place two books a hand-length apart. The challenge: a paper bridge that can hold a toy car! Plan first, then test. A flat sheet will sag: 'Why?' Then fold it, roll it, double it, and test again! Add spoons one at a time and count them. Learning from every failure is what engineers do!"
+**🎧 Audio — Hinglish:** "Aaj aapka bachcha engineer hai: Pul Banao! Do kitaabein ek haath ki doori pe rakhiye. Challenge: ek kaagaz ka pul jo khilona gaadi utha sake! Pehle plan, phir test. Seedha kaagaz jhuk jayega: 'Kyun?' Phir fold karo, roll karo, double karo, aur dobara test! Chammach ek-ek karke rakho aur gino. Har galti se seekhna, yahi engineer ka kaam hai! Dhyaan rahe: Wazan ke liye steel ki chammach ya katori lijiye. Sikke hon toh gin ke dijiye aur gin ke wapas lijiye, paas rehkar."
+**🎧 Audio — English:** "Today your child is an engineer: Build a Bridge! Place two books a hand-length apart. The challenge: a paper bridge that can hold a toy car! Plan first, then test. A flat sheet will sag: 'Why?' Then fold it, roll it, double it, and test again! Add spoons one at a time and count them. Learning from every failure is what engineers do! Safety: Use steel spoons or katoris as weights. If you use coins, count them out and back, and supervise."
 
 ---
 
@@ -591,8 +591,8 @@
 **Why it works:** Making and changing rules together builds fairness, negotiation and empathy, the social skills that matter for school and friendships.
 **📘 Micro-lesson today:** ML11, Siblings: one game, two levels.
 
-**🎧 Audio — Hinglish:** "Aaj Fair Rules Banao! Ek naya khel invent karo: akhbaar ki ball bucket mein. Rules bachcha banayega: kitni door se? Kitni baar? Pehle kaun? Sikka uchhaalo! Phir bada sawaal: chhote bhai ke liye kya same line fair hai? Shayad woh paas khada ho! Rules likh ke chipkao, kheliye, aur phir poochiye: 'Kya fair tha? Kya badlein?'"
-**🎧 Audio — English:** "Today: Make Fair Rules! Invent a new game: throwing a newspaper ball into a bucket. Your child makes the rules: how far away? How many throws? Who goes first? Toss a coin! Then the big question: is the same line fair for a little brother or sister? Maybe they stand closer! Write the rules down, stick them up, play, then ask: 'Was it fair? What should we change?'"
+**🎧 Audio — Hinglish:** "Aaj Fair Rules Banao! Ek naya khel invent karo: akhbaar ki ball bucket mein. Rules bachcha banayega: kitni door se? Kitni baar? Pehle kaun? Sikka uchhaalo! Phir bada sawaal: chhote bhai ke liye kya same line fair hai? Shayad woh paas khada ho! Rules likh ke chipkao, kheliye, aur phir poochiye: 'Kya fair tha? Kya badlein?' Dhyaan rahe: Sirf naram ball, jagah khaali rakhiye, aur chehre ya kaanch ke paas phenkna nahi."
+**🎧 Audio — English:** "Today: Make Fair Rules! Invent a new game: throwing a newspaper ball into a bucket. Your child makes the rules: how far away? How many throws? Who goes first? Toss a coin! Then the big question: is the same line fair for a little brother or sister? Maybe they stand closer! Write the rules down, stick them up, play, then ask: 'Was it fair? What should we change?' Safety: Use a soft ball only, keep the space clear, and no throwing near faces or glass."
 
 ---
 
@@ -623,8 +623,8 @@
 **Why it works:** Designing and repeating patterns is linked to later maths skills, and India's rangoli and kolam traditions are full of patterns and symmetry.
 **Optional rematch:** Saanp-Seedhi (Day 9), maybe on your child's own board. One more game makes 3+ sessions.
 
-**🎧 Audio — Hinglish:** "Aaj Rangoli Ka Border! Pehle koi rangoli dekhiye: kya repeat ho raha hai? Phir bachcha apna pattern unit banaye, jaise phool, patta, patta, pankhudi, aur ise ek gol ke chaaron taraf repeat kare! End pe pattern milta hai kya? Bachcha rule bole: 'Ek phool, do patte…' Beech mein aadha design aap banaiye, aadha bachcha copy kare! Aur aaj Saanp-Seedhi rematch bhi?"
-**🎧 Audio — English:** "Today: the Rangoli Border! First look at a rangoli: what repeats? Then your child designs a pattern unit, like flower, leaf, leaf, petal, and repeats it all around a circle! Does the pattern meet up at the end? Your child says the rule out loud. In the middle, you make half a design and your child copies the other half! And maybe a Snakes and Ladders rematch today?"
+**🎧 Audio — Hinglish:** "Aaj Rangoli Ka Border! Pehle koi rangoli dekhiye: kya repeat ho raha hai? Phir bachcha apna pattern unit banaye, jaise phool, patta, patta, pankhudi, aur ise ek gol ke chaaron taraf repeat kare! End pe pattern milta hai kya? Bachcha rule bole: 'Ek phool, do patte…' Beech mein aadha design aap banaiye, aadha bachcha copy kare! Aur aaj Saanp-Seedhi rematch bhi? Dhyaan rahe: Sirf natural ya non-toxic cheezein, chemical rang nahi, aur baad mein haath dhoiye."
+**🎧 Audio — English:** "Today: the Rangoli Border! First look at a rangoli: what repeats? Then your child designs a pattern unit, like flower, leaf, leaf, petal, and repeats it all around a circle! Does the pattern meet up at the end? Your child says the rule out loud. In the middle, you make half a design and your child copies the other half! And maybe a Snakes and Ladders rematch today? Safety: Use natural or non-toxic materials, no chemical colours, and wash hands afterwards."
 
 ---
 
