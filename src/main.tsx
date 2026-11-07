@@ -101,6 +101,7 @@ createRoot(root).render(
 // The service worker saves every screen when it installs (see scripts/sw-precache.ts).
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('/sw.js');
+    // With no signal this fails, and the app carries on. It tries again on the next visit.
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
   });
 }
