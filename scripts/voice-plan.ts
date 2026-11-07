@@ -63,6 +63,46 @@ export function assertWordsUnchanged(script: string, segments: Segment[]) {
   }
 }
 
+/** Words alone, in small letters, ready to compare a transcript with a script. */
+export const wordsToCompare = (text: string): string[] =>
+  spokenWords(text)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+
+/** How closely two word lists match, in order, allowing for a transcript's small slips. */
+export function wordMatch(script: string[], heard: string[]) {
+  const row = Array.from({ length: heard.length + 1 }, () => 0);
+  const table = [row, ...script.map(() => [...row])];
+  script.forEach((word, i) => {
+    heard.forEach((other, j) => {
+      const here = table[i + 1] as number[];
+      const above = table[i] as number[];
+      here[j + 1] =
+        word === other ? (above[j] as number) + 1 : Math.max(above[j + 1] as number, here[j] as number);
+    });
+  });
+  const missing: string[] = [];
+  const extra: string[] = [];
+  let i = script.length;
+  let j = heard.length;
+  while (i > 0 || j > 0) {
+    if (i > 0 && j > 0 && script[i - 1] === heard[j - 1]) {
+      i -= 1;
+      j -= 1;
+    } else if (j > 0 && (i === 0 || (table[i]?.[j - 1] ?? 0) >= (table[i - 1]?.[j] ?? 0))) {
+      extra.unshift(heard[j - 1] as string);
+      j -= 1;
+    } else {
+      missing.unshift(script[i - 1] as string);
+      i -= 1;
+    }
+  }
+  const common = table[script.length]?.[heard.length] ?? 0;
+  return { score: script.length ? common / script.length : 1, missing, extra };
+}
+
 /**
  * The sound alone. WAV files hold labelled chunks, and the voice model adds a
  * C2PA label after the sound: played as audio, that is a burst of loud noise.

@@ -30,7 +30,25 @@ function loadScript(gameId: string, language: 'hi' | 'en'): string {
   return game.audioScript[language];
 }
 
+const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+/** Waits out Google's limits instead of failing, since its free limit isn't published. */
 async function speak(key: string, text: string, style: string): Promise<Buffer> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await speakOnce(key, text, style);
+    } catch (err) {
+      const message = (err as Error).message;
+      const limited = /^(429|500|503)\b/.test(message);
+      if (!limited || attempt >= 6) throw err;
+      const wait = 30 * attempt;
+      console.log(`  Waiting ${wait} sec: ${message.slice(0, 90)}`);
+      await sleep(wait * 1000);
+    }
+  }
+}
+
+async function speakOnce(key: string, text: string, style: string): Promise<Buffer> {
   const response = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'POST',
     headers: { 'x-goog-api-key': key, 'Content-Type': 'application/json' },
@@ -64,8 +82,10 @@ async function speak(key: string, text: string, style: string): Promise<Buffer> 
 async function main() {
   const args = process.argv.slice(2);
   const redo = args.includes('--redo');
-  const names = args.filter((a) => !a.startsWith('--'));
-  if (names.length === 0) throw new Error('Name the files to make, such as P-A-02-hi');
+  const phase1 = Object.keys(DIRECTIONS).flatMap((id) => [`${id}-hi`, `${id}-en`]);
+  const named = args.filter((a) => !a.startsWith('--'));
+  const names = args.includes('--written') ? phase1 : named;
+  if (names.length === 0) throw new Error('Name the files to make, such as P-A-02-hi, or use --written');
 
   // Check every file before spending anything on the first.
   const jobs = names.map((name) => {

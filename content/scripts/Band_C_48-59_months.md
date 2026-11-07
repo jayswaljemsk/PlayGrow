@@ -66,7 +66,7 @@
 **Why it works:** Remembering a chain of moves practises working memory while getting the heart pumping. Children need lots of active play every day.
 **Bonus moment:** body-part quiz at bath time.
 
-**🎧 Audio — Hinglish:** "Aaj Janwar Ki Chain! Pehle warm-up: medhak jump, kekda chaal, bhaalu chaal, aur ek pair pe flamingo! Phir teen janwar ki chain boliye: 'Medhak, kekda, bhaalu!' Isi order mein kamre ke us paar. Wapas aate hue bachcha chain yaad karke lead karega! Phir chaar janwar. Aakhir mein bachcha ek naya janwar banayega, aur sab try karenge! Dhyaan rahe: Farsh khaali rakhiye, tiles pe mozey nahi, aur crab aur bear walk dari ya carpet pe kijiye."
+**🎧 Audio — Hinglish:** "Aaj Janwar Ki Chain! Pehle warm-up: medhak jump, kekda chaal, bhaalu chaal, aur ek pair pe flamingo! Phir teen janwar ki chain boliye: 'Medhak, kekda, bhaalu!' Isi order mein kamre ke us paar. Wapas aate hue bachcha chain yaad karke lead karega! Phir chaar janwar. Aakhir mein bachcha ek naya janwar banayega, aur sab try karenge! Dhyaan rahe: Farsh khaali rakhiye, tiles pe mozey nahi, aur kekda aur bhaalu chaal dari ya carpet pe kijiye."
 **🎧 Audio — English:** "Today: the Animal Chain! Warm up with frog jumps, crab walks, bear walks and a one-leg flamingo! Then call a chain of three: 'Frog, crab, bear!' Cross the room in that order. On the way back, your child remembers the chain and leads! Then try four animals. Finally, your child invents a brand-new animal move, and everyone tries it! Safety: Keep the floor clear, no socks on tiles, and do crab and bear walks on a dari or carpet."
 
 ---
@@ -196,7 +196,7 @@
 **Why it works:** Shaping letters and counting corners builds the hand control and shape knowledge children use when they start to write.
 **Bonus moment:** set the plates and spoons for dinner, counting each.
 
-**🎧 Audio — Hinglish:** "Aaj Clay Se Naam Aur Shape! Aate ka clay lijiye, haldi milake rang bhi kar sakte hain. Lambe saanp banaiye, phir bachche ke naam ka pehla akshar! Kaagaz pe bada likh dijiye, copy karne ke liye. Phir gola, tribhuj, chaukor: kitne kone? Gino! Phir ek fruit basket: teen kele, do seb. Aakhir mein bachcha apni best cheez plate pe sajayega! Dhyaan rahe: Kaccha aata khana nahi, namak sirf chutki bhar, aur gehun ki allergy dekh lijiye."
+**🎧 Audio — Hinglish:** "Aaj Clay Se Naam Aur Shape! Aate ka clay lijiye, haldi milake rang bhi kar sakte hain. Lambe saanp banaiye, phir bachche ke naam ka pehla akshar! Kaagaz pe bada likh dijiye, copy karne ke liye. Phir gola, tribhuj, chaukor: kitne kone? Gino! Phir ek fruit basket: teen kele, do seb. Aakhir mein bachcha apni best cheez plate pe sajayega! Dhyaan rahe: Kachcha aata khaana nahi, namak sirf chutki bhar, aur gehun ki allergy dekh lijiye."
 **🎧 Audio — English:** "Today: Clay Names and Shapes! Take some atta clay. Add turmeric for colour if you like. Roll long snakes and shape the first letter of your child's name; write it big on paper to copy. Then a circle, a triangle, a square: how many corners? Count them! Then make a fruit basket: three bananas, two apples. Your child displays their best creation on a plate! Safety: No eating raw dough, just a pinch of salt, and check for wheat allergy."
 
 ---
@@ -364,7 +364,7 @@
 **Why it works:** Real family jobs build competence and kindness. Having words and a plan for big feelings makes calming down easier.
 **📘 Micro-lesson today:** ML7. **Calm Corner** is now unlocked. Stick your thermometer on the fridge!
 
-**🎧 Audio — Hinglish:** "Aaj Ghar Ke Kaam aur Feelings Thermometer! Pehle bachcha table lagaye: kitne log khayenge? Utni chammach! Phir mozon ke jode milaye. Is hafte ka ek apna kaam chune! Phir kaagaz pe thermometer banaiye: hara matlab shaant, peela matlab pareshaan, laal matlab bahut gussa. 'Abhi tum kis rang pe ho?' Phir teen shaant hone ke tareeke chuniye aur draw kariye: balloon saans, takiya dabao, paanch tak gino. Fridge pe chipka dijiye! Dhyaan rahe: Kaanch, nukeeli ya garam cheez nahi, aur pet ka kaam bade ke saath."
+**🎧 Audio — Hinglish:** "Aaj Ghar Ke Kaam aur Feelings Thermometer! Pehle bachcha table lagaye: kitne log khayenge? Utni chammach! Phir mozon ke jode milaye. Is hafte ka ek apna kaam chune! Phir kaagaz pe thermometer banaiye: hara matlab shaant, peela matlab pareshaan, laal matlab bahut gussa. 'Abhi tum kis rang pe ho?' Phir teen shaant hone ke tareeke chuniye aur draw kariye: balloon saans, takiya dabao, paanch tak gino. Fridge pe chipka dijiye! Dhyaan rahe: Kaanch, nukeeli ya garam cheez nahi, aur paaltu janwar ka kaam bade ke saath hi."
 **🎧 Audio — English:** "Today: Family Jobs and the Feelings Thermometer! First your child sets the table: how many people are eating? That many spoons! Then match sock pairs. Let them pick one job of their own for this week! Then draw a thermometer: green is calm, yellow is upset, red is very angry. 'What colour are you now?' Choose three calm-down tools and draw them: balloon breath, squeeze a pillow, count to five. Stick it on the fridge! Safety: No glass, sharp or hot items, and pet care with an adult present."
 
 ---
@@ -523,7 +523,7 @@
 **Why it works:** Copying designs from memory builds spatial thinking and the eye–hand skills linked to school readiness. Use lots of space words!
 **📘 Micro-lesson today:** ML10, Use space words.
 
-**🎧 Audio — Hinglish:** "Aaj Dekho, Yaad Karo, Banao! Steel ke glass, katori, dabbe lijiye. Aap chaar cheezon ka ek design banaiye. Bachcha das second dhyaan se dekhe, gin ke! Phir dupatte se dhak dijiye, aur bachcha yaad se wahi design banaye. Phir saath mein milaiye: kya same, kya alag? Upar, neeche, bagal mein: yeh words zaroor boliye. Phir bachcha design banayega aur aapki yaaddasht check karega! Dhyaan rahe: Kaanch nahi, sirf steel, aur neeche hi rakhiye."
+**🎧 Audio — Hinglish:** "Aaj Dekho, Yaad Karo, Banao! Steel ke glass, katori, dabbe lijiye. Aap chaar cheezon ka ek design banaiye. Bachcha das second dhyaan se dekhe, gin ke! Phir dupatte se dhak dijiye, aur bachcha yaad se wahi design banaye. Phir saath mein milaiye: kya same, kya alag? Upar, neeche, bagal mein: yeh words zaroor boliye. Phir bachcha design banayega aur aapki yaaddasht check karega! Dhyaan rahe: Kaanch nahi, sirf steel, aur zyada ooncha mat banaiye."
 **🎧 Audio — English:** "Today: Look, Remember, Build! Take steel glasses, bowls and boxes. Build a design with four pieces. Your child studies it for ten seconds, counting! Cover it with a dupatta, and your child builds the same design from memory. Then compare together: what's the same, what's different? Use the words on top, under and next to. Then your child builds one and tests your memory! Safety: No glass, steel only, and stack low."
 
 ---

@@ -34,7 +34,7 @@
 **Bonus moment:** count the stairs in 2s.
 **📘 Micro-lesson today:** ML1, The 5 Play Rules.
 
-**🎧 Audio — Hinglish:** "Namaste! Aaj aapka bachcha banega reporter: Live Khabar! Chammach ka mic aur dabbe ka camera banaiye, asli phone nahi. Ghar ki koi khabar chuniye: khana ban raha hai, baarish, Didi ki drawing. Bachcha batayega: kaun, kya, kahan, kab! Aap anchor banke ek sawaal poochiye: 'Aage kya hoga?' Phir Dadi ka interview! Aakhir mein: 'Yeh thi aaj ki khabar, dhanyavaad!' Dhyaan rahe: Rasoi ki khabar chulhe se door rehkar."
+**🎧 Audio — Hinglish:** "Namaste! Aaj aapka bachcha banega reporter: Live Khabar! Chammach ka mic aur dabbe ka camera banaiye, asli phone nahi. Ghar ki koi khabar chuniye: khana ban raha hai, baarish, Didi ki drawing. Bachcha batayega: kaun, kya, kahan, kab! Aap anchor banke ek sawaal poochiye: 'Aage kya hoga?' Phir Dadi ka interview! Aakhir mein: 'Yeh thi aaj ki khabar, dhanyavaad!' Dhyaan rahe: Rasoi ki khabar chulhe se door rehkar hi dijiye."
 **🎧 Audio — English:** "Hello! Today your child is a news reporter! Make a spoon mic and a cardboard-box camera, not a real phone. Pick a family news story: dinner cooking, the rain, a sibling's drawing. Your child reports who, what, where and when! You're the anchor: ask one follow-up question: 'What happens next?' Then an interview with Grandma! End with: 'That's today's news, thank you!' Safety: Report from the kitchen at a safe distance from the stove."
 
 ---
@@ -66,7 +66,7 @@
 **Why it works:** Planning and remembering movement sequences works memory and coordination together, and helps children reach the daily activity they need.
 **Bonus moment:** a bath-time body-part quiz in English and Hindi.
 
-**🎧 Audio — Hinglish:** "Aaj Janwar Relay! Do chappal se start aur finish banaiye. Kekda ban ke jao, kangaroo ban ke wapas aao, aur ginti boliye! Agli baar apni hi ginti se jaldi? Phir bhaalu chaal aur ek pair pe flamingo! Aakhir mein bachcha chaar steps ka Janwar Dance banayega, aur aapko sikhayega! Poore parivaar ke saamne performance! Dhyaan rahe: Farsh khaali rakhiye, tiles pe mozey nahi, aur bear aur crab walk dari ya carpet pe kijiye."
+**🎧 Audio — Hinglish:** "Aaj Janwar Relay! Do chappal se start aur finish banaiye. Kekda ban ke jao, kangaroo ban ke wapas aao, aur ginti boliye! Agli baar apni hi ginti se jaldi? Phir bhaalu chaal aur ek pair pe flamingo! Aakhir mein bachcha chaar steps ka Janwar Dance banayega, aur aapko sikhayega! Poore parivaar ke saamne performance! Dhyaan rahe: Farsh khaali rakhiye, tiles pe mozey nahi, aur bhaalu aur kekda chaal dari ya carpet pe kijiye."
 **🎧 Audio — English:** "Today: the Animal Relay! Use two slippers as start and finish. Go there as a crab, come back as a kangaroo, and count out loud! Can you beat your own count next time? Then a bear walk and one-leg flamingo hops! Finally, your child designs a four-move animal dance and teaches it to you! Perform it for the whole family! Safety: Keep the floor clear, no socks on tiles, and do bear and crab walks on a dari or carpet."
 
 ---
@@ -196,7 +196,7 @@
 **Why it works:** Planning a creation and telling a structured story about it practises thinking ahead, and builds the storytelling skills that support reading and writing.
 **Bonus moment:** set the table for everyone, counting plates and spoons.
 
-**🎧 Audio — Hinglish:** "Aaj Clay Ki Duniya! Pehle bachcha plan kare: kya banayenge? Khet, zoo, ya tyohaar ki thali? Phir paanch ya zyada cheezein banaiye: janwar, ghar, ped, khana! Plate pe sajaiye. Phir bachcha us duniya ki kahani sunaye: shuruaat, ek problem, aur ant! Kahani ka naam likhiye, aur poore parivaar ko dikhaiye! Dhyaan rahe: Kaccha aata khana nahi, namak sirf chutki bhar, gehun ki allergy dekh lijiye, aur bahar ki tehni-patti ke baad haath dhoiye."
+**🎧 Audio — Hinglish:** "Aaj Clay Ki Duniya! Pehle bachcha plan kare: kya banayenge? Khet, zoo, ya tyohaar ki thali? Phir paanch ya zyada cheezein banaiye: janwar, ghar, ped, khana! Plate pe sajaiye. Phir bachcha us duniya ki kahani sunaye: shuruaat, ek problem, aur ant! Kahani ka naam likhiye, aur poore parivaar ko dikhaiye! Dhyaan rahe: Kachcha aata khaana nahi, namak sirf chutki bhar, gehun ki allergy dekh lijiye, aur bahar ki tehni-patti ke baad haath dhoiye."
 **🎧 Audio — English:** "Today: Clay World! First your child plans: what will we make? A farm, a zoo, a festival plate? Then make five or more things: animals, a house, trees, food! Arrange them on a plate. Then your child tells a story about that world, with a beginning, a problem and an ending! Write down the story's title and show the family! Safety: No eating raw dough, just a pinch of salt, check for wheat allergy, and wash hands after outdoor twigs and leaves."
 
 ---
@@ -527,7 +527,7 @@
 **Why it works:** Building, testing and improving builds spatial thinking and persistence, and shows children that mistakes are how we learn.
 **📘 Micro-lesson today:** ML10, Use space words.
 
-**🎧 Audio — Hinglish:** "Aaj aapka bachcha engineer hai: Pul Banao! Do kitaabein ek haath ki doori pe rakhiye. Challenge: ek kaagaz ka pul jo khilona gaadi utha sake! Pehle plan, phir test. Seedha kaagaz jhuk jayega: 'Kyun?' Phir fold karo, roll karo, double karo, aur dobara test! Chammach ek-ek karke rakho aur gino. Har galti se seekhna, yahi engineer ka kaam hai! Dhyaan rahe: Wazan ke liye steel ki chammach ya katori lijiye. Sikke hon toh gin ke dijiye aur gin ke wapas lijiye, paas rehkar."
+**🎧 Audio — Hinglish:** "Aaj aapka bachcha engineer hai: Pul Banao! Do kitaabein ek haath ki doori pe rakhiye. Challenge: ek kaagaz ka pul jo khilona gaadi utha sake! Pehle plan, phir test. Seedha kaagaz jhuk jayega: 'Kyun?' Phir fold karo, roll karo, double karo, aur dobara test! Chammach ek-ek karke rakho aur gino. Har galti se seekhna, yahi engineer ka kaam hai! Dhyaan rahe: Wazan ke liye steel ki chammach ya katori lijiye. Sikke hon toh gin ke dijiye, gin ke wapas lijiye, aur paas rahiye."
 **🎧 Audio — English:** "Today your child is an engineer: Build a Bridge! Place two books a hand-length apart. The challenge: a paper bridge that can hold a toy car! Plan first, then test. A flat sheet will sag: 'Why?' Then fold it, roll it, double it, and test again! Add spoons one at a time and count them. Learning from every failure is what engineers do! Safety: Use steel spoons or katoris as weights. If you use coins, count them out and back, and supervise."
 
 ---

@@ -10,6 +10,8 @@ import {
   SAFETY_DIRECTION,
   soundOf,
   spokenWords,
+  wordMatch,
+  wordsToCompare,
 } from './voice-plan';
 
 const SCRIPT = 'Aaj khel hai! Bachcha dhoondhega. Dhyaan rahe: balcony ke paas nahi. Chaliye shuru!';
@@ -59,6 +61,20 @@ describe('assertWordsUnchanged', () => {
 
   it('removes cues when reading what’s spoken', () => {
     expect(spokenWords('Wah! <short pause>   Chaliye')).toBe('Wah! Chaliye');
+  });
+});
+
+describe('wordMatch', () => {
+  it('scores a perfect transcript, ignoring capitals and punctuation', () => {
+    const script = wordsToCompare('Aaj khel hai! <short pause> Chaliye.');
+    expect(wordMatch(script, wordsToCompare('aaj khel hai, chaliye')).score).toBe(1);
+  });
+
+  it('names words that were left out or added', () => {
+    const result = wordMatch(['one', 'two', 'three', 'four'], ['one', 'three', 'four', 'five']);
+    expect(result.score).toBe(0.75);
+    expect(result.missing).toEqual(['two']);
+    expect(result.extra).toEqual(['five']);
   });
 });
 
