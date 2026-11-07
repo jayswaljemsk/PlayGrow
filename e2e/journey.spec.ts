@@ -208,6 +208,25 @@ test.describe('family settings', () => {
     await expect(research).not.toBeChecked();
   });
 
+  test('parents can reach support and report a safety concern', async ({ page }) => {
+    await setUpFamily(page);
+    await page.goto('/family');
+    await expect(page.getByRole('link', { name: /Message us on WhatsApp/ })).toHaveAttribute(
+      'href',
+      /^https:\/\/wa\.me\/910000000000\?text=/,
+    );
+    await expect(page.getByRole('link', { name: /Email us/ })).toHaveAttribute(
+      'href',
+      /^mailto:support@example\.test\?subject=/,
+    );
+    await expect(page.getByRole('link', { name: /Report a safety concern/ })).toHaveAttribute(
+      'href',
+      /safety%20concern/,
+    );
+    await page.goto('/privacy');
+    await expect(page.getByRole('link', { name: 'support@example.test' })).toBeVisible();
+  });
+
   test('deleting the account removes the family from this device', async ({ page }) => {
     await setUpFamily(page);
     await page.goto('/family');

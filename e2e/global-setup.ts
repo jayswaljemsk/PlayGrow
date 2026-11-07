@@ -8,6 +8,11 @@ import { execSync } from 'node:child_process';
 export default function globalSetup() {
   execSync('npx vite build --mode e2e --outDir dist-e2e', {
     stdio: 'pipe',
-    env: { ...process.env, VITE_DEMO_MODE: 'true' },
+    env: {
+      ...process.env,
+      VITE_DEMO_MODE: 'true',
+      VITE_SUPPORT_WHATSAPP: '910000000000',
+      VITE_SUPPORT_EMAIL: 'support@example.test',
+    },
   });
 }

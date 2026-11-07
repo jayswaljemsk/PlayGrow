@@ -75,7 +75,7 @@ const TEXT = {
         'is optional, and you can switch it on or off in the Family tab. Reports show only combined results, never your family.',
       ],
     ],
-    contact: 'Questions or a complaint? Message us on WhatsApp:',
+    contact: 'Questions or a complaint? Reach us:',
   },
   hi: {
     title: 'प्राइवेसी नोटिस',
@@ -129,7 +129,7 @@ const TEXT = {
         'यह आपकी मर्ज़ी है, और इसे Family टैब में कभी भी चालू या बंद कर सकते हैं। रिपोर्ट में सिर्फ़ मिले-जुले नतीजे होते हैं, आपके परिवार का नाम कभी नहीं।',
       ],
     ],
-    contact: 'कोई सवाल या शिकायत? हमें WhatsApp पर लिखें:',
+    contact: 'कोई सवाल या शिकायत? हमसे संपर्क करें:',
   },
 } as const;
 
@@ -225,17 +225,25 @@ export function Privacy() {
               </li>
             ))}
           </ul>
-          {config.supportWhatsApp ? (
+          {config.supportWhatsApp || config.supportEmail ? (
             <p className="pt-2">
               {t.contact}{' '}
-              <a
-                href={`https://wa.me/${config.supportWhatsApp}`}
-                target="_blank"
-                rel="noreferrer"
-                className="font-semibold text-neel underline"
-              >
-                +{config.supportWhatsApp}
-              </a>
+              {config.supportWhatsApp ? (
+                <a
+                  href={`https://wa.me/${config.supportWhatsApp}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-semibold text-neel underline"
+                >
+                  WhatsApp +{config.supportWhatsApp}
+                </a>
+              ) : null}
+              {config.supportWhatsApp && config.supportEmail ? ' · ' : null}
+              {config.supportEmail ? (
+                <a href={`mailto:${config.supportEmail}`} className="font-semibold text-neel underline">
+                  {config.supportEmail}
+                </a>
+              ) : null}
             </p>
           ) : null}
         </section>

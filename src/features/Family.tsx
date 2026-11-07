@@ -4,6 +4,7 @@ import {
   ClipboardList,
   Download,
   LogOut,
+  Mail,
   MessageCircle,
   Monitor,
   Moon,
@@ -489,43 +490,59 @@ function PrivacyRows() {
 /** Support and the incident path required by the pilot plan (Doc 08 §11). */
 function HelpRows() {
   const number = config.supportWhatsApp;
+  const email = config.supportEmail;
   const wa = (text: string) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  const mail = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+  const safetyHref = number
+    ? wa('Hi PlayGrow, I want to report a safety concern with a game: ')
+    : email
+      ? mail('Safety concern with a game')
+      : null;
   return (
     <SettingsSection title="Help & safety">
       <Card className="divide-y divide-line/70 overflow-hidden">
         {number ? (
-          <>
-            <a
-              href={wa('Hi PlayGrow, I need some help: ')}
-              target="_blank"
-              rel="noreferrer"
-              className={rowClass}
-            >
-              <RowIcon>
-                <MessageCircle className="size-4" />
-              </RowIcon>
-              <RowText
-                title="Message us on WhatsApp"
-                description="A real person replies, usually within a day."
-              />
-              <ChevronRight className="size-4 shrink-0 text-ink-3" />
-            </a>
-            <a
-              href={wa('Hi PlayGrow, I want to report a safety concern with a game: ')}
-              target="_blank"
-              rel="noreferrer"
-              className={rowClass}
-            >
-              <RowIcon tone="ink">
-                <ShieldAlert className="size-4" />
-              </RowIcon>
-              <RowText
-                title="Report a safety concern"
-                description="If anything in a game felt unsafe, tell us right away."
-              />
-              <ChevronRight className="size-4 shrink-0 text-ink-3" />
-            </a>
-          </>
+          <a
+            href={wa('Hi PlayGrow, I need some help: ')}
+            target="_blank"
+            rel="noreferrer"
+            className={rowClass}
+          >
+            <RowIcon>
+              <MessageCircle className="size-4" />
+            </RowIcon>
+            <RowText
+              title="Message us on WhatsApp"
+              description="A real person replies, usually within a day."
+            />
+            <ChevronRight className="size-4 shrink-0 text-ink-3" />
+          </a>
+        ) : null}
+        {email ? (
+          <a href={mail('PlayGrow help')} className={rowClass}>
+            <RowIcon>
+              <Mail className="size-4" />
+            </RowIcon>
+            <RowText title="Email us" description={email} />
+            <ChevronRight className="size-4 shrink-0 text-ink-3" />
+          </a>
+        ) : null}
+        {safetyHref ? (
+          <a
+            href={safetyHref}
+            target={number ? '_blank' : undefined}
+            rel={number ? 'noreferrer' : undefined}
+            className={rowClass}
+          >
+            <RowIcon tone="ink">
+              <ShieldAlert className="size-4" />
+            </RowIcon>
+            <RowText
+              title="Report a safety concern"
+              description="If anything in a game felt unsafe, tell us right away."
+            />
+            <ChevronRight className="size-4 shrink-0 text-ink-3" />
+          </a>
         ) : null}
         <a href="tel:14416" className={rowClass}>
           <RowIcon tone="leaf">

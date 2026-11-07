@@ -40,7 +40,9 @@ With no expert review, the safety net is the incident process below, so the **su
 - [ ] **Audio recorded** for all scripts in Hindi and English. The app shows the written script until then.
 - [ ] Consent form, screener and interview guide finalised
 - [ ] **Incident owner named** (see below)
-- [ ] **Real email sending connected. This blocks launch.** Supabase's built-in email only delivers to the project's own team, at 2 messages an hour. Until custom SMTP is connected, parents can't confirm a sign-up or reset a password, and the branded templates in `supabase/email-templates/` can't be applied. See "Connecting email" in [SETUP.md](SETUP.md).
+- [x] Real email sending connected through Gmail, with the branded templates applied (7 Nov). Limits: Gmail allows 500 emails a day, and Supabase is set to 30 an hour. Supabase warns that Gmail isn't built for app email, so some messages could land in spam. Moving to a sender on your own domain fixes that later.
+- [ ] A real sign-up email and a real password-reset email tested end to end
+- [x] Support contacts in the app: WhatsApp and email
 - [ ] Privacy notice reviewed by a lawyer; Hindi version checked by a native reviewer
 - [ ] Decision memo template ready
 
