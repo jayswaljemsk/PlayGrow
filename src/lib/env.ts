@@ -6,6 +6,8 @@ export const config = {
   supabaseUrl,
   supabaseKey: (env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)?.trim() ?? '',
   demoMode: env.VITE_DEMO_MODE === 'true',
+  /** Stays off until Google is set up in Supabase, because the button would lead to an error page. */
+  googleSignIn: env.VITE_GOOGLE_SIGNIN === 'true',
   /** WhatsApp support number with country code, digits only (e.g. 9198XXXXXXXX). Empty hides the links. */
   supportWhatsApp: ((env.VITE_SUPPORT_WHATSAPP as string | undefined) ?? '').replace(/\D/g, ''),
   /** Support email address. Empty hides the links. */

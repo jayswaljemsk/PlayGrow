@@ -64,7 +64,7 @@ const TEXT = {
     ],
     storedTitle: 'Where it’s stored',
     stored:
-      'Your account and play data are stored with our database provider (Supabase), encrypted in transit and at rest. The app is served by Cloudflare. Each family’s data is protected so no other family can ever see it. A copy of your family’s data is also kept on your own phone so the app works offline; signing out removes it.',
+      'Your account and play data are stored with our database provider (Supabase), encrypted in transit and at rest. The app is served by Cloudflare. If you choose Continue with Google, Google shares your name, email and profile picture link with us; we never see your Google password, contacts or anything else in your Google account. Each family’s data is protected so no other family can ever see it. A copy of your family’s data is also kept on your own phone so the app works offline; signing out removes it.',
     choicesTitle: 'Your choices',
     choices: [
       ['Download', 'everything from Family → Privacy & your data.'],
@@ -118,7 +118,7 @@ const TEXT = {
     ],
     storedTitle: 'जानकारी कहाँ रहती है',
     stored:
-      'आपका अकाउंट और खेल की जानकारी हमारे डेटाबेस प्रदाता (Supabase) के पास एन्क्रिप्टेड रहती है। ऐप Cloudflare से चलता है। हर परिवार की जानकारी सुरक्षित है, कोई दूसरा परिवार इसे नहीं देख सकता। ऐप बिना इंटरनेट भी चले, इसलिए आपके परिवार की जानकारी की एक कॉपी आपके फ़ोन पर भी रहती है; साइन आउट करने पर वह हट जाती है।',
+      'आपका अकाउंट और खेल की जानकारी हमारे डेटाबेस प्रदाता (Supabase) के पास एन्क्रिप्टेड रहती है। ऐप Cloudflare से चलता है। अगर आप Continue with Google चुनते हैं, तो Google हमें आपका नाम, ईमेल और प्रोफ़ाइल फ़ोटो का लिंक देता है; आपका Google पासवर्ड, कॉन्टैक्ट या Google अकाउंट की कोई और जानकारी हम कभी नहीं देखते। हर परिवार की जानकारी सुरक्षित है, कोई दूसरा परिवार इसे नहीं देख सकता। ऐप बिना इंटरनेट भी चले, इसलिए आपके परिवार की जानकारी की एक कॉपी आपके फ़ोन पर भी रहती है; साइन आउट करने पर वह हट जाती है।',
     choicesTitle: 'आपके विकल्प',
     choices: [
       ['डाउनलोड करें:', 'सारी जानकारी Family → Privacy & your data से।'],

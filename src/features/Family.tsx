@@ -121,7 +121,7 @@ export function Family() {
       {editing ? <RenameSheet child={editing} onClose={() => setEditing(null)} /> : null}
       <RemoveSheet child={removing} onClose={() => setRemoving(null)} />
       <DeleteSheet open={deleting} onClose={() => setDeleting(false)} />
-      {changingPassword ? <ChangePasswordSheet onClose={() => setChangingPassword(false)} /> : null}
+      {changingPassword ? <PasswordSheet onClose={() => setChangingPassword(false)} /> : null}
     </div>
   );
 }
@@ -582,14 +582,21 @@ function HelpRows() {
 }
 
 function AccountRows({ onChangePassword }: { onChangePassword: () => void }) {
-  const { store, leaveAccount } = useFamily();
+  const { store, leaveAccount, account } = useFamily();
   return (
     <Card className="divide-y divide-line/70 overflow-hidden">
       <button type="button" onClick={onChangePassword} className={rowClass}>
         <RowIcon tone="ink">
           <KeyRound className="size-4" />
         </RowIcon>
-        <RowText title="Change password" description="Choose a new password for this account." />
+        {account?.googleOnly ? (
+          <RowText
+            title="Add a password"
+            description="You sign in with Google. A password lets you sign in with email too."
+          />
+        ) : (
+          <RowText title="Change password" description="Choose a new password for this account." />
+        )}
         <ChevronRight className="size-4 shrink-0 text-ink-3" />
       </button>
       <button type="button" onClick={() => leaveAccount(() => store.signOut())} className={rowClass}>
@@ -604,6 +611,56 @@ function AccountRows({ onChangePassword }: { onChangePassword: () => void }) {
 }
 
 /* ------------------------------------------------------------ sheets */
+
+function PasswordSheet({ onClose }: { onClose: () => void }) {
+  const { account } = useFamily();
+  return account?.googleOnly ? (
+    <AddPasswordSheet onClose={onClose} />
+  ) : (
+    <ChangePasswordSheet onClose={onClose} />
+  );
+}
+
+/** A Google account has no current password to confirm, so the email link proves who it is. */
+function AddPasswordSheet({ onClose }: { onClose: () => void }) {
+  const { store, account } = useFamily();
+  const email = account?.email ?? '';
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function send() {
+    setBusy(true);
+    setError(null);
+    try {
+      await store.sendPasswordReset(email);
+      setSent(true);
+    } catch (err) {
+      setError(err instanceof UserFacingError ? err.message : 'Could not send the email. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Sheet open onClose={onClose} title="Add a password">
+      <div className="space-y-4">
+        <p className="text-[15px] leading-relaxed text-ink-2">
+          You sign in with Google, so you don’t need a password. If you’d like one as well, we’ll email a link
+          to <span className="font-semibold break-all">{email}</span> to set it.
+        </p>
+        {error ? <Notice tone="warn">{error}</Notice> : null}
+        {sent ? (
+          <Notice tone="ok">The link is on its way. Please check spam too.</Notice>
+        ) : (
+          <Button size="lg" busy={busy} onClick={send}>
+            Email me a link
+          </Button>
+        )}
+      </div>
+    </Sheet>
+  );
+}
 
 function ChangePasswordSheet({ onClose }: { onClose: () => void }) {
   const { store, account } = useFamily();

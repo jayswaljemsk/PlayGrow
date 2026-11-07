@@ -14,7 +14,15 @@ import {
   test,
 } from './helpers';
 
-const SIGNED_OUT = ['/', '/auth', '/auth?mode=signup', '/auth?link=expired', '/privacy'];
+const SIGNED_OUT = [
+  '/',
+  '/auth',
+  '/auth?mode=signup',
+  '/auth?link=expired',
+  '/auth?google=cancelled',
+  '/auth?google=failed',
+  '/privacy',
+];
 const SIGNED_IN = ['/today', '/journey', '/moments', '/family'];
 
 const settled = (page: Page) =>

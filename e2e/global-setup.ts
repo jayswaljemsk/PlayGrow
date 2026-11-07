@@ -11,6 +11,7 @@ export default function globalSetup() {
     env: {
       ...process.env,
       VITE_DEMO_MODE: 'true',
+      VITE_GOOGLE_SIGNIN: 'true',
       VITE_SUPPORT_WHATSAPP: '910000000000',
       VITE_SUPPORT_EMAIL: 'support@example.test',
     },

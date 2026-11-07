@@ -2,6 +2,7 @@
 // Mirrors the database rules so the app behaves the same as in production.
 // Passwords are not checked or stored: demo data never leaves this browser.
 import { journeyState } from '../domain/journey';
+import { ACCOUNT_EXISTS, WRONG_LOGIN } from './friendlyError';
 import {
   type Account,
   type Child,
@@ -28,6 +29,7 @@ interface DemoDb {
 }
 
 const KEY = 'playgrow-demo-v1';
+const DEMO_GOOGLE_EMAIL = 'meera@gmail.example';
 
 function load(): DemoDb {
   try {
@@ -62,6 +64,17 @@ export function createDemoStore(): Store {
   };
   const commit = () => save(db);
   const delay = () => new Promise((r) => setTimeout(r, 120));
+  const addFamily = (email: string, displayName: string, googleOnly: boolean) => {
+    const id = crypto.randomUUID();
+    db.families[email] = {
+      account: { id, email, googleOnly },
+      profile: { id, displayName: displayName.trim() || 'Parent', language: 'hi', reminderTime: '18:30' },
+      consents: [],
+      children: [],
+      plays: [],
+      skips: [],
+    };
+  };
   /** Lets browser tests see how a screen copes when a save fails, as it can with no signal. */
   const failIfAsked = () => {
     if (sessionStorage.getItem('playgrow-demo-fail')) {
@@ -81,26 +94,26 @@ export function createDemoStore(): Store {
     async signUp({ email, displayName }) {
       await delay();
       const key = email.trim().toLowerCase();
-      if (db.families[key])
-        throw new UserFacingError('An account with this email already exists. Please sign in.');
-      const id = crypto.randomUUID();
-      db.families[key] = {
-        account: { id, email: key },
-        profile: { id, displayName: displayName.trim() || 'Parent', language: 'hi', reminderTime: '18:30' },
-        consents: [],
-        children: [],
-        plays: [],
-        skips: [],
-      };
+      if (db.families[key]) throw new UserFacingError(ACCOUNT_EXISTS);
+      addFamily(key, displayName, false);
       db.currentEmail = key;
       commit();
       emit();
       return { needsEmailConfirm: false };
     },
+    // No trip to Google here: it signs in straight away as one fixed Google account.
+    async signInWithGoogle() {
+      await delay();
+      failIfAsked();
+      if (!db.families[DEMO_GOOGLE_EMAIL]) addFamily(DEMO_GOOGLE_EMAIL, 'Meera', true);
+      db.currentEmail = DEMO_GOOGLE_EMAIL;
+      commit();
+      emit();
+    },
     async signIn({ email }) {
       await delay();
       const key = email.trim().toLowerCase();
-      if (!db.families[key]) throw new UserFacingError('Email or password is not right.');
+      if (!db.families[key]) throw new UserFacingError(WRONG_LOGIN);
       db.currentEmail = key;
       commit();
       emit();

@@ -6,7 +6,8 @@ Goal: **launch to pilot families between 16 and 20 Nov 2026** (founders' decisio
 - Sign-ups are open: anyone with the link can join, with no invite code.
 - The app's day starts at 3 am India time for everyone.
 - Launch window is 16–20 Nov. Start small if you can, because it's easier to help a few families well in the first days.
-- The pilot runs on `playgrow.app-devs.workers.dev` with no bought domain, and sign-in stays email and password. A domain, Google sign-in and larger hosting come after the pilot results and investment. Google sign-in is left out for now because, without a domain, Google's screen would show the raw Supabase address to parents.
+- The pilot runs on `playgrow.app-devs.workers.dev` with no bought domain. A domain and larger hosting come after the pilot results and investment.
+- Google sign-in is included alongside email (founder's decision, 7 Nov) because it makes joining much easier. Without a domain, Google's screen shows the Supabase address, so the sign-in page tells parents to expect it.
 
 - **Launching without an expert review of the scripts** (founders' decision, replacing the research plan's review step). Claude read all 80 for safety and clarity and fixed what it found ([SCRIPT_CHANGES.md](SCRIPT_CHANGES.md)). The status line in each script file stays DRAFT, because that field records whether the expert review happened.
 
@@ -44,6 +45,8 @@ With no expert review, the safety net is the incident process below, so the **su
 - [x] Real email sending connected through Gmail, with the branded templates applied (7 Nov). Limits: Gmail allows 500 emails a day, and Supabase is set to 30 an hour. Supabase warns that Gmail isn't built for app email, so some messages could land in spam. Moving to a sender on your own domain fixes that later.
 - [x] A real sign-up email sent and received on live (7 Nov). The first attempts failed with Google's `534 5.7.9` ("Please log in with your web browser") because the app password had been created under a different Google account. The fix was a new app password created on the sending account itself. If sending fails again, read Supabase → Logs → Auth first.
 - [ ] A real password-reset email tested end to end
+- [ ] Google sign-in connected ([SETUP.md](SETUP.md)) and tried with a new Google account and with one that already has an email account
+- [ ] Google sign-in tried on a real iPhone from the home-screen icon. Reports conflict on whether it returns to the installed app. If it doesn't, the fallback is email and password there.
 - [x] Support contacts in the app: WhatsApp and email
 - [ ] Privacy notice reviewed by a lawyer; Hindi version checked by a native reviewer
 - [ ] Decision memo template ready

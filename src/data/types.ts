@@ -27,6 +27,8 @@ export const MIN_PASSWORD = 8;
 export interface Account {
   id: string;
   email: string;
+  /** Joined with Google and has never used a PlayGrow password. */
+  googleOnly?: boolean;
 }
 
 export interface Profile {
@@ -94,6 +96,11 @@ export interface Store {
     displayName: string;
   }): Promise<{ needsEmailConfirm: boolean }>;
   signIn(input: { email: string; password: string }): Promise<void>;
+  /**
+   * Leaves for Google's screen and returns to /welcome. There is no separate sign-up:
+   * a new parent gets an account, and one with the same email keeps theirs.
+   */
+  signInWithGoogle(): Promise<void>;
   sendPasswordReset(email: string): Promise<void>;
   /** Sends a fresh confirmation link to a parent who hasn't confirmed their email yet. */
   resendConfirmation(email: string): Promise<void>;

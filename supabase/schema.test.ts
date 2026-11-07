@@ -49,6 +49,9 @@ beforeAll(async () => {
   await db.exec(
     readFileSync(join(import.meta.dirname, 'migrations', '20261106000000_pilot_measurement.sql'), 'utf8'),
   );
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261107000000_google_first_name.sql'), 'utf8'),
+  );
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
       ('${A}', '{"display_name":"Asha"}'), ('${B}', '{"display_name":"Binod"}');
@@ -60,6 +63,24 @@ describe('database security rules', () => {
     const rows = await as(A, 'select display_name from profiles');
     expect(rows).toEqual([{ display_name: 'Asha' }]);
     expect(await as(A, 'select * from consents')).toHaveLength(0);
+  });
+
+  it.each([
+    ['the name typed at sign-up', { display_name: 'Asha', full_name: 'Someone Else' }, 'Asha'],
+    ['only the first word of a Google name', { full_name: 'Priya Devi Sharma' }, 'Priya'],
+    ['Google’s other name field', { name: 'Ravi Kumar' }, 'Ravi'],
+    ['a kind default for a blank name', { full_name: '   ' }, 'Parent'],
+    ['a kind default for no name', {}, 'Parent'],
+    ['a shortened name that fits the limit', { full_name: 'x'.repeat(80) }, 'x'.repeat(60)],
+  ])('a new profile uses %s', async (_name, metadata, expected) => {
+    const id = '00000000-0000-4000-8000-0000000000f1';
+    await db.query('insert into auth.users (id, raw_user_meta_data) values ($1, $2)', [
+      id,
+      JSON.stringify(metadata),
+    ]);
+    const { rows } = await db.query('select display_name from public.profiles where id = $1', [id]);
+    await db.query('delete from auth.users where id = $1', [id]);
+    expect(rows).toEqual([{ display_name: expected }]);
   });
 
   it('refuses child profiles until the parent has consented', async () => {

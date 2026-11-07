@@ -3,10 +3,10 @@
 ## 1. Supabase (database + login)
 
 1. Create a **new** Supabase project in the **Mumbai (ap-south-1)** region. Do not reuse the old project: its schema, policies and data belong to the retired app.
-2. Apply the schema: SQL Editor → run each file in `supabase/migrations/` in order (`…04000000_init.sql`, `…04010000_audio_bucket.sql`, then `…06000000_pilot_measurement.sql`). (Or `supabase link` + `supabase db push` with the Supabase CLI.)
+2. Apply the schema: SQL Editor → run each file in `supabase/migrations/` in order (`…04000000_init.sql`, `…04010000_audio_bucket.sql`, `…06000000_pilot_measurement.sql`, then `…07000000_google_first_name.sql`). (Or `supabase link` + `supabase db push` with the Supabase CLI.)
 3. Authentication → Providers → Email:
    - Confirm email: **on**
-   - Minimum password length: **8** (must match `MIN_PASSWORD` in `src/features/Auth.tsx`)
+   - Minimum password length: **8** (must match `MIN_PASSWORD` in `src/data/types.ts`)
    - Password requirements: leave empty (length matters more than symbols)
    - Secure email change: on · Secure password change: on · Require current password: off
    - Leaked password protection: on if your plan has it (Pro plan and above)
@@ -41,6 +41,23 @@ Two ways to meet step 5. Both go in Authentication → Emails → SMTP Settings.
 | Password | a Google app password | a Resend API key |
 
 For Gmail: use a dedicated address rather than a personal one, turn on 2-Step Verification, then create an app password. Only ever paste the password into Supabase. Never put it in chat, in code or in a `.env` file in this repo.
+
+### Connecting Google sign-in
+
+The button stays hidden until `VITE_GOOGLE_SIGNIN=true` is set at build time, so do this first. A button with no provider behind it would lead parents to an error page.
+
+1. [Google Cloud console](https://console.cloud.google.com) → new project → **Google Auth Platform**.
+2. **Branding:** app name PlayGrow, support email, developer email. Add `supabase.co` and `app-devs.workers.dev` as authorised domains if asked.
+3. **Audience:** External, then **Publish app**. While it says "Testing", only listed test users can sign in.
+4. **Data access:** add `openid`. Email and profile are there by default. Add nothing else, because other scopes need Google's review.
+5. **Clients → Create client → Web application.**
+   - Authorised JavaScript origin: `https://<your-site>`
+   - Authorised redirect URI: `https://<project>.supabase.co/auth/v1/callback`, also shown on Supabase's Google provider page
+6. Supabase → Authentication → Sign In / Providers → Google: turn on, paste the Client ID and Client Secret. Keep the secret out of chat, code and this repo.
+7. Run the `…07000000_google_first_name.sql` migration, or Google parents are greeted as "Parent".
+8. Add `VITE_GOOGLE_SIGNIN=true` to `.env.production.local` and deploy.
+
+`/welcome` must be on Supabase's redirect list (step 4 above). Parents with the same email keep one account, because Supabase links them automatically.
 
 ## 2. Cloudflare (hosting + media)
 

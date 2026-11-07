@@ -5,6 +5,8 @@ import { UserFacingError } from './types';
 const auth = {
   getSession: vi.fn(),
   signInWithPassword: vi.fn(),
+  signInWithOAuth: vi.fn(),
+  signUp: vi.fn(),
   updateUser: vi.fn(),
   signOut: vi.fn(),
 };
@@ -13,6 +15,73 @@ vi.mock('@supabase/supabase-js', () => ({ createClient: () => ({ auth }) }));
 
 const change = () =>
   createSupabaseStore().changePassword({ currentPassword: 'old sentence', newPassword: 'new sentence' });
+
+describe('Google sign-in', () => {
+  beforeEach(() => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    vi.stubGlobal('location', { origin: 'https://app.example.test' });
+    auth.signInWithOAuth.mockReset().mockResolvedValue({ error: null });
+  });
+
+  it('returns to /welcome, which sends each parent on to the right place', async () => {
+    await createSupabaseStore().signInWithGoogle();
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: 'google',
+      options: {
+        redirectTo: 'https://app.example.test/welcome',
+        queryParams: { prompt: 'select_account' },
+      },
+    });
+  });
+
+  it('gives a kind message if it cannot start', async () => {
+    auth.signInWithOAuth.mockResolvedValue({ error: { message: 'Failed to fetch' } });
+    await expect(createSupabaseStore().signInWithGoogle()).rejects.toThrow(
+      'No internet connection. Please try again.',
+    );
+  });
+
+  it.each([
+    [['google'], true],
+    [['email'], false],
+    [['email', 'google'], false],
+    [[], false],
+  ])('for sign-in methods %j, marks Google-only as %s', async (providers, googleOnly) => {
+    auth.getSession.mockReset().mockResolvedValue({
+      data: {
+        session: { user: { id: 'u1', email: 'p@example.test', app_metadata: { providers } } },
+      },
+    });
+    await expect(createSupabaseStore().getAccount()).resolves.toEqual({
+      id: 'u1',
+      email: 'p@example.test',
+      googleOnly,
+    });
+  });
+});
+
+describe('signUp', () => {
+  const signUp = () =>
+    createSupabaseStore().signUp({ email: 'p@example.test', password: 'a sentence', displayName: 'P' });
+
+  beforeEach(() => {
+    vi.stubGlobal('location', { origin: 'https://app.example.test' });
+    auth.signUp.mockReset();
+  });
+
+  it('says so when the email is already in use, instead of promising an email', async () => {
+    auth.signUp.mockResolvedValue({ data: { user: { identities: [] }, session: null }, error: null });
+    await expect(signUp()).rejects.toThrow('An account with this email already exists. Please sign in.');
+  });
+
+  it('asks a new parent to confirm their email', async () => {
+    auth.signUp.mockResolvedValue({
+      data: { user: { identities: [{ provider: 'email' }] }, session: null },
+      error: null,
+    });
+    await expect(signUp()).resolves.toEqual({ needsEmailConfirm: true });
+  });
+});
 
 describe('changePassword', () => {
   beforeEach(() => {

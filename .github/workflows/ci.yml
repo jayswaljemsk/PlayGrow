@@ -3,7 +3,15 @@ name: CI
 on:
   push:
     branches: [main]
+    # Notes and plans can't break the app, so they don't need a full run.
+    paths-ignore: ['docs/**', '**/*.md']
   pull_request:
+    paths-ignore: ['docs/**', '**/*.md']
+
+# A newer push replaces a run still going for the same branch.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -41,7 +49,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      # The full tablet run happens locally before every release; see playwright.config.ts.
+      - run: npx playwright test --project=phone --project=desktop
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

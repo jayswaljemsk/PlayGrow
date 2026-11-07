@@ -8,15 +8,15 @@ import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components
 import { getBand } from '../content';
 import { type Language, UserFacingError } from '../data';
 import { bandFor } from '../domain/journey';
-import { emailLinkFailed } from '../lib/emailLink';
+import { authPageAfterReturn } from '../lib/emailLink';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export function Onboarding() {
   const { account, accountLoading, loading, loadFailed, consented, children: kids, profile } = useFamily();
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   if (accountLoading || (account && loading)) return <FullPageSpinner />;
-  if (!account) return <Navigate to={emailLinkFailed(hash) ? '/auth?link=expired' : '/auth'} replace />;
+  if (!account) return <Navigate to={authPageAfterReturn(search, hash)} replace />;
   if (loadFailed) return <LoadFailed />;
   return (
     <OnboardingSteps alreadySetUp={consented && kids.length > 0 && Boolean(profile)} consented={consented} />

@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { BandId } from '../content/types';
 import { config } from '../lib/env';
-import { friendlyMessage, WRONG_CURRENT_PASSWORD } from './friendlyError';
+import { ACCOUNT_EXISTS, friendlyMessage, WRONG_CURRENT_PASSWORD } from './friendlyError';
 import {
   type Account,
   type Child,
@@ -72,8 +72,17 @@ export function createSupabaseStore(): Store {
     if (!id) throw new UserFacingError('Please sign in again.');
     return id;
   };
-  const toAccount = (u: { id: string; email?: string } | null | undefined): Account | null =>
-    u ? { id: u.id, email: u.email ?? '' } : null;
+  const toAccount = (
+    u: { id: string; email?: string; app_metadata?: { providers?: string[] } } | null | undefined,
+  ): Account | null => {
+    if (!u) return null;
+    const providers = u.app_metadata?.providers ?? [];
+    return {
+      id: u.id,
+      email: u.email ?? '',
+      googleOnly: providers.includes('google') && !providers.includes('email'),
+    };
+  };
 
   return {
     mode: 'live',
@@ -95,10 +104,24 @@ export function createSupabaseStore(): Store {
         },
       });
       friendly(error);
+      // For an email already in use, Supabase sends nothing and returns a user with
+      // no identities. Without this, the parent would wait for an email that never comes.
+      if (data.user?.identities?.length === 0) throw new UserFacingError(ACCOUNT_EXISTS);
       return { needsEmailConfirm: !data.session };
     },
     async signIn({ email, password }) {
       const { error } = await sb.auth.signInWithPassword({ email: email.trim(), password });
+      friendly(error);
+    },
+    async signInWithGoogle() {
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: `${location.origin}/welcome`,
+          // A family phone may hold several Google accounts, so always ask which one.
+          queryParams: { prompt: 'select_account' },
+        },
+      });
       friendly(error);
     },
     async sendPasswordReset(email) {
