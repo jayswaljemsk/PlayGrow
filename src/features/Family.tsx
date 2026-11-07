@@ -14,6 +14,7 @@ import {
   Pencil,
   Phone,
   Plus,
+  Share2,
   ShieldAlert,
   ShieldCheck,
   Sun,
@@ -25,6 +26,7 @@ import { useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { ChildAvatar } from '../components/ChildSwitcher';
 import { BAD_PHONE, PhoneField } from '../components/PhoneField';
+import { useShareApp } from '../components/ShareApp';
 import {
   Button,
   Card,
@@ -98,6 +100,8 @@ export function Family() {
           >
             <PrivacyRows />
           </SettingsSection>
+
+          <ShareRow />
 
           <HelpRows />
 
@@ -528,6 +532,27 @@ function PrivacyRows() {
         <ChevronRight className="size-4 shrink-0 text-ink-3" />
       </Link>
     </Card>
+  );
+}
+
+function ShareRow() {
+  const { share, sheet } = useShareApp();
+  return (
+    <SettingsSection title="Tell a friend">
+      <Card className="overflow-hidden">
+        <button type="button" onClick={share} className={rowClass}>
+          <RowIcon tone="leaf">
+            <Share2 className="size-4" />
+          </RowIcon>
+          <RowText
+            title="Share PlayGrow"
+            description="Send the link to another parent, by WhatsApp or anywhere else."
+          />
+          <ChevronRight className="size-4 shrink-0 text-ink-3" />
+        </button>
+      </Card>
+      {sheet}
+    </SettingsSection>
   );
 }
 

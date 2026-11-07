@@ -89,6 +89,8 @@ Cloudflare dashboard → Workers → playgrow → Settings → Build → connect
 
 ## 3. After the first deploy
 
+**If the address changes:** update the `og:url` and `og:image` tags in `index.html`, because link previews need the full address. Add the new address to Supabase's redirect URLs and to the Google client too.
+
 - Check the headers: `curl -sI https://<your-domain>/` should show `content-security-policy`, `strict-transport-security`, `x-frame-options: DENY`.
 - Sign up with a real email, add a child, play Day 1, delete the account, and confirm the rows are gone in Supabase.
 - Retire the old Vercel project and the old Supabase project once nothing points at them. The old app's keys were committed in its source: rotate or delete that project.

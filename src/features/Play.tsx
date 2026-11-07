@@ -29,6 +29,7 @@ import type { BandInfo, Game } from '../content/types';
 import { type Play as PlayRow, UserFacingError } from '../data';
 import { dayStatus, levelHint } from '../domain/journey';
 import { gameMessage, hasOwnSafetyLine } from '../domain/messages';
+import { shareWasCancelled } from '../domain/shareApp';
 
 export function Play() {
   const { childId = '', day: dayParam = '' } = useParams();
@@ -70,8 +71,9 @@ export function Play() {
       try {
         await navigator.share({ title: game.title, text });
         return;
-      } catch {
-        /* user cancelled */
+      } catch (err) {
+        // Backing out means they changed their mind, so don't open WhatsApp anyway.
+        if (shareWasCancelled(err)) return;
       }
     }
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');

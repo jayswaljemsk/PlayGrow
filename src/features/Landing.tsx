@@ -15,6 +15,7 @@ import { Link } from 'react-router';
 import { DemoBanner } from '../app/chrome';
 import { useFamily } from '../app/family';
 import { AreaArt } from '../components/AreaArt';
+import { ShareAppButton } from '../components/ShareApp';
 import { AreaChip, Card, EvidenceStars, evidenceText, LinkButton, Logo } from '../components/ui';
 import { AREA_INFO } from '../content/areas';
 import { AREAS } from '../content/types';
@@ -247,9 +248,12 @@ export function Landing() {
           <p className="mx-auto mt-3 max-w-xl text-ink-2">
             Twenty days, one game a day, and your honest feedback. That’s all the pilot asks.
           </p>
-          <LinkButton to={account ? '/today' : '/auth?mode=signup'} className="mt-6">
-            Join the free pilot <ArrowRight className="size-4" />
-          </LinkButton>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <LinkButton to={account ? '/today' : '/auth?mode=signup'}>
+              Join the free pilot <ArrowRight className="size-4" />
+            </LinkButton>
+            <ShareAppButton />
+          </div>
         </div>
       </section>
 
