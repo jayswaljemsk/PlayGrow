@@ -21,7 +21,7 @@
 5. End with "Aaj ke best describing word ka award…!"
 
 **Say this:**
-- "Aur Meera ne *dhyaan se* ek *chamakdaar* katori upar rakhi!"
+- "Aur [Name] ne *dhyaan se* ek *chamakdaar* katori upar rakhi!"
 - "Main kaise chal rahi/raha hoon? Ek describing word ke saath batao." *(wait)*
 - "'*Funny* robot'. Kya badhiya word chuna!"
 

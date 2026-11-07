@@ -32,6 +32,10 @@ On 7 Nov 2026 Claude (AI) read all 80 pilot scripts for safety, clarity and warm
 
 | Script | Change |
 |---|---|
+| B Day 1, C Day 1 | "Aarav" and "Meera" in the talk lines became [Name], so parents see their own child's name |
+| A Day 1 voice note | Removed "Riya" from the spoken example, because a recording can't use each child's name |
+| A Day 7 | "Kahin nahi dikh raha" assumed a boy, and the app doesn't ask for gender: now "Kya pata kahan hai" |
+| D Day 1 | The parent's reporter line said "main hoon [Name]", which had the parent speaking as the child: now "yeh hai PlayGrow News" |
 | All bands | Removed internal routine codes such as (R10) and (GH4) from Bonus lines |
 | A Day 1 | Removed the note "(process praise)" |
 | B, C and D Day 9 | "Dose" became "Play it again" |

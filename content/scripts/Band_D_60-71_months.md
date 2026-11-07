@@ -14,7 +14,7 @@
 **Setup:** pick a family "news event" happening now: dinner being cooked, rain outside, a sibling's drawing, Dadi's plants.
 
 **How to play:**
-1. Show how a reporter talks: "Namaste, main hoon [Name], PlayGrow News se. Aaj ki badi khabar…"
+1. Show how a reporter talks: "Namaste, yeh hai PlayGrow News! Aaj ki badi khabar…"
 2. Your child reports on the event, covering **kaun, kya, kahan, kab**.
 3. You are the anchor and ask **one follow-up**: "Aur kya hoga aage?" or "Logon ko kaisa lag raha hai?"
 4. Second report: an "interview" with a family member (Dadi: "Aapko kaunsi sabzi pasand hai?").

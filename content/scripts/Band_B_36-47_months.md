@@ -21,7 +21,7 @@
 5. Swap back once more; end with "Aaj ka show khatam!"
 
 **Say this:**
-- "Aur Aarav ne banaya… ek lamba tower!"
+- "Aur [Name] ne banaya… ek lamba tower!"
 - "Ab tum batao, main kya kar raha/rahi hoon?" *(wait 5 seconds)*
 - Child: "Tum kood rahe ho." → "Haan, main *ek pair pe* kood rahi hoon!"
 
