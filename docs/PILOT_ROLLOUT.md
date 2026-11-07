@@ -6,6 +6,7 @@ Goal: **launch to pilot families between 16 and 20 Nov 2026** (founders' decisio
 - Sign-ups are open: anyone with the link can join, with no invite code.
 - The app's day starts at 3 am India time for everyone.
 - Launch window is 16–20 Nov. Start small if you can, because it's easier to help a few families well in the first days.
+- The pilot runs on `playgrow.app-devs.workers.dev` with no bought domain, and sign-in stays email and password. A domain, Google sign-in and larger hosting come after the pilot results and investment. Google sign-in is left out for now because, without a domain, Google's screen would show the raw Supabase address to parents.
 
 - **Launching without an expert review of the scripts** (founders' decision, replacing the research plan's review step). Claude read all 80 for safety and clarity and fixed what it found ([SCRIPT_CHANGES.md](SCRIPT_CHANGES.md)). The status line in each script file stays DRAFT, because that field records whether the expert review happened.
 
@@ -84,7 +85,9 @@ These are lab figures. Check them on a real budget phone during the 12–13 Nov 
 
 ## Known limits for the pilot
 
-- **Open sign-ups:** the dashboard counts everyone who joins, including people who weren't screened, so its numbers may not match the families you recruited. Anyone can also use up the limit of 30 emails an hour, which would delay sign-up and reset emails for everyone until the hour passes.
+- **Backups:** Supabase's Free plan has no automatic backups. Download the pilot export from the dashboard every week and keep a copy somewhere safe. It holds the anonymous plays and surveys for the report; it can't restore accounts.
+- **After the pilot:** a Free project pauses after a week of low activity, keeping its data. Moving to a domain later keeps accounts and progress, because they stay in Supabase, but families sign in again at the new address and reinstall the home-screen icon. Move between pilot cohorts, not in the middle of one.
+- **Open sign-ups:** the dashboard counts everyone who joins, including people who weren't screened, so its numbers may not match the families you recruited. To keep results clean for investors, send the link only to recruited families and don't post it publicly during the pilot. Anyone can also use up the limit of 30 emails an hour, which would delay sign-up and reset emails for everyone until the hour passes.
 - **Reminders** are a calendar event on the parent's phone, plus your WhatsApp messages. Push notifications are not built: they need more infrastructure and don't work on iPhone unless the app is installed.
 - **Consent** records a parent's declaration. The verifiable method under DPDP Rule 10 needs a lawyer's advice before core obligations apply (around May 2027).
 - **App screens are in English.** Game talk lines and voice notes are Hinglish or English. The privacy notice is in both English and Hindi.
