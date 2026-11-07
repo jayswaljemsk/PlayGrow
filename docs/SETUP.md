@@ -11,7 +11,7 @@
    - Secure email change: on · Secure password change: on · Require current password: off
    - Leaked password protection: on if your plan has it (Pro plan and above)
 4. Authentication → URL configuration: set Site URL to your domain and add `https://<your-domain>/welcome` and `https://<your-domain>/family` and `https://<your-domain>/reset-password` as redirect URLs.
-5. Authentication → SMTP: connect a real email sender (e.g. Resend, Amazon SES or Zoho). Supabase's built-in sender is limited to a few emails per hour and is not for real users.
+5. Authentication → Emails → SMTP Settings: connect a real email sender (e.g. Resend, Amazon SES or Zoho). **Required before any parent can sign up.** Supabase's built-in sender only delivers to the project's own team, at 2 messages an hour, and templates can't be edited without custom SMTP. Afterwards, check Authentication → Rate Limits: Supabase starts custom SMTP at 30 messages an hour.
    Then Authentication → Emails: paste each file from `supabase/email-templates/` into its template, and set these subjects.
    | Template | File | Subject |
    |---|---|---|

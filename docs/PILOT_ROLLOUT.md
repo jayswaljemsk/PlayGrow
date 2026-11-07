@@ -37,7 +37,7 @@ Goal: **launch to pilot families between 16 and 20 Nov 2026** (founders' decisio
 - [ ] **Audio recorded** for all scripts in Hindi and English. The app shows the written script until then.
 - [ ] Consent form, screener and interview guide finalised
 - [ ] **Incident owner named** (see below)
-- [ ] Real email sending connected. Supabase's built-in email sends only a few messages an hour, which will block sign-ups beyond the first few families.
+- [ ] **Real email sending connected. This blocks launch.** Supabase's built-in email only delivers to the project's own team, at 2 messages an hour. Until custom SMTP is connected, parents can't confirm a sign-up or reset a password, and the branded templates in `supabase/email-templates/` can't be applied.
 - [ ] Privacy notice reviewed by a lawyer; Hindi version checked by a native reviewer
 - [ ] Decision memo template ready
 
