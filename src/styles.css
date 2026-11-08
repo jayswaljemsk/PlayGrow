@@ -330,6 +330,66 @@
   }
 }
 
+/* Paired slide between tabs, where the browser supports view transitions: the old
+   and new pages move together, continuing from wherever the finger let go
+   (--drag-x). The header and tab bar have their own names, so they stay still and
+   stay on top. */
+html[data-slide] main > div {
+  animation: none;
+}
+::view-transition-group(page) {
+  animation: none;
+}
+::view-transition-old(page),
+::view-transition-new(page) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.22, 0.8, 0.24, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+html[data-slide="left"]::view-transition-old(page) {
+  animation-name: page-out-left;
+}
+html[data-slide="left"]::view-transition-new(page) {
+  animation-name: page-in-left;
+}
+html[data-slide="right"]::view-transition-old(page) {
+  animation-name: page-out-right;
+}
+html[data-slide="right"]::view-transition-new(page) {
+  animation-name: page-in-right;
+}
+@keyframes page-out-left {
+  to {
+    transform: translate3d(calc(-100% - var(--drag-x, 0px)), 0, 0);
+  }
+}
+@keyframes page-in-left {
+  from {
+    transform: translate3d(calc(100% + var(--drag-x, 0px)), 0, 0);
+  }
+}
+@keyframes page-out-right {
+  to {
+    transform: translate3d(calc(100% - var(--drag-x, 0px)), 0, 0);
+  }
+}
+@keyframes page-in-right {
+  from {
+    transform: translate3d(calc(-100% + var(--drag-x, 0px)), 0, 0);
+  }
+}
+/* Header and tab bar: no fade at all, they simply stay. */
+::view-transition-old(top-bar),
+::view-transition-old(tab-bar) {
+  animation: none;
+  display: none;
+}
+::view-transition-new(top-bar),
+::view-transition-new(tab-bar) {
+  animation: none;
+}
+
 /* Loading screen logo: a gentle pulse. */
 @keyframes breathe-soft {
   0%,

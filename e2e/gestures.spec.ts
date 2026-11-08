@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { expect, setUpFamily, test } from './helpers';
+import { beFounder, expect, setUpFamily, test } from './helpers';
 
 // The app's own touch gestures on a phone: real touch events, sent the way a finger would.
 
@@ -150,4 +150,62 @@ test('the page behind a sheet stays still', async ({ page }) => {
   await expect(page.getByRole('dialog')).toBeHidden();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
+});
+
+test('swiping works across fields and dropdowns, but not inside the one being typed in', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/family');
+  const field = page.getByLabel('Your name');
+  await field.scrollIntoViewIfNeeded();
+  const box = await field.boundingBox();
+  if (!box) throw new Error('No name field');
+  const y = box.y + box.height / 2;
+
+  await field.focus();
+  await drag(page, [70, y], [330, y + 4]);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/family$/);
+
+  await field.blur();
+  await drag(page, [70, y], [330, y + 4]);
+  await expect(page).toHaveURL(/\/moments$/);
+});
+
+test('the tab bar stays in place while a page is dragged, and the screen never gets wider', async ({
+  page,
+}) => {
+  await setUpFamily(page);
+  await page.goto('/journey');
+  const bar = page.getByRole('navigation', { name: 'Main' });
+  const before = await bar.boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 330, y: 420 }] });
+  for (let x = 320; x >= 150; x -= 17) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: 422 }] });
+  }
+  const during = await bar.boundingBox();
+  const wider = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+  expect(during).toEqual(before);
+  expect(wider).toBeLessThanOrEqual(0);
+  await expect(page).toHaveURL(/\/moments$/);
+  await expect(bar).toBeInViewport();
+  // The slide tidies up after itself.
+  await expect.poll(() => page.evaluate(() => document.documentElement.dataset.slide ?? 'none')).toBe('none');
+});
+
+test('founders can swipe between the portal tabs too', async ({ page }) => {
+  await setUpFamily(page);
+  await beFounder(page);
+  await page.goto('/admin');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await swipeLeft(page);
+  await expect(page).toHaveURL(/\/admin\/families$/);
+  await swipeLeft(page);
+  await expect(page).toHaveURL(/\/admin\/round$/);
+  await swipeRight(page);
+  await expect(page).toHaveURL(/\/admin\/families$/);
 });

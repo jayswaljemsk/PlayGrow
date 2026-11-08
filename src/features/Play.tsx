@@ -30,6 +30,7 @@ import { type Play as PlayRow, UserFacingError } from '../data';
 import { dayStatus, levelHint } from '../domain/journey';
 import { gameMessage, hasOwnSafetyLine } from '../domain/messages';
 import { shareWasCancelled } from '../domain/shareApp';
+import { useBackToClose } from '../lib/backToClose';
 import { useDialogFocus } from '../lib/useDialogFocus';
 
 export function Play() {
@@ -506,6 +507,7 @@ function StepPlayer({
   const touchX = useRef<number | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
   useDialogFocus(dialog);
+  useBackToClose(onClose);
   const last = i === total - 1;
   const next = useCallback(() => setI((v) => Math.min(total - 1, v + 1)), [total]);
   const prev = useCallback(() => setI((v) => Math.max(0, v - 1)), []);

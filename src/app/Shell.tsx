@@ -8,7 +8,7 @@ import { tabSlide } from '../domain/gestures';
 import { journeyState } from '../domain/journey';
 import { DemoBanner, FullPageSpinner, LoadFailed } from './chrome';
 import { useFamily } from './family';
-import { PullIndicator, useShellGestures } from './gestures';
+import { PullIndicator, prepareTabSlide, TAB_PATHS, useShellGestures } from './gestures';
 import { AppUiProvider, useAppUi } from './ui';
 
 /** Gate: signed in → consented → at least one child. Otherwise route to the right step. */
@@ -85,15 +85,15 @@ export function AppShell() {
 function ShellLayout() {
   const { refresh } = useFamily();
   const main = useRef<HTMLElement>(null);
-  const { pull, refreshing } = useShellGestures(main, refresh);
+  const { pull, refreshing } = useShellGestures(main, refresh, TAB_PATHS);
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[96px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
       <Sidebar />
-      <div className="flex min-h-dvh min-w-0 flex-col">
+      <div className="flex min-h-dvh min-w-0 flex-col overflow-x-clip">
         <OfflineBanner />
         <DemoBanner />
         {/* Top bar: phone and tablet (desktop has the sidebar) */}
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md lg:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md [view-transition-name:top-bar] lg:hidden">
           <Link to="/today" aria-label="PlayGrow home" className="md:hidden">
             {/* Mark only on narrow phones so the child switcher has room. */}
             <span className="sm:hidden">
@@ -110,7 +110,7 @@ function ShellLayout() {
         {/* touch-action: the browser keeps up-and-down scrolling, the app handles sideways swipes. */}
         <main
           ref={main}
-          className="mx-auto w-full max-w-xl flex-1 touch-pan-y px-5 pt-5 pb-28 md:max-w-3xl md:px-8 md:pb-12 lg:max-w-6xl lg:px-10 lg:pt-8"
+          className="mx-auto w-full max-w-xl flex-1 touch-pan-y px-5 pt-5 pb-28 [view-transition-name:page] md:max-w-3xl md:px-8 md:pb-12 lg:max-w-6xl lg:px-10 lg:pt-8"
         >
           <PageTransition>
             <Outlet />
@@ -156,13 +156,18 @@ function BottomTabs() {
   return (
     <nav
       aria-label="Main"
-      className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/90 backdrop-blur-md md:hidden"
+      className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/90 backdrop-blur-md [view-transition-name:tab-bar] md:hidden"
     >
       <ul className="mx-auto grid max-w-xl grid-cols-4 px-2 pt-2">
         {TABS.map(({ to, label, icon: Icon }) => (
           <li key={to}>
             <NavLink
               to={to}
+              viewTransition
+              onClick={() => {
+                const direction = tabSlide(pathname, to);
+                if (direction) prepareTabSlide(direction);
+              }}
               className={({ isActive }) =>
                 cx(
                   'flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition active:scale-95',

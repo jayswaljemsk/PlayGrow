@@ -8,6 +8,7 @@ import type { Language } from '../data';
 import { gameAudioFile, lessonAudioFile } from '../domain/audio';
 import { durationMinutes } from '../domain/journey';
 import { isAudioSaved, saveAudio } from '../lib/audioCache';
+import { useBackToClose } from '../lib/backToClose';
 import { config } from '../lib/env';
 import { useDialogFocus } from '../lib/useDialogFocus';
 import { cx, Md, Notice, Sheet } from './ui';
@@ -294,10 +295,13 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
   const minutes = durationMinutes(game.duration);
   const [elapsed, setElapsed] = useState(0);
   const [chimed, setChimed] = useState(false);
+  const chimedRef = useRef(chimed);
+  chimedRef.current = chimed;
   const [holding, setHolding] = useState(false);
   const holdTimer = useRef<number | null>(null);
   const dialog = useRef<HTMLDivElement>(null);
   useDialogFocus(dialog);
+  useBackToClose(() => onExit(chimedRef.current));
 
   useEffect(() => {
     store.track('phone_down_started', { game: game.id });

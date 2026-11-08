@@ -1,10 +1,12 @@
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Activity, ArrowLeft, LayoutDashboard, MessageCircle, Users, Wrench } from 'lucide-react';
-import { useEffect } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { DemoBanner, FullPageSpinner } from '../../app/chrome';
 import { useFamily } from '../../app/family';
+import { ADMIN_TAB_PATHS, PullIndicator, prepareTabSlide, useShellGestures } from '../../app/gestures';
 import { cx, Logo } from '../../components/ui';
+import { tabSlide } from '../../domain/gestures';
 
 const TABS = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
@@ -45,6 +47,18 @@ export function AdminApp() {
   if (accountLoading || (account && admin.isPending)) return <FullPageSpinner />;
   if (!account) return <Navigate to="/auth" replace />;
   if (!admin.data) return <NotAllowed />;
+  return <PortalLayout email={account.email} />;
+}
+
+function PortalLayout({ email }: { email: string }) {
+  const { pathname } = useLocation();
+  const queryClient = useQueryClient();
+  const main = useRef<HTMLElement>(null);
+  const { pull, refreshing } = useShellGestures(main, () => queryClient.invalidateQueries(), ADMIN_TAB_PATHS);
+  const slideFor = (to: string) => () => {
+    const direction = tabSlide(pathname, to, ADMIN_TAB_PATHS);
+    if (direction) prepareTabSlide(direction);
+  };
 
   return (
     <div className="min-h-dvh md:grid md:grid-cols-[220px_minmax(0,1fr)]">
@@ -75,8 +89,8 @@ export function AdminApp() {
           </ul>
         </nav>
         <div className="mt-auto border-t border-line/70 pt-3">
-          <p className="truncate px-3 pb-2 text-xs text-ink-3" title={account.email}>
-            {account.email}
+          <p className="truncate px-3 pb-2 text-xs text-ink-3" title={email}>
+            {email}
           </p>
           <Link
             to="/welcome?as=parent"
@@ -87,22 +101,28 @@ export function AdminApp() {
         </div>
       </aside>
 
-      <div className="flex min-h-dvh min-w-0 flex-col">
+      <div className="flex min-h-dvh min-w-0 flex-col overflow-x-clip">
         <DemoBanner />
-        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md md:hidden">
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md [view-transition-name:top-bar] md:hidden">
           <Logo />
           <Link to="/welcome?as=parent" className="tap text-sm font-semibold text-ink-2">
             Parent app
           </Link>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-5 pt-6 pb-28 md:px-8 md:pb-12">
-          <Outlet />
+        <PullIndicator pull={pull} refreshing={refreshing} />
+        <main
+          ref={main}
+          className="mx-auto w-full max-w-5xl flex-1 touch-pan-y px-5 pt-6 pb-28 [view-transition-name:page] md:px-8 md:pb-12"
+        >
+          <PortalPage>
+            <Outlet />
+          </PortalPage>
         </main>
       </div>
 
       <nav
         aria-label="Founder portal"
-        className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/90 backdrop-blur-md md:hidden"
+        className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/90 backdrop-blur-md [view-transition-name:tab-bar] md:hidden"
       >
         <ul className="grid grid-cols-5 px-1 pt-2">
           {TABS.map(({ to, label, short, icon: Icon, end }) => (
@@ -110,6 +130,8 @@ export function AdminApp() {
               <NavLink
                 to={to}
                 end={end}
+                viewTransition
+                onClick={slideFor(to)}
                 className={({ isActive }) =>
                   cx(
                     'flex flex-col items-center gap-1 rounded-2xl py-1.5 text-[11px] font-semibold transition',
@@ -124,6 +146,26 @@ export function AdminApp() {
           ))}
         </ul>
       </nav>
+    </div>
+  );
+}
+
+/** Each portal page slides in from its tab's side, or fades in. */
+function PortalPage({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation();
+  const previous = useRef<string | null>(null);
+  const slide = tabSlide(previous.current, pathname, ADMIN_TAB_PATHS);
+  useEffect(() => {
+    previous.current = pathname;
+  }, [pathname]);
+  return (
+    <div
+      key={pathname}
+      className={
+        slide === 'left' ? 'animate-tab-left' : slide === 'right' ? 'animate-tab-right' : 'animate-fade'
+      }
+    >
+      {children}
     </div>
   );
 }

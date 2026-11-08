@@ -4,16 +4,21 @@ import { useLocation, useNavigate } from 'react-router';
 import { cx } from '../components/ui';
 import { neighbourTab, PULL_LIMIT, PULL_TRIGGER, resist, swipeStep, touchIntent } from '../domain/gestures';
 
-// Touch gestures for the parent app: swipe between tabs, and pull down to refresh.
+export { ADMIN_TAB_PATHS, TAB_PATHS } from '../domain/gestures';
+
+// Touch gestures for the parent app and founder portal: swipe between tabs, pull to refresh.
 // Both are the app's own, so the browser's pull-to-refresh is switched off in CSS.
 
-const IGNORE = 'input, textarea, select, [contenteditable="true"], [data-no-swipe], audio, video';
+const IGNORE = '[contenteditable="true"], [data-no-swipe], input[type="range"], audio, video';
 
 /** Somewhere a touch must be left to the browser or to an open overlay. */
 function leaveAlone(target: EventTarget | null): boolean {
   if (document.querySelector('dialog[open], [data-overlay]')) return true;
   if (!(target instanceof Element)) return true;
   if (target.closest(IGNORE)) return true;
+  // Fields and dropdowns can be swiped across, but not the one you're typing in.
+  const field = target.closest('input, textarea, select');
+  if (field && field === document.activeElement) return true;
   // Anything that scrolls sideways keeps its own swipes.
   for (let el: Element | null = target; el && el !== document.body; el = el.parentElement) {
     const { overflowX } = getComputedStyle(el);
@@ -24,14 +29,37 @@ function leaveAlone(target: EventTarget | null): boolean {
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh: () => Promise<unknown>) {
+let clearSlide = 0;
+/**
+ * Gets the next page ready to slide in beside the current one, continuing from where
+ * the finger let go. Returns false where the browser can't animate two pages at once,
+ * and the page then uses its simpler slide-in instead.
+ */
+export function prepareTabSlide(direction: 'left' | 'right', dragX = 0): boolean {
+  if (!('startViewTransition' in document) || reducedMotion()) return false;
+  const root = document.documentElement;
+  root.dataset.slide = direction;
+  root.style.setProperty('--drag-x', `${dragX}px`);
+  window.clearTimeout(clearSlide);
+  clearSlide = window.setTimeout(() => {
+    delete root.dataset.slide;
+    root.style.removeProperty('--drag-x');
+  }, 700);
+  return true;
+}
+
+export function useShellGestures(
+  area: RefObject<HTMLElement | null>,
+  onRefresh: () => Promise<unknown>,
+  tabs: readonly string[],
+) {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [pull, setPull] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
   const pulled = useRef(0);
-  const latest = useRef({ pathname, onRefresh, refreshing });
-  latest.current = { pathname, onRefresh, refreshing };
+  const latest = useRef({ pathname, onRefresh, refreshing, tabs });
+  latest.current = { pathname, onRefresh, refreshing, tabs };
 
   useEffect(() => {
     const el = area.current;
@@ -39,12 +67,14 @@ export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh:
     let start: { x: number; y: number; t: number } | null = null;
     let intent: ReturnType<typeof touchIntent> = 'wait';
     let dx = 0;
+    let shownX = 0;
     let page: HTMLElement | null = null;
 
     const reset = () => {
       start = null;
       intent = 'wait';
       dx = 0;
+      shownX = 0;
     };
 
     const springBack = (node: HTMLElement) => {
@@ -52,6 +82,7 @@ export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh:
       node.style.transform = '';
       const clear = () => {
         node.style.transition = '';
+        node.style.willChange = '';
       };
       node.addEventListener('transitionend', clear, { once: true });
       window.setTimeout(clear, 300);
@@ -63,7 +94,11 @@ export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh:
       if (e.touches.length !== 1 || !touch || latest.current.refreshing) return;
       // The screen edges belong to the phone's own back gesture.
       if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;
-      if (leaveAlone(e.target)) return;
+      // While a slide is still finishing, touches land on the page as a whole;
+      // they count as long as they are over the content area.
+      const sliding = e.target === document.documentElement && document.documentElement.dataset.slide;
+      if (!sliding && !(e.target instanceof Node && el.contains(e.target))) return;
+      if (!sliding && leaveAlone(e.target)) return;
       start = { x: touch.clientX, y: touch.clientY, t: e.timeStamp };
       page = el.firstElementChild instanceof HTMLElement ? el.firstElementChild : null;
     };
@@ -79,8 +114,8 @@ export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh:
         if (intent === 'down' && window.scrollY > 0) intent = 'other';
         if (
           intent === 'sideways' &&
-          !neighbourTab(latest.current.pathname, 1) &&
-          !neighbourTab(latest.current.pathname, -1)
+          !neighbourTab(latest.current.pathname, 1, latest.current.tabs) &&
+          !neighbourTab(latest.current.pathname, -1, latest.current.tabs)
         ) {
           intent = 'other';
         }
@@ -89,10 +124,12 @@ export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh:
         dx = mx;
         const step = mx < 0 ? 1 : -1;
         // Past the first or last tab, the page only gives a little.
-        const shown = neighbourTab(latest.current.pathname, step)
+        const shown = neighbourTab(latest.current.pathname, step, latest.current.tabs)
           ? mx
           : Math.sign(mx) * resist(Math.abs(mx), 60);
+        shownX = shown;
         page.style.transition = '';
+        page.style.willChange = 'transform';
         page.style.transform = `translate3d(${shown}px, 0, 0)`;
       } else if (intent === 'down') {
         pulled.current = resist(Math.max(0, my), PULL_LIMIT);
@@ -105,9 +142,12 @@ export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh:
       if (intent === 'sideways' && page) {
         const node = page;
         const step = swipeStep(dx, window.innerWidth, dx / Math.max(1, e.timeStamp - start.t));
-        const next = step ? neighbourTab(latest.current.pathname, step) : null;
-        if (next) {
-          // Finish the slide out, then the new tab slides in from the other side.
+        const next = step ? neighbourTab(latest.current.pathname, step, latest.current.tabs) : null;
+        if (next && prepareTabSlide(step === 1 ? 'left' : 'right', shownX)) {
+          // Both pages move together, carrying on from where the finger let go.
+          navigate(next, { viewTransition: true });
+        } else if (next) {
+          // Simpler fallback: finish the slide out, then the new tab slides in.
           node.style.transition = reducedMotion() ? '' : 'transform 0.14s ease-in, opacity 0.14s ease-in';
           node.style.transform = `translate3d(${-step * window.innerWidth * 0.35}px, 0, 0)`;
           node.style.opacity = '0';
@@ -142,15 +182,15 @@ export function useShellGestures(area: RefObject<HTMLElement | null>, onRefresh:
       reset();
     };
 
-    el.addEventListener('touchstart', onStart, { passive: true });
-    el.addEventListener('touchmove', onMove, { passive: true });
-    el.addEventListener('touchend', onEnd, { passive: true });
-    el.addEventListener('touchcancel', onCancel, { passive: true });
+    window.addEventListener('touchstart', onStart, { passive: true });
+    window.addEventListener('touchmove', onMove, { passive: true });
+    window.addEventListener('touchend', onEnd, { passive: true });
+    window.addEventListener('touchcancel', onCancel, { passive: true });
     return () => {
-      el.removeEventListener('touchstart', onStart);
-      el.removeEventListener('touchmove', onMove);
-      el.removeEventListener('touchend', onEnd);
-      el.removeEventListener('touchcancel', onCancel);
+      window.removeEventListener('touchstart', onStart);
+      window.removeEventListener('touchmove', onMove);
+      window.removeEventListener('touchend', onEnd);
+      window.removeEventListener('touchcancel', onCancel);
     };
   }, [area, navigate]);
 

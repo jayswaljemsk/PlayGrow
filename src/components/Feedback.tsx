@@ -122,18 +122,21 @@ export function FeedbackForm({
         <p className="mt-1 text-right text-xs text-ink-3">{note.length}/280</p>
       </div>
       {error ? <Notice tone="warn">{error}</Notice> : null}
-      <Button size="lg" busy={busy} onClick={save} disabled={!joy && !fit && !who && !note.trim()}>
-        {saveLabel}
-      </Button>
-      {onSkip ? (
-        <button
-          type="button"
-          className="tap w-full text-center text-sm font-semibold text-ink-3"
-          onClick={onSkip}
-        >
-          {skipLabel}
-        </button>
-      ) : null}
+      {/* Pinned to the bottom of the sheet, so Save is always in sight without scrolling. */}
+      <div className="sticky bottom-0 -mx-5 -mb-8 space-y-1 border-t border-line/60 bg-paper px-5 pt-3 pb-[max(env(safe-area-inset-bottom),1rem)]">
+        <Button size="lg" busy={busy} onClick={save} disabled={!joy && !fit && !who && !note.trim()}>
+          {saveLabel}
+        </Button>
+        {onSkip ? (
+          <button
+            type="button"
+            className="tap w-full py-2 text-center text-sm font-semibold text-ink-3"
+            onClick={onSkip}
+          >
+            {skipLabel}
+          </button>
+        ) : null}
+      </div>
     </div>
   );
 }
