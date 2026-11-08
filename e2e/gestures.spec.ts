@@ -1,0 +1,153 @@
+import type { Page } from '@playwright/test';
+import { expect, setUpFamily, test } from './helpers';
+
+// The app's own touch gestures on a phone: real touch events, sent the way a finger would.
+
+// biome-ignore lint/correctness/noEmptyPattern: Playwright requires a destructuring pattern here
+test.beforeEach(({}, info) => {
+  test.skip(info.project.name !== 'phone', 'Touch gestures are a phone feature');
+});
+
+async function drag(page: Page, from: [number, number], to: [number, number], ms = 280) {
+  const cdp = await page.context().newCDPSession(page);
+  const steps = 10;
+  await cdp.send('Input.dispatchTouchEvent', {
+    type: 'touchStart',
+    touchPoints: [{ x: from[0], y: from[1] }],
+  });
+  for (let i = 1; i <= steps; i += 1) {
+    await page.waitForTimeout(ms / steps);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchMove',
+      touchPoints: [
+        { x: from[0] + ((to[0] - from[0]) * i) / steps, y: from[1] + ((to[1] - from[1]) * i) / steps },
+      ],
+    });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach();
+}
+
+const swipeLeft = (page: Page) => drag(page, [320, 420], [70, 430]);
+const swipeRight = (page: Page) => drag(page, [70, 420], [320, 430]);
+
+test('swiping moves between the tabs in order, and stops at the ends', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/today');
+  await swipeRight(page);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/today$/);
+
+  for (const next of ['journey', 'moments', 'family']) {
+    await swipeLeft(page);
+    await expect(page).toHaveURL(new RegExp(`/${next}$`));
+  }
+  await swipeLeft(page);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/family$/);
+
+  await swipeRight(page);
+  await expect(page).toHaveURL(/\/moments$/);
+  // The page settles back fully, with no leftover offset.
+  await expect
+    .poll(() =>
+      page
+        .locator('main > div')
+        .first()
+        .evaluate((el) => (el as HTMLElement).style.transform),
+    )
+    .toBe('');
+});
+
+test('a short, slow nudge sideways stays on the same tab', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/journey');
+  await drag(page, [250, 420], [210, 424], 900);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/journey$/);
+});
+
+test('swipes are ignored while a sheet is open, and on a game page', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/today');
+  await page.getByRole('button', { name: 'Not today' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await swipeLeft(page);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/today$/);
+  await page.keyboard.press('Escape');
+
+  await page.getByRole('link', { name: /Let.s play/ }).click();
+  await expect(page).toHaveURL(/\/play\//);
+  await swipeLeft(page);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/play\//);
+});
+
+test('pulling down from the top refreshes inside the app', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/journey');
+  // The browser's own pull-to-refresh is switched off.
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overscrollBehaviorY)).toBe(
+    'none',
+  );
+
+  const status = page.getByRole('status').filter({ hasText: 'Refreshing' });
+  await drag(page, [200, 200], [205, 260]);
+  await page.waitForTimeout(300);
+  await expect(status).toHaveCount(0);
+
+  await drag(page, [200, 200], [205, 520]);
+  await expect(status).toHaveCount(1);
+  await expect(status).toHaveCount(0, { timeout: 5_000 });
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});
+
+test('a long press does not select text or open the browser menu, but typing still works', async ({
+  page,
+}) => {
+  await setUpFamily(page);
+  await page.goto('/family');
+  await page.getByRole('heading', { name: 'Children' }).waitFor();
+  const styles = await page.evaluate(() => ({
+    body: getComputedStyle(document.body).userSelect,
+    input: getComputedStyle(document.querySelector('input') as Element).userSelect,
+  }));
+  expect(styles.body).toBe('none');
+  expect(styles.input).not.toBe('none');
+
+  const blocked = await page.evaluate(() => {
+    const menuOn = (el: Element) => {
+      const event = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+      el.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+    return {
+      text: menuOn(document.querySelector('h1') as Element),
+      input: menuOn(document.querySelector('input') as Element),
+    };
+  });
+  expect(blocked).toEqual({ text: true, input: false });
+});
+
+test('the page behind a sheet stays still', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/family');
+  await page.getByRole('heading', { name: 'Children' }).waitFor();
+  await page.evaluate(() => window.scrollTo(0, 400));
+  const before = await page.evaluate(() => window.scrollY);
+  // Pressed in place: a normal click would scroll the button into view first.
+  await page.getByRole('button', { name: 'Add', exact: true }).evaluate((b) => (b as HTMLElement).click());
+  await expect(page.getByRole('dialog')).toBeVisible();
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
+
+  await drag(page, [200, 150], [200, 60]);
+  await page.mouse.wheel(0, 600);
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog')).toBeHidden();
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).not.toBe('hidden');
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+});

@@ -233,7 +233,7 @@ export function Sheet({
       }}
       className="m-0 mt-auto w-full max-w-none bg-transparent p-0 backdrop:bg-ink/40 backdrop:backdrop-blur-[2px] sm:m-auto sm:max-w-lg"
     >
-      <div className="animate-rise max-h-[88dvh] overflow-y-auto rounded-t-[2rem] bg-paper px-5 pt-3 pb-8 sm:rounded-[2rem]">
+      <div className="animate-rise max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-[2rem] bg-paper px-5 pt-3 pb-8 sm:rounded-[2rem]">
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line sm:hidden" />
         <div className="mb-4 flex items-start justify-between gap-4">
           <h2 className="text-2xl font-semibold text-ink">{title}</h2>

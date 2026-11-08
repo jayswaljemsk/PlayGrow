@@ -204,7 +204,7 @@ function FamilySheet({ family: f, onClose }: { family: AdminFamily; onClose: () 
     <Sheet open onClose={onClose} title={f.name}>
       <div className="space-y-5">
         <div>
-          <p className="break-all text-sm text-ink-3">{f.email}</p>
+          <p className="select-text break-all text-sm text-ink-3">{f.email}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <StageBadge family={f} today={today} />
             {f.isAdmin ? (
@@ -228,7 +228,7 @@ function FamilySheet({ family: f, onClose }: { family: AdminFamily; onClose: () 
           </div>
         ) : null}
 
-        <dl className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
+        <dl className="grid select-text grid-cols-2 gap-x-4 gap-y-2.5 text-sm">
           {facts.map(([term, value]) => (
             <div key={term} className="min-w-0">
               <dt className="text-xs text-ink-3">{term}</dt>

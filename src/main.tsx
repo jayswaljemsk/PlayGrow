@@ -36,6 +36,19 @@ const app = {
   reset: lazy(() => import('./features/ResetPassword').then((m) => ({ Component: m.ResetPassword }))),
 };
 
+// On a touch screen, a long press shouldn't open the browser's menu over the app.
+// Typing fields keep theirs, so parents can still paste.
+window.addEventListener('contextmenu', (e) => {
+  if (!window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+  if (
+    e.target instanceof Element &&
+    e.target.closest('input, textarea, [contenteditable="true"], .select-text')
+  ) {
+    return;
+  }
+  e.preventDefault();
+});
+
 const queryClient = new QueryClient({
   defaultOptions: {
     // Refetching on focus would reset half-filled feedback after sharing to WhatsApp.

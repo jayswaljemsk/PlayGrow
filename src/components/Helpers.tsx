@@ -341,6 +341,7 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
       ref={dialog}
       tabIndex={-1}
       className="fixed inset-0 z-50 flex h-dvh flex-col items-center justify-between bg-black px-6 py-12 text-[#e9e3d6] outline-none [@media(max-height:600px)]:py-3"
+      data-overlay
       role="dialog"
       aria-modal="true"
       aria-label="Phone-Down Mode"

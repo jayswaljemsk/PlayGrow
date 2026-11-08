@@ -1,12 +1,14 @@
 import { BookHeart, LifeBuoy, Map as MapIcon, Plus, Sun, Users, WifiOff, Wind } from 'lucide-react';
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { ChildAvatar, ChildSwitcher } from '../components/ChildSwitcher';
 import { cx, Logo } from '../components/ui';
 import { getBand } from '../content';
+import { tabSlide } from '../domain/gestures';
 import { journeyState } from '../domain/journey';
 import { DemoBanner, FullPageSpinner, LoadFailed } from './chrome';
 import { useFamily } from './family';
+import { PullIndicator, useShellGestures } from './gestures';
 import { AppUiProvider, useAppUi } from './ui';
 
 /** Gate: signed in → consented → at least one child. Otherwise route to the right step. */
@@ -74,40 +76,59 @@ export function AppShell() {
   return (
     <RequireFamily>
       <AppUiProvider>
-        <div className="min-h-dvh md:grid md:grid-cols-[96px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
-          <Sidebar />
-          <div className="flex min-h-dvh min-w-0 flex-col">
-            <OfflineBanner />
-            <DemoBanner />
-            {/* Top bar: phone and tablet (desktop has the sidebar) */}
-            <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md lg:hidden">
-              <Link to="/today" aria-label="PlayGrow home" className="md:hidden">
-                {/* Mark only on narrow phones so the child switcher has room. */}
-                <span className="sm:hidden">
-                  <Logo withWord={false} />
-                </span>
-                <span className="hidden sm:inline">
-                  <Logo />
-                </span>
-              </Link>
-              <span className="hidden md:block" />
-              <ChildSwitcher />
-            </header>
-            <main className="mx-auto w-full max-w-xl flex-1 px-5 pt-5 pb-28 md:max-w-3xl md:px-8 md:pb-12 lg:max-w-6xl lg:px-10 lg:pt-8">
-              <PageTransition>
-                <Outlet />
-              </PageTransition>
-            </main>
-          </div>
-          <BottomTabs />
-        </div>
+        <ShellLayout />
       </AppUiProvider>
     </RequireFamily>
   );
 }
 
+function ShellLayout() {
+  const { refresh } = useFamily();
+  const main = useRef<HTMLElement>(null);
+  const { pull, refreshing } = useShellGestures(main, refresh);
+  return (
+    <div className="min-h-dvh md:grid md:grid-cols-[96px_minmax(0,1fr)] lg:grid-cols-[272px_minmax(0,1fr)]">
+      <Sidebar />
+      <div className="flex min-h-dvh min-w-0 flex-col">
+        <OfflineBanner />
+        <DemoBanner />
+        {/* Top bar: phone and tablet (desktop has the sidebar) */}
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line/50 bg-paper/85 px-5 py-3 backdrop-blur-md lg:hidden">
+          <Link to="/today" aria-label="PlayGrow home" className="md:hidden">
+            {/* Mark only on narrow phones so the child switcher has room. */}
+            <span className="sm:hidden">
+              <Logo withWord={false} />
+            </span>
+            <span className="hidden sm:inline">
+              <Logo />
+            </span>
+          </Link>
+          <span className="hidden md:block" />
+          <ChildSwitcher />
+        </header>
+        <PullIndicator pull={pull} refreshing={refreshing} />
+        {/* touch-action: the browser keeps up-and-down scrolling, the app handles sideways swipes. */}
+        <main
+          ref={main}
+          className="mx-auto w-full max-w-xl flex-1 touch-pan-y px-5 pt-5 pb-28 md:max-w-3xl md:px-8 md:pb-12 lg:max-w-6xl lg:px-10 lg:pt-8"
+        >
+          <PageTransition>
+            <Outlet />
+          </PageTransition>
+        </main>
+      </div>
+      <BottomTabs />
+    </div>
+  );
+}
+
 function PageTransition({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  const previous = useRef<string | null>(null);
+  const slide = tabSlide(previous.current, pathname);
+  useEffect(() => {
+    previous.current = pathname;
+  }, [pathname]);
   // Every new page starts at the top (the browser would otherwise keep the
   // previous page's scroll position, e.g. Family opening half-way down).
   // biome-ignore lint/correctness/useExhaustiveDependencies: must re-run whenever the page changes
@@ -115,9 +136,14 @@ function PageTransition({ children }: { children: ReactNode }) {
     window.scrollTo(0, 0);
   }, [pathname]);
   return (
-    // Opacity-only fade: a transform animation here would turn this wrapper into
-    // the containing block for every `position: fixed` element on the page.
-    <div key={pathname} className="animate-fade">
+    // Moving between tabs slides in from that side; anything else fades. The slide only
+    // lasts while it runs, so fixed bars inside a page are never trapped afterwards.
+    <div
+      key={pathname}
+      className={
+        slide === 'left' ? 'animate-tab-left' : slide === 'right' ? 'animate-tab-right' : 'animate-fade'
+      }
+    >
       {children}
     </div>
   );

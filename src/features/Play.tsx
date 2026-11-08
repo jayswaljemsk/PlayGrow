@@ -520,13 +520,9 @@ function StepPlayer({
       } else if (e.key === 'ArrowLeft') prev();
       else if (e.key === 'Escape') onClose();
     };
+    // The page behind stays still through the `data-overlay` rule in styles.css.
     window.addEventListener('keydown', onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = overflow;
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, [next, prev, onClose]);
 
   const say = game.sayThis[sayIndex % Math.max(1, game.sayThis.length)];
@@ -537,6 +533,7 @@ function StepPlayer({
       ref={dialog}
       tabIndex={-1}
       className="fixed inset-0 z-50 flex h-dvh flex-col bg-paper outline-none"
+      data-overlay
       role="dialog"
       aria-modal="true"
       aria-label={`${game.title}, step by step`}
