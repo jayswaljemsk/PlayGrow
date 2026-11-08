@@ -68,7 +68,7 @@ Later, to cut bandwidth costs, voice notes can move to Cloudflare R2 (see the co
 | `npm run check` | Content build, type-check, lint, unit and database tests |
 | `npm run e2e` | Browser tests against a demo-mode production build (Brave locally, Chromium in CI). First run in CI style: `npx playwright install chromium` |
 | `npm run build` | Production build into `dist/` |
-| `npm run deploy` | Build, deploy to Cloudflare, and record it on GitHub as a production deployment |
+| `npm run deploy` | Build, deploy to Cloudflare by hand, and record it on GitHub as a production deployment. Pushes to `main` deploy on their own once CI passes ([docs/SETUP.md](docs/SETUP.md)) |
 
 Deployment and Supabase setup: see [docs/SETUP.md](docs/SETUP.md). Launch plan and readiness checklist: see [docs/PILOT_ROLLOUT.md](docs/PILOT_ROLLOUT.md).
 

@@ -83,9 +83,48 @@ npm run deploy
 
 Then in the Cloudflare dashboard → Workers → playgrow → Settings → Domains, add your custom domain.
 
-### Deploying from GitHub instead
+### Automatic deploys from GitHub
 
-Cloudflare dashboard → Workers → playgrow → Settings → Build → connect `jayswaljemsk/PlayGrow`, build command `npm run build`, and add the two `VITE_…` values as **build** variables.
+Every push to `main` goes live once CI passes. The `deploy` job in `.github/workflows/ci.yml` waits for both test jobs, builds, runs `wrangler deploy`, and records the deploy under the repository's **Deployments → production**. A push that only changes `docs/`, `README.md` or `CLAUDE.md` runs nothing and deploys nothing. Game scripts in `content/` always run. `npm run deploy` still works for a deploy by hand.
+
+It needs a Cloudflare token and the build values in GitHub. Do this once:
+
+**1. Create the Cloudflare token.**
+Cloudflare dashboard → your profile icon → **My Profile** → **API Tokens** → **Create Token** → **Edit Cloudflare Workers** → **Use template**. (Cloudflare's GitHub Actions guide recommends this template.)
+- **Account Resources:** Include → your account only.
+- **Zone Resources:** Include → All zones from an account → the same account.
+- **Continue to summary** → **Create Token**. Copy the token. Cloudflare shows it only once.
+
+**2. Find the account ID.**
+Run `npx wrangler whoami`, or open Cloudflare → **Workers & Pages**. The account ID is on the right.
+
+**3. Add the two secrets in GitHub.**
+GitHub → `jayswaljemsk/PlayGrow` → **Settings** → **Secrets and variables** → **Actions** → **Secrets** tab → **New repository secret**:
+
+| Name | Value |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | the token from step 1 |
+| `CLOUDFLARE_ACCOUNT_ID` | the account ID from step 2 |
+
+**4. Add the build values in GitHub.**
+Same page → **Variables** tab → **New repository variable**. Copy each value from `.env.production.local`:
+
+| Name | Needed |
+|---|---|
+| `VITE_SUPABASE_URL` | yes |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | yes |
+| `VITE_SUPPORT_WHATSAPP` | yes |
+| `VITE_SUPPORT_EMAIL` | yes |
+| `VITE_GOOGLE_SIGNIN` | yes (`true`) |
+| `VITE_AUDIO_BASE_URL` | only when voice notes move to R2 |
+
+These go in **Variables**, not Secrets, because every one ends up in the app that browsers download. They are public by design. Never add `VITE_DEMO_MODE` here.
+
+If a secret or one of the two Supabase variables is missing, the deploy job stops with a red error naming it, and nothing is deployed.
+
+**Keep both copies the same.** A value you change in `.env.production.local` must also be changed in GitHub, and the reverse. Otherwise a deploy by hand and an automatic deploy build different apps.
+
+**Don't also turn on Cloudflare's own Git builds** (Workers → playgrow → Settings → Build). Each push would then deploy twice.
 
 ## 3. After the first deploy
 
