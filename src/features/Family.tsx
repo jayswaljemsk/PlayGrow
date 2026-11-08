@@ -239,12 +239,14 @@ function ChildrenPage() {
       description="Who plays. Each child gets games made for their age group."
     >
       <ParentCard />
-      <h2 className="-mb-5 text-sm font-semibold text-ink-2">Children</h2>
-      <Card className="divide-y divide-line/70">
-        {kids.map((c) => (
-          <ChildRow key={c.id} child={c} onEdit={() => setEditing(c)} onRemove={() => setRemoving(c)} />
-        ))}
-      </Card>
+      <section>
+        <h2 className="mb-2 font-sans text-sm font-semibold tracking-normal text-ink-2">Children</h2>
+        <Card className="divide-y divide-line/70">
+          {kids.map((c) => (
+            <ChildRow key={c.id} child={c} onEdit={() => setEditing(c)} onRemove={() => setRemoving(c)} />
+          ))}
+        </Card>
+      </section>
       <Button variant="secondary" onClick={() => setAdding(true)}>
         <Plus className="size-4" /> Add a brother or sister
       </Button>
