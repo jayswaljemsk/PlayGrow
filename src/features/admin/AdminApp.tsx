@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Activity, ArrowLeft, LayoutDashboard, MessageCircle, Users, Wrench } from 'lucide-react';
+import { Activity, ArrowLeft, BookOpen, LayoutDashboard, MessageCircle, Users, Wrench } from 'lucide-react';
 import { type ReactNode, useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { DemoBanner, FullPageSpinner } from '../../app/chrome';
@@ -19,6 +19,7 @@ const TABS = [
   { to: '/admin', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/admin/families', label: 'Families', icon: Users },
   { to: '/admin/round', label: 'Today’s round', short: 'Round', icon: MessageCircle },
+  { to: '/admin/content', label: 'Content', icon: BookOpen },
   { to: '/admin/tools', label: 'Tools', icon: Wrench },
   { to: '/admin/activity', label: 'Activity', icon: Activity },
 ];
@@ -136,7 +137,7 @@ function PortalLayout({ email }: { email: string }) {
         aria-label="Founder portal"
         className="safe-bottom fixed inset-x-0 bottom-0 z-20 border-t border-line/70 bg-paper/90 backdrop-blur-md [view-transition-name:tab-bar] md:hidden"
       >
-        <ul className="grid grid-cols-5 px-1 pt-2">
+        <ul className="grid grid-cols-6 px-1 pt-2">
           {TABS.map(({ to, label, short, icon: Icon, end }) => (
             <li key={to}>
               <NavLink

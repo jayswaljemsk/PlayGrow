@@ -364,6 +364,38 @@ test.describe('today’s round', () => {
   });
 });
 
+test.describe('content review', () => {
+  test('shows a game’s card and both voice scripts, and keeps a note', async ({ page }) => {
+    await openPortal(page, '/admin/content');
+    await page.getByRole('searchbox', { name: 'Search games and tips' }).fill('P-B-09');
+    await page.getByRole('button', { name: /^P-B-09 / }).click();
+    await expect(page.getByRole('heading', { name: '1–10 Number Path', level: 2 })).toBeVisible();
+    const voices = page.getByRole('region', { name: 'Voice notes' });
+    await expect(voices.getByText('P-B-09-hi.mp3')).toBeVisible();
+    await expect(voices.getByText(/Aaj ka khel bahut khaas hai/)).toBeVisible();
+    await expect(voices.getByText(/Today's game is extra special/)).toBeVisible();
+    // The test site has no recordings.
+    await expect(voices.getByText('Not uploaded yet').first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByRole('region', { name: 'What parents read' }).getByText('Safety')).toBeVisible();
+
+    await voices.getByRole('button', { name: 'Note a problem in the Hindi voice note' }).click();
+    await page.getByLabel('What’s wrong').fill('“khaas” sounds rushed');
+    await page.getByRole('button', { name: 'Save note' }).click();
+    await expect(page.getByRole('button', { name: 'Copy 1 open note' })).toBeVisible();
+    await expect(
+      page.getByText(/P-B-09 “1–10 Number Path” · Hindi voice \(P-B-09-hi\.mp3\)/).first(),
+    ).toBeVisible();
+  });
+
+  test('keeps family feedback hidden until five children have played a game', async ({ page }) => {
+    await openPortal(page, '/admin/content?item=P-A-01');
+    // Four children played Day 1; the founder's test account is left out.
+    await expect(page.getByText(/Played 4 times\. Answers appear once 5 children/)).toBeVisible();
+    await expect(page.getByText('Loved it')).toHaveCount(0);
+    await expect(page.getByText(NOTE)).toHaveCount(0);
+  });
+});
+
 test.describe('tools and layout', () => {
   test('the export button downloads two anonymous files', async ({ page }) => {
     await openPortal(page, '/admin/tools');
@@ -381,6 +413,7 @@ test.describe('tools and layout', () => {
     for (const [link, heading] of [
       ['Families', 'Families'],
       [/round/i, 'Today’s round'],
+      ['Content', 'Content'],
       ['Tools', 'Tools'],
       ['Activity', 'Activity'],
       ['Overview', 'Pilot at a glance'],
@@ -392,7 +425,14 @@ test.describe('tools and layout', () => {
 
   test('with real data, no section scrolls sideways', async ({ page }) => {
     await openPortal(page);
-    for (const path of ['/admin', '/admin/families', '/admin/round', '/admin/tools', '/admin/activity']) {
+    for (const path of [
+      '/admin',
+      '/admin/families',
+      '/admin/round',
+      '/admin/content',
+      '/admin/tools',
+      '/admin/activity',
+    ]) {
       await page.goto(path);
       await expect(page.locator('h1').first()).toBeVisible();
       const overflow = await page.evaluate(

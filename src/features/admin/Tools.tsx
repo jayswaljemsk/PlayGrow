@@ -4,7 +4,6 @@ import { useFamily } from '../../app/family';
 import { Button, Card, Notice } from '../../components/ui';
 import { type ResultScope, UserFacingError } from '../../data';
 import { flattenSurveys, toCsv } from '../../domain/pilot';
-import { AudioChecker } from '../AudioChecker';
 import { FounderMessages } from '../FounderMessages';
 import { PortalHeader } from './AdminApp';
 import { ScopeSwitch } from './shared';
@@ -63,7 +62,6 @@ export function Tools() {
           ) : null}
         </Card>
         <FounderMessages />
-        <AudioChecker />
       </div>
     </div>
   );

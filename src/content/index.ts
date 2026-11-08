@@ -18,6 +18,8 @@ const sharedContent = shared as unknown as SharedContent;
 export const getBand = (band: BandId) => bands[band];
 export const getGame = (band: BandId, day: number): Game | undefined => bands[band].games[day - 1];
 export const getMicroLessons = (): MicroLesson[] => sharedContent.microLessons;
+/** True once the script pack marks the parent-tip voice scripts APPROVED. */
+export const lessonAudioApproved = (): boolean => sharedContent.lessonAudioApproved === true;
 export const getMicroLesson = (id: string | null): MicroLesson | undefined =>
   id ? sharedContent.microLessons.find((m) => m.id === id) : undefined;
 export const keepAsideFor = (day: number) =>

@@ -6,6 +6,7 @@ export const ADMIN_TAB_PATHS: readonly string[] = [
   '/admin',
   '/admin/families',
   '/admin/round',
+  '/admin/content',
   '/admin/tools',
   '/admin/activity',
 ];

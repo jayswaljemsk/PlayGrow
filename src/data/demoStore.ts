@@ -3,6 +3,7 @@
 // Passwords are not checked or stored: demo data never leaves this browser.
 import { journeyState } from '../domain/journey';
 import { formatEmail, formatName } from '../domain/names';
+import { combineGameFeedback } from '../domain/review';
 import { ACCOUNT_EXISTS, WRONG_LOGIN } from './friendlyError';
 import {
   type Account,
@@ -401,6 +402,11 @@ export function createDemoStore(): Store {
         level_fit: count(plays.map((p) => p.levelFit)),
         skip_reasons: count(fams.flatMap((f) => f.skips.map((s) => s.reason))),
       };
+    },
+    async pilotGameFeedback(scope = 'all') {
+      requireFounder();
+      failIfAsked();
+      return combineGameFeedback(counted(scope).flatMap((f) => f.plays));
     },
   };
 }

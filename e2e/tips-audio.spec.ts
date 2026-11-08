@@ -69,8 +69,8 @@ test.describe('voice note check on the dashboard', () => {
   test('lists every missing recording', async ({ page }) => {
     await setUpFamily(page);
     await beFounder(page);
-    await page.goto('/admin/tools');
-    await page.getByRole('button', { name: 'Check recordings' }).click();
+    // The content tab checks every recording as it opens.
+    await page.goto('/admin/content');
     await expect(page.getByText('0 of 184 recordings found')).toBeVisible({ timeout: 20_000 });
     const missing = page.locator('details', { hasText: 'Missing (184)' });
     await missing.locator('summary').click();
@@ -96,8 +96,8 @@ test.describe('once recordings exist', () => {
   withAudio('the check finds them all, and tips can be heard', async ({ page }) => {
     await setUpFamily(page);
     await beFounder(page);
-    await page.goto('/admin/tools');
-    await page.getByRole('button', { name: 'Check recordings' }).click();
+    // The content tab checks every recording as it opens.
+    await page.goto('/admin/content');
     await expect(page.getByText('184 of 184 recordings found')).toBeVisible({ timeout: 20_000 });
 
     await page.goto('/today');

@@ -69,6 +69,9 @@ beforeAll(async () => {
   await db.exec(
     readFileSync(join(import.meta.dirname, 'migrations', '20261108000000_play_favourite.sql'), 'utf8'),
   );
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261108010000_game_feedback.sql'), 'utf8'),
+  );
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
       ('${A}', '{"display_name":"Asha"}'), ('${B}', '{"display_name":"Binod"}');
@@ -538,5 +541,71 @@ describe('founder portal', () => {
     expect(await family(PARENT)).toBeUndefined();
     const tags = await db.query('select 1 from admin_family_tags where user_id = $1', [PARENT]);
     expect(tags.rows).toEqual([]);
+  });
+});
+
+describe('combined feedback per game', () => {
+  const FOUNDER = '00000000-0000-4000-8000-0000000000f0';
+  const TEST_FAMILY = '00000000-0000-4000-8000-0000000000f9';
+  const families = Array.from({ length: 5 }, (_, i) => `00000000-0000-4000-8000-0000000000f${i + 1}`);
+  const NOTE = 'a private moment';
+  type Feedback = Record<string, Record<string, number>>;
+  const feedback = async (scope?: string) => {
+    const sql = scope ? `select pilot_game_feedback('${scope}') as f` : 'select pilot_game_feedback() as f';
+    const [row] = await as<{ f: Feedback }>(FOUNDER, sql);
+    return row?.f ?? {};
+  };
+
+  beforeAll(async () => {
+    const everyone = [...families, TEST_FAMILY];
+    await db.exec(`
+      insert into auth.users (id) values ('${FOUNDER}'), ${everyone.map((u) => `('${u}')`).join(', ')};
+      insert into admins (user_id) values ('${FOUNDER}');
+      insert into admin_family_tags (user_id, cohort) values ('${TEST_FAMILY}', 'test');
+      insert into consents (user_id, policy_version, is_adult, is_parent_or_guardian, pilot_research)
+        select id, '2026-11', true, true, false from auth.users where id in (${everyone.map((u) => `'${u}'`).join(', ')});
+      insert into children (id, user_id, nickname, birth_year, birth_month, band)
+        select id, id, 'Kid', 2022, 1, 'C' from auth.users where id in (${everyone.map((u) => `'${u}'`).join(', ')});
+      alter table plays disable trigger plays_rules;
+      insert into plays (user_id, child_id, day, game_id, played_on, version, enjoyment, level_fit, note)
+        select id, id, 1, 'P-C-01', '2026-11-10', 'full', 'happy', 'hard', '${NOTE}'
+        from auth.users where id in (${everyone.map((u) => `'${u}'`).join(', ')});
+      insert into plays (user_id, child_id, day, game_id, played_on, version, enjoyment, level_fit)
+        values ('${families[0]}', '${families[0]}', 2, 'P-C-02', '2026-11-11', 'short', 'sad', 'easy');
+      alter table plays enable trigger plays_rules;
+    `);
+  });
+
+  it('adds up each game, leaving out test families', async () => {
+    const f = await feedback();
+    expect(f['P-C-01']).toEqual({
+      plays: 5,
+      short: 0,
+      happy: 5,
+      neutral: 0,
+      sad: 0,
+      easy: 0,
+      right: 0,
+      hard: 5,
+    });
+  });
+
+  it('shows only a count while fewer than five have played', async () => {
+    expect((await feedback())['P-C-02']).toEqual({ plays: 1 });
+  });
+
+  it('never carries notes or who played', async () => {
+    const text = JSON.stringify(await feedback());
+    expect(text).not.toContain(NOTE);
+    for (const id of families) expect(text).not.toContain(id);
+  });
+
+  it('can narrow to recruited families', async () => {
+    expect((await feedback('recruited'))['P-C-01']).toBeUndefined();
+  });
+
+  it('is for founders only', async () => {
+    await expect(as(families[0] ?? '', 'select pilot_game_feedback()')).rejects.toThrow(/Not allowed/);
+    await expect(as(null, 'select pilot_game_feedback()')).rejects.toThrow(/permission denied/);
   });
 });

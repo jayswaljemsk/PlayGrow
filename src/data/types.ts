@@ -1,4 +1,5 @@
 import type { BandId } from '../content/types';
+import type { GameFeedback } from '../domain/review';
 
 export type Language = 'hi' | 'en';
 export type Who = 'mummy' | 'papa' | 'grandparent' | 'sibling' | 'other';
@@ -199,6 +200,11 @@ export interface Store {
   adminRecord(familyId: string, action: AdminRecordAction, kind?: string): Promise<void>;
   adminActivity(): Promise<AdminLogEntry[]>;
   pilotSummary(scope?: ResultScope): Promise<Record<string, unknown>>;
+  /**
+   * Combined family feedback per game id. Founders only. Throws NotSetUpError
+   * until the database update that adds it has been run.
+   */
+  pilotGameFeedback(scope?: ResultScope): Promise<Record<string, GameFeedback>>;
   /** Anonymous plays and surveys of research opt-ins. Founders only. */
   pilotExport(
     scope?: ResultScope,
@@ -206,3 +212,6 @@ export interface Store {
 }
 
 export class UserFacingError extends Error {}
+
+/** A founder feature whose database update hasn't been run yet. */
+export class NotSetUpError extends UserFacingError {}

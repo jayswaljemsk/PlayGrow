@@ -1,12 +1,14 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import type { BandId } from '../content/types';
 import { formatEmail, formatName } from '../domain/names';
+import type { GameFeedback } from '../domain/review';
 import { config } from '../lib/env';
 import { ACCOUNT_EXISTS, friendlyMessage, WRONG_CURRENT_PASSWORD } from './friendlyError';
 import {
   type Account,
   type AdminFamily,
   type Child,
+  NotSetUpError,
   type Play,
   POLICY_VERSION,
   type Profile,
@@ -472,6 +474,15 @@ export function createSupabaseStore(): Store {
       const { data, error } = await sb.rpc('pilot_summary', { scope });
       founderOnly(error);
       return data as Record<string, unknown>;
+    },
+    async pilotGameFeedback(scope = 'all') {
+      const { data, error } = await sb.rpc('pilot_game_feedback', { scope });
+      // PostgREST's answer when the function doesn't exist yet.
+      if (error && /PGRST202|Could not find the function/i.test(`${error.code ?? ''} ${error.message}`)) {
+        throw new NotSetUpError('This needs a one-time database update.');
+      }
+      founderOnly(error);
+      return (data ?? {}) as Record<string, GameFeedback>;
     },
   };
 }

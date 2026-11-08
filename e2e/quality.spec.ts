@@ -147,7 +147,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
       for (const path of SIGNED_IN) await checkPage(page, path, `${path} after playing`);
       await beFounder(page);
-      for (const path of ['/admin', '/admin/families', '/admin/round', '/admin/tools', '/admin/activity']) {
+      for (const path of [
+        '/admin',
+        '/admin/families',
+        '/admin/round',
+        '/admin/content',
+        '/admin/tools',
+        '/admin/activity',
+      ]) {
         await checkPage(page, path, path);
       }
 
