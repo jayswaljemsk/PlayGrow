@@ -9,6 +9,7 @@ import {
   PullIndicator,
   prepareTabSlide,
   scrollTopIfCurrent,
+  usePageEntrance,
   useShellGestures,
 } from '../../app/gestures';
 import { cx, Logo } from '../../components/ui';
@@ -164,18 +165,9 @@ function PortalLayout({ email }: { email: string }) {
 /** Each portal page slides in from its tab's side, or fades in. */
 function PortalPage({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const previous = useRef<string | null>(null);
-  const slide = tabSlide(previous.current, pathname, ADMIN_TAB_PATHS);
-  useEffect(() => {
-    previous.current = pathname;
-  }, [pathname]);
+  const entrance = usePageEntrance(pathname, (from, to) => tabSlide(from, to, ADMIN_TAB_PATHS));
   return (
-    <div
-      key={pathname}
-      className={
-        slide === 'left' ? 'animate-tab-left' : slide === 'right' ? 'animate-tab-right' : 'animate-fade'
-      }
-    >
+    <div key={pathname} className={entrance}>
       {children}
     </div>
   );

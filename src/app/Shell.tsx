@@ -8,7 +8,14 @@ import { tabSlide } from '../domain/gestures';
 import { journeyState } from '../domain/journey';
 import { DemoBanner, FullPageSpinner, LoadFailed } from './chrome';
 import { useFamily } from './family';
-import { PullIndicator, prepareTabSlide, scrollTopIfCurrent, TAB_PATHS, useShellGestures } from './gestures';
+import {
+  PullIndicator,
+  prepareTabSlide,
+  scrollTopIfCurrent,
+  TAB_PATHS,
+  usePageEntrance,
+  useShellGestures,
+} from './gestures';
 import { AppUiProvider, useAppUi } from './ui';
 
 /** Gate: signed in → consented → at least one child. Otherwise route to the right step. */
@@ -124,15 +131,13 @@ function ShellLayout() {
 
 function PageTransition({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const previous = useRef<string | null>(null);
-  const from = previous.current;
   // Opening a topic page (Family → Children) moves forward; returning moves back.
-  const slide =
-    tabSlide(from, pathname) ??
-    (from && pathname.startsWith(`${from}/`) ? 'left' : from?.startsWith(`${pathname}/`) ? 'right' : null);
-  useEffect(() => {
-    previous.current = pathname;
-  }, [pathname]);
+  const entrance = usePageEntrance(
+    pathname,
+    (from, to) =>
+      tabSlide(from, to) ??
+      (from && to.startsWith(`${from}/`) ? 'left' : from?.startsWith(`${to}/`) ? 'right' : null),
+  );
   // Every new page starts at the top (the browser would otherwise keep the
   // previous page's scroll position, e.g. Family opening half-way down).
   // biome-ignore lint/correctness/useExhaustiveDependencies: must re-run whenever the page changes
@@ -142,12 +147,7 @@ function PageTransition({ children }: { children: ReactNode }) {
   return (
     // Moving between tabs slides in from that side; anything else fades. The slide only
     // lasts while it runs, so fixed bars inside a page are never trapped afterwards.
-    <div
-      key={pathname}
-      className={
-        slide === 'left' ? 'animate-tab-left' : slide === 'right' ? 'animate-tab-right' : 'animate-fade'
-      }
-    >
+    <div key={pathname} className={entrance}>
       {children}
     </div>
   );

@@ -58,6 +58,32 @@ export function prepareTabSlide(direction: 'left' | 'right', dragX = 0): boolean
   return true;
 }
 
+/**
+ * The class a newly shown page enters with, worked out once per page and then kept.
+ * Keeping it matters: a class that changes later (a re-render, or a paired slide
+ * finishing) would start the animation again and the page would arrive twice.
+ * When the paired slide is already moving the page, the page adds no motion of its own.
+ */
+export function usePageEntrance(
+  pathname: string,
+  slideFor: (from: string | null, to: string) => 'left' | 'right' | null,
+): string {
+  const shown = useRef<{ pathname: string; className: string } | null>(null);
+  if (shown.current?.pathname !== pathname) {
+    const slide = slideFor(shown.current?.pathname ?? null, pathname);
+    const paired = Boolean(document.documentElement.dataset.slide);
+    const className = paired
+      ? ''
+      : slide === 'left'
+        ? 'animate-tab-left'
+        : slide === 'right'
+          ? 'animate-tab-right'
+          : 'animate-fade';
+    shown.current = { pathname, className };
+  }
+  return shown.current.className;
+}
+
 export function useShellGestures(
   area: RefObject<HTMLElement | null>,
   onRefresh: () => Promise<unknown>,

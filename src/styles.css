@@ -333,10 +333,8 @@
 /* Paired slide between tabs, where the browser supports view transitions: the old
    and new pages move together, continuing from wherever the finger let go
    (--drag-x). The header and tab bar have their own names, so they stay still and
-   stay on top. */
-html[data-slide] main > div {
-  animation: none;
-}
+   stay on top. The page itself then enters with no animation of its own
+   (usePageEntrance), so nothing replays when the slide ends. */
 ::view-transition-group(page) {
   animation: none;
 }

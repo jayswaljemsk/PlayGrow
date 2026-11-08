@@ -198,6 +198,61 @@ test('the tab bar stays in place while a page is dragged, and the screen never g
   await expect.poll(() => page.evaluate(() => document.documentElement.dataset.slide ?? 'none')).toBe('none');
 });
 
+/** Counts each time a page's own entrance animation starts, from now on. */
+async function countPageEntrances(page: Page) {
+  await page.evaluate(() => {
+    const w = window as unknown as { entrances: number };
+    w.entrances = 0;
+    document.addEventListener(
+      'animationstart',
+      (e) => {
+        if (e.target instanceof Element && e.target.matches('main > div')) w.entrances += 1;
+      },
+      true,
+    );
+  });
+  return () => page.evaluate(() => (window as unknown as { entrances: number }).entrances);
+}
+
+test('a tab arrives once: no second slide after a swipe, a tab press or a refresh', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/today');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.waitForTimeout(500);
+  const entrances = await countPageEntrances(page);
+
+  await swipeLeft(page);
+  await expect(page).toHaveURL(/\/journey$/);
+  // Past the moment the paired slide tidies up (0.7 s), when the old bug replayed it.
+  await page.waitForTimeout(1200);
+  expect(await entrances()).toBe(0);
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Moments' }).click();
+  await expect(page).toHaveURL(/\/moments$/);
+  await page.waitForTimeout(1200);
+  expect(await entrances()).toBe(0);
+
+  // A refresh re-draws the shell; the page must not fade in again.
+  const status = page.getByRole('status').filter({ hasText: 'Refreshing' });
+  await drag(page, [200, 200], [205, 520]);
+  await expect(status).toHaveCount(1);
+  await expect(status).toHaveCount(0, { timeout: 5_000 });
+  await page.waitForTimeout(400);
+  expect(await entrances()).toBe(0);
+});
+
+test('a Family topic page still slides in, once', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/family');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.waitForTimeout(500);
+  const entrances = await countPageEntrances(page);
+  await page.getByRole('link', { name: /Reminders & voice/ }).click();
+  await expect(page).toHaveURL(/\/family\/details$/);
+  await page.waitForTimeout(1200);
+  expect(await entrances()).toBe(1);
+});
+
 test('founders can swipe between the portal tabs too', async ({ page }) => {
   await setUpFamily(page);
   await beFounder(page);
