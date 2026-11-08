@@ -1,8 +1,14 @@
 // Turns an approved voice script into what the voice model reads. The words must
 // never change: only pause cues are added, and safety lines get their own direction.
+import { createHash } from 'node:crypto';
 
 export const VOICE_ID = 'en-us-rina';
 export const VOICE_MODEL = 'gemini-3.8-flash-tts';
+/** Has its own daily limit. English notes use it; the founder approved how it sounds on 8 Nov 2026. */
+export const VOICE_MODEL_LITE = 'gemini-3.8-flash-lite-tts';
+
+/** Hindi keeps the better model; English uses Lite, so the two never share a daily limit. */
+export const voiceModelFor = (language: 'hi' | 'en') => (language === 'en' ? VOICE_MODEL_LITE : VOICE_MODEL);
 
 /** The same in every file, so she always sounds like one person. */
 export const CHARACTER =
@@ -14,6 +20,14 @@ export const SAFETY_DIRECTION =
   'The same warm young Indian mother, with natural Indian pronunciation. Now she slows down and turns gently serious: ' +
   'calm, caring and clear, so the parent really takes this in. No smile in her voice here. Not stern, not frightening.';
 
+/** Micro-lessons are a parent tip, not a game: the same warm voice, calmer and a touch slower. */
+export const LESSON_DIRECTION: Direction = {
+  mood:
+    'This is a short tip for the parent, not a game for the child. She speaks one to one, like sharing ' +
+    'something useful she learned: warm, encouraging and unhurried, a little calmer than when she leads a game. ' +
+    'Clear on the key words, gently pausing at each "…". Never preachy, never like a lecture.',
+};
+
 export interface Direction {
   /** How this game should feel, added to her character. */
   mood: string;
@@ -24,6 +38,20 @@ export interface Direction {
 export interface Segment {
   text: string;
   style: string;
+}
+
+/**
+ * Where a finished part is kept. The id changes when the words or direction change,
+ * so an old part is never reused by mistake.
+ */
+export function partFileName(name: string, index: number, segment: Segment, model = VOICE_MODEL) {
+  // Parts from the main model keep their original names; any other model gets its own.
+  const from = model === VOICE_MODEL ? '' : `${model}\n`;
+  const id = createHash('sha256')
+    .update(`${from}${segment.style}\n${segment.text}`)
+    .digest('hex')
+    .slice(0, 10);
+  return `${name}.${index}.${id}.wav`;
 }
 
 const addOpeningPause = (text: string) => text.replace(/^(.*?[.!?])\s+/s, '$1 <short pause> ');

@@ -229,17 +229,23 @@ export function parseBandFile(md: string): BandContent {
 
 export function parseIndexFile(md: string): SharedContent {
   const microLessons: MicroLesson[] = [];
-  const re = /^\*\*ML(\d+) · Day (\d+) — (.+?)\*\*\n\*"(.+?)"\*\n(.+)$/gm;
+  const re =
+    /^\*\*ML(\d+) · Day (\d+) — (.+?)\*\*\n\*"(.+?)"\*\n(.+)(?:\n\*\*🎧 Audio — Hinglish:\*\* "(.+)"\n\*\*🎧 Audio — English:\*\* "(.+)")?$/gm;
   for (const m of md.matchAll(re)) {
+    const hi = m[6]?.trim();
+    const en = m[7]?.trim();
     microLessons.push({
       id: `ML${m[1]}`,
       day: Number(m[2]),
       title: (m[3] ?? '').trim(),
       lineHi: (m[4] ?? '').trim(),
       body: (m[5] ?? '').trim(),
+      ...(hi && en ? { audioScript: { hi, en } } : {}),
     });
   }
   if (microLessons.length !== 12) throw new Error(`Expected 12 micro-lessons, got ${microLessons.length}`);
+  // Spoken scripts are only voiced once the section says they are approved.
+  const lessonAudioApproved = /^> \*\*Audio status: APPROVED\.\*\*/m.test(md);
 
   const keepAside: KeepAsideWeek[] = [];
   const weekRe = /^\*\*Week (\d+) \(Days[^)]*\)\*\*\n\|.*\n\|[-| ]+\n\|(.+)\|$/gm;
@@ -253,5 +259,5 @@ export function parseIndexFile(md: string): SharedContent {
     });
   }
   if (keepAside.length !== 3) throw new Error(`Expected 3 keep-aside weeks, got ${keepAside.length}`);
-  return { microLessons, keepAside };
+  return { microLessons, keepAside, lessonAudioApproved };
 }

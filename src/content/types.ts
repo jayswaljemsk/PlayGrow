@@ -76,6 +76,8 @@ export interface MicroLesson {
   title: string;
   lineHi: string;
   body: string;
+  /** What the voice note says, when a spoken script has been written. */
+  audioScript?: { hi: string; en: string };
 }
 
 export interface KeepAsideWeek {
@@ -87,4 +89,6 @@ export interface KeepAsideWeek {
 export interface SharedContent {
   microLessons: MicroLesson[];
   keepAside: KeepAsideWeek[];
+  /** True once the script pack marks the micro-lesson voice scripts APPROVED. */
+  lessonAudioApproved: boolean;
 }

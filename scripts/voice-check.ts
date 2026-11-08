@@ -2,6 +2,7 @@
 // Gemini transcribe each one so it can be compared with the approved script.
 //   npx tsx scripts/voice-check.ts            every file in voice-output
 //   npx tsx scripts/voice-check.ts P-A-02-hi  just the files named
+//   npx tsx scripts/voice-check.ts --trial    the test notes in voice-output/trials
 // This catches missing words, spoken cues and damaged audio. It can't judge how
 // natural she sounds, so it doesn't replace a person listening.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -9,7 +10,8 @@ import { join } from 'node:path';
 import { soundOf, wordMatch, wordsToCompare } from './voice-plan';
 
 const ROOT = join(import.meta.dirname, '..');
-const OUT = join(ROOT, 'voice-output');
+// --trial checks voice-output/trials instead.
+const OUT = join(ROOT, 'voice-output', ...(process.argv.includes('--trial') ? ['trials'] : []));
 const MODEL = process.env.VOICE_CHECK_MODEL ?? 'gemini-3.5-flash-lite';
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
@@ -20,6 +22,14 @@ const key = readFileSync(join(ROOT, '.env.local'), 'utf8')
   .trim();
 
 function script(name: string): string {
+  const lesson = /^ML(\d{2})-(hi|en)$/.exec(name);
+  if (lesson) {
+    const shared = JSON.parse(readFileSync(join(ROOT, 'src/content/generated/shared.json'), 'utf8')) as {
+      microLessons: { id: string; audioScript?: Record<string, string> }[];
+    };
+    const id = `ML${Number(lesson[1])}`;
+    return shared.microLessons.find((m) => m.id === id)?.audioScript?.[lesson[2] ?? ''] ?? '';
+  }
   const [, band = '', day = '', language = 'hi'] = /^P-([A-D])-(\d{2})-(hi|en)$/.exec(name) ?? [];
   const file = join(ROOT, 'src/content/generated', `band-${band.toLowerCase()}.json`);
   const games = JSON.parse(readFileSync(file, 'utf8')).games as {
@@ -86,7 +96,7 @@ async function transcribe(wav: Buffer, language: string): Promise<string> {
   }
 }
 
-const named = process.argv.slice(2);
+const named = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const files = named.length
   ? named
   : readdirSync(OUT)
@@ -94,6 +104,16 @@ const files = named.length
       .map((f) => f.replace('.wav', ''));
 
 const report: Record<string, unknown>[] = [];
+// Earlier results for files not checked this time are kept, so the report covers every note.
+const reportFile = join(OUT, 'check-report.json');
+const earlier = (existsSync(reportFile) ? JSON.parse(readFileSync(reportFile, 'utf8')) : []) as {
+  name: string;
+}[];
+const saveReport = () =>
+  writeFileSync(
+    reportFile,
+    JSON.stringify([...earlier.filter((e) => !files.includes(e.name)), ...report], null, 2),
+  );
 for (const name of files) {
   const path = join(OUT, `${name}.wav`);
   if (!existsSync(path)) continue;
@@ -132,7 +152,7 @@ for (const name of files) {
       `${match.missing.length ? `, missing: ${match.missing.slice(0, 8).join(' ')}` : ''}` +
       `${problems.length ? `  <-- ${problems.join(', ')}` : ''}`,
   );
-  writeFileSync(join(OUT, 'check-report.json'), JSON.stringify(report, null, 2));
+  saveReport();
   await sleep(4_000);
 }
 const flagged = report.filter((r) => (r.problems as string[]).length);
