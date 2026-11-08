@@ -10,6 +10,7 @@ type Pending =
       play: Play;
     }
   | { type: 'feedback'; playId: string; feedback: Feedback }
+  | { type: 'favourite'; playId: string; favourite: boolean }
   | { type: 'skip'; input: { childId: string; skippedOn: string; reason: SkipReason } };
 
 const PREFIX = 'playgrow-';
@@ -92,6 +93,8 @@ export function withOffline(inner: Store): Store {
             });
           } else if (item.type === 'feedback') {
             await inner.saveFeedback(item.playId, item.feedback);
+          } else if (item.type === 'favourite') {
+            await inner.setFavourite(item.playId, item.favourite);
           } else {
             await inner.logSkip(item.input);
           }
@@ -134,10 +137,11 @@ export function withOffline(inner: Store): Store {
       const plays = [...server];
       for (const item of queue()) {
         if (item.type === 'play' && !plays.some((p) => p.id === item.play.id)) plays.push(item.play);
-        if (item.type === 'feedback') {
+        if (item.type === 'feedback' || item.type === 'favourite') {
           const i = plays.findIndex((p) => p.id === item.playId);
           const existing = plays[i];
-          if (existing) plays[i] = { ...existing, ...item.feedback };
+          const change = item.type === 'feedback' ? item.feedback : { favourite: item.favourite };
+          if (existing) plays[i] = { ...existing, ...change };
         }
       }
       return plays;
@@ -159,6 +163,14 @@ export function withOffline(inner: Store): Store {
       } catch (err) {
         if (!isOfflineError(err)) throw err;
         enqueue({ type: 'feedback', playId, feedback });
+      }
+    },
+    async setFavourite(playId, favourite) {
+      try {
+        await inner.setFavourite(playId, favourite);
+      } catch (err) {
+        if (!isOfflineError(err)) throw err;
+        enqueue({ type: 'favourite', playId, favourite });
       }
     },
     async logSkip(input) {

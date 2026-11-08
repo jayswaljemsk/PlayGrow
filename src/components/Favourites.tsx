@@ -3,12 +3,13 @@ import { Link } from 'react-router';
 import { useChildJourney } from '../app/family';
 import { getGame } from '../content';
 import type { Child } from '../data';
+import { isFavourite } from '../domain/favourites';
 import { AreaArt } from './AreaArt';
 import { Card } from './ui';
 
 /**
- * Games rated "Loved it", for the Favourite Replay on Days 14 and 20 and for
- * Moments. Newest first; empty when nothing has been rated yet.
+ * Games the parent hearted, or rated "Loved it" without changing the heart, for the
+ * Favourite Replay on Days 14 and 20 and for Moments. Newest first.
  */
 export function Favourites({
   child,
@@ -21,7 +22,7 @@ export function Favourites({
 }) {
   const { plays } = useChildJourney(child);
   const games = plays
-    .filter((p) => p.enjoyment === 'happy')
+    .filter(isFavourite)
     .reverse()
     .map((p) => getGame(child.band, p.day))
     .filter((g) => g !== undefined);
@@ -33,7 +34,8 @@ export function Favourites({
       {hint ? <p className="mb-3 text-sm text-ink-3">{hint}</p> : <div className="mb-3" />}
       {games.length === 0 ? (
         <Card className="p-5 text-[15px] leading-relaxed text-ink-2">
-          Games your child loves will collect here. After a game, tap “Loved it”.
+          Games your child loves will collect here. Tap the heart on a game you’ve played, or choose “Loved
+          it” after playing.
         </Card>
       ) : (
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">

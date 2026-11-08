@@ -308,6 +308,11 @@ export function createDemoStore(): Store {
       commit();
       return play;
     },
+    async setFavourite(playId, favourite) {
+      const p = family().plays.find((x) => x.id === playId);
+      if (p) p.favourite = favourite;
+      commit();
+    },
     async saveFeedback(playId, feedback) {
       const p = family().plays.find((x) => x.id === playId);
       if (p) Object.assign(p, feedback);

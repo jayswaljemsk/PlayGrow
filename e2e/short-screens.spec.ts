@@ -162,16 +162,3 @@ test('survey number buttons have their number in the middle', async ({ page }) =
   await page.getByRole('button', { name: 'Start' }).click();
   await expect(page.getByRole('button', { name: '3', exact: true })).toHaveCSS('text-align', 'center');
 });
-
-test('sharing a game still gives something to send when new tabs are blocked', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await freezeDate(page);
-  await seedTwoChildren(page);
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
-    window.open = () => null;
-  });
-  await page.goto('/play/c1/1');
-  await page.getByRole('button', { name: 'Share with family' }).click();
-  await expect(page.getByText('Game copied')).toBeVisible();
-});

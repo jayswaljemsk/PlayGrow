@@ -4,10 +4,10 @@ import {
   Check,
   ChevronDown,
   Eye,
+  Heart,
   Lightbulb,
   MoonStar,
   Play as PlayIcon,
-  Share2,
   ShieldAlert,
   Sparkles,
   X,
@@ -27,16 +27,15 @@ import { AreaChip, Button, Card, cx, EvidenceStars, evidenceText, Md, Notice, Sh
 import { getBand, getGame, getMicroLesson, personalizeGame } from '../content';
 import type { BandInfo, Game } from '../content/types';
 import { type Play as PlayRow, UserFacingError } from '../data';
+import { isFavourite } from '../domain/favourites';
 import { dayStatus, levelHint } from '../domain/journey';
-import { gameMessage, hasOwnSafetyLine } from '../domain/messages';
-import { shareWasCancelled } from '../domain/shareApp';
+import { hasOwnSafetyLine } from '../domain/messages';
 import { useBackToClose } from '../lib/backToClose';
 import { useDialogFocus } from '../lib/useDialogFocus';
 
 export function Play() {
   const { childId = '', day: dayParam = '' } = useParams();
   const { children: kids, profile, store } = useFamily();
-  const { toast } = useAppUi();
   const child = kids.find((c) => c.id === childId);
   const { state, plays } = useChildJourney(child);
   const day = Number(dayParam);
@@ -66,32 +65,8 @@ export function Play() {
   const hint = isReplay ? null : levelHint(lastRated);
   const hintText = hint === 'easier' ? game.easier : hint === 'harder' ? game.harder : null;
 
-  async function share() {
-    if (!game || !child) return;
-    const text = gameMessage(game, getBand(child.band).band);
-    store.track('share_card_sent', { game: game.id });
-    if (navigator.share) {
-      try {
-        await navigator.share({ title: game.title, text });
-        return;
-      } catch (err) {
-        // Backing out means they changed their mind, so don't open WhatsApp anyway.
-        if (shareWasCancelled(err)) return;
-      }
-    }
-    const opened = window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    if (opened) {
-      opened.opener = null;
-      return;
-    }
-    // Some in-app browsers block new tabs, so the parent still gets something to send.
-    try {
-      await navigator.clipboard.writeText(text);
-      toast('Game copied. Paste it in WhatsApp or any chat.');
-    } catch {
-      toast('Couldn’t share from this browser. Try opening PlayGrow in Chrome.');
-    }
-  }
+  // A game can be hearted once it has been played.
+  const played = plays.find((p) => p.day === day);
 
   const actionProps: ActionProps = {
     isReplay,
@@ -109,13 +84,7 @@ export function Play() {
         >
           <ArrowLeft className="size-4" /> Back
         </Link>
-        <button
-          type="button"
-          onClick={share}
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold text-neel hover:bg-neel-soft"
-        >
-          <Share2 className="size-4" /> Share with family
-        </button>
+        {played ? <FavouriteButton play={played} /> : null}
       </div>
 
       <Header
@@ -483,6 +452,50 @@ function Tip({ label, text }: { label: string; text: string }) {
         <Md text={text} />
       </p>
     </div>
+  );
+}
+
+/* ---------------------------------------------------------- Favourite */
+
+function FavouriteButton({ play }: { play: PlayRow }) {
+  const { store, refresh } = useFamily();
+  const { toast } = useAppUi();
+  const saved = isFavourite(play);
+  // Shows the change at once; the saved value takes over once it is back.
+  const [shown, setShown] = useState(saved);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => setShown(saved), [saved]);
+
+  async function toggle() {
+    const next = !shown;
+    setShown(next);
+    setBusy(true);
+    try {
+      await store.setFavourite(play.id, next);
+      await refresh();
+      toast(next ? 'Added to Favourites' : 'Removed from Favourites');
+    } catch (err) {
+      setShown(!next);
+      toast(err instanceof UserFacingError ? err.message : 'That didn’t save. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={busy}
+      aria-pressed={shown}
+      className={cx(
+        'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-semibold transition active:scale-95',
+        shown ? 'bg-terra-soft text-terra' : 'text-ink-2 hover:bg-paper-2',
+      )}
+    >
+      <Heart className={cx('size-4', shown && 'fill-current')} />
+      {shown ? 'Favourite' : 'Add to favourites'}
+    </button>
   );
 }
 

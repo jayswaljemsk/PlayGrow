@@ -66,6 +66,9 @@ beforeAll(async () => {
   await db.exec(
     readFileSync(join(import.meta.dirname, 'migrations', '20261107020000_founder_portal.sql'), 'utf8'),
   );
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261108000000_play_favourite.sql'), 'utf8'),
+  );
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
       ('${A}', '{"display_name":"Asha"}'), ('${B}', '{"display_name":"Binod"}');
@@ -170,6 +173,16 @@ describe('database security rules', () => {
     await expect(as(A, 'update plays set day = 5 where day = 1')).rejects.toThrow(/permission denied/);
     await expect(as(A, `update children set band = 'D'`)).rejects.toThrow(/permission denied/);
     await expect(as(A, 'delete from consents')).rejects.toThrow(/permission denied/);
+  });
+
+  it('lets parents heart their own played games, and no one else’s', async () => {
+    await as(A, 'update plays set favourite = true where day = 1');
+    expect(await as(A, 'select favourite from plays where day = 1')).toEqual([{ favourite: true }]);
+    await as(A, 'update plays set favourite = false where day = 1');
+    expect(await as(A, 'select favourite from plays where day = 1')).toEqual([{ favourite: false }]);
+    // Family B's update finds nothing to change, so A's choice stays.
+    await as(B, 'update plays set favourite = true');
+    expect(await as(A, 'select favourite from plays where day = 1')).toEqual([{ favourite: false }]);
   });
 
   it('keeps the founder summary for admins only', async () => {

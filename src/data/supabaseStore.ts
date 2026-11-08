@@ -33,6 +33,7 @@ interface PlayRow {
   enjoyment: Play['enjoyment'];
   level_fit: Play['levelFit'];
   note: string | null;
+  favourite: boolean | null;
 }
 
 const toChild = (r: ChildRow): Child => ({
@@ -54,6 +55,7 @@ const toPlay = (r: PlayRow): Play => ({
   enjoyment: r.enjoyment,
   levelFit: r.level_fit,
   note: r.note,
+  favourite: r.favourite,
 });
 
 /** Turn database/auth errors into short, kind messages. Raw details stay in the console. */
@@ -343,7 +345,7 @@ export function createSupabaseStore(): Store {
     async listPlays() {
       const { data, error } = await sb
         .from('plays')
-        .select('id, child_id, day, game_id, played_on, version, who, enjoyment, level_fit, note')
+        .select('id, child_id, day, game_id, played_on, version, who, enjoyment, level_fit, note, favourite')
         .order('day');
       friendly(error);
       return (data as PlayRow[]).map(toPlay);
@@ -360,7 +362,7 @@ export function createSupabaseStore(): Store {
           played_on: input.playedOn,
           version: input.version,
         })
-        .select('id, child_id, day, game_id, played_on, version, who, enjoyment, level_fit, note')
+        .select('id, child_id, day, game_id, played_on, version, who, enjoyment, level_fit, note, favourite')
         .single();
       friendly(error);
       return toPlay(data as PlayRow);
@@ -378,6 +380,11 @@ export function createSupabaseStore(): Store {
         console.error('[supabase] feedback update matched', data?.length ?? 0, 'rows');
         throw new UserFacingError('Your feedback could not be saved. Please try again.');
       }
+    },
+    async setFavourite(playId, favourite) {
+      const { data, error } = await sb.from('plays').update({ favourite }).eq('id', playId).select('id');
+      friendly(error);
+      if (data?.length !== 1) throw new UserFacingError('That didn’t save. Please try again.');
     },
     async logSkip(input) {
       const { error } = await sb.from('skips').upsert(

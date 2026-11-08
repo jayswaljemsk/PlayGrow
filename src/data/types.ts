@@ -103,6 +103,8 @@ export interface Play {
   enjoyment: Enjoyment | null;
   levelFit: LevelFit | null;
   note: string | null;
+  /** The parent's heart: true or false once chosen, empty until then (see isFavourite). */
+  favourite?: boolean | null;
 }
 
 export interface Feedback {
@@ -182,6 +184,7 @@ export interface Store {
     version: 'full' | 'short';
   }): Promise<Play>;
   saveFeedback(playId: string, feedback: Feedback): Promise<void>;
+  setFavourite(playId: string, favourite: boolean): Promise<void>;
   logSkip(input: { childId: string; skippedOn: string; reason: SkipReason }): Promise<void>;
 
   track(name: EventName, props?: Record<string, string | number | boolean>): void;
