@@ -210,3 +210,20 @@ test('founders can swipe between the portal tabs too', async ({ page }) => {
   await swipeRight(page);
   await expect(page).toHaveURL(/\/admin\/families$/);
 });
+
+test('pressing the tab you are on takes you back to the top', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/journey');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.evaluate(() => window.scrollTo(0, 900));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Journey' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page).toHaveURL(/\/journey$/);
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+
+  // Pressing a different tab still switches tabs.
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Moments' }).click();
+  await expect(page).toHaveURL(/\/moments$/);
+});

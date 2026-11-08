@@ -1,5 +1,7 @@
 # PlayGrow
 
+**Live app: [playgrow.app-devs.workers.dev](https://playgrow.app-devs.workers.dev)** · 20-day community pilot
+
 One small game a day, with things already in your home. PlayGrow is a mobile-first web app (installable PWA) for parents of children aged 2–5. The parent reads or listens to today's game in about a minute, puts the phone down, and plays.
 
 This repository is the **20-day community pilot** build: free, no payments, 80 games (20 days × 4 age bands), and the pilot features from research Doc 08: voice notes, Phone-Down Mode, 3-tap feedback, Busy Parent SOS, Calm Corner and Moment Notes.
@@ -66,7 +68,7 @@ Later, to cut bandwidth costs, voice notes can move to Cloudflare R2 (see the co
 | `npm run check` | Content build, type-check, lint, unit and database tests |
 | `npm run e2e` | Browser tests against a demo-mode production build (Brave locally, Chromium in CI). First run in CI style: `npx playwright install chromium` |
 | `npm run build` | Production build into `dist/` |
-| `npm run deploy` | Build and deploy to Cloudflare |
+| `npm run deploy` | Build, deploy to Cloudflare, and record it on GitHub as a production deployment |
 
 Deployment and Supabase setup: see [docs/SETUP.md](docs/SETUP.md). Launch plan and readiness checklist: see [docs/PILOT_ROLLOUT.md](docs/PILOT_ROLLOUT.md).
 

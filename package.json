@@ -12,7 +12,7 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "check": "npm run content && npm run typecheck && biome check . && vitest run",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run build && wrangler deploy && tsx scripts/record-deploy.ts",
     "cf-typegen": "wrangler types worker/env.d.ts"
   },
   "type": "module",

@@ -8,7 +8,7 @@ import { tabSlide } from '../domain/gestures';
 import { journeyState } from '../domain/journey';
 import { DemoBanner, FullPageSpinner, LoadFailed } from './chrome';
 import { useFamily } from './family';
-import { PullIndicator, prepareTabSlide, TAB_PATHS, useShellGestures } from './gestures';
+import { PullIndicator, prepareTabSlide, scrollTopIfCurrent, TAB_PATHS, useShellGestures } from './gestures';
 import { AppUiProvider, useAppUi } from './ui';
 
 /** Gate: signed in → consented → at least one child. Otherwise route to the right step. */
@@ -168,7 +168,11 @@ function BottomTabs() {
             <NavLink
               to={to}
               viewTransition
-              onClick={() => {
+              onClick={(e) => {
+                if (scrollTopIfCurrent(pathname, to)) {
+                  e.preventDefault();
+                  return;
+                }
                 const direction = tabSlide(pathname, to);
                 if (direction) prepareTabSlide(direction);
               }}
@@ -201,6 +205,7 @@ function BottomTabs() {
 }
 
 function Sidebar() {
+  const { pathname } = useLocation();
   const { sosUnlocked, calmUnlocked, openSos, openCalm } = useAppUi();
   const { profile, account } = useFamily();
   return (
@@ -222,6 +227,9 @@ function Sidebar() {
             <li key={to}>
               <NavLink
                 to={to}
+                onClick={(e) => {
+                  if (scrollTopIfCurrent(pathname, to)) e.preventDefault();
+                }}
                 className={({ isActive }) =>
                   cx(
                     'group flex flex-col items-center gap-1 rounded-2xl px-2 py-2.5 text-[11px] font-semibold transition lg:flex-row lg:gap-3 lg:px-4 lg:text-[15px]',

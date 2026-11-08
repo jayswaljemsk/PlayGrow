@@ -4,7 +4,13 @@ import { type ReactNode, useEffect, useRef } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router';
 import { DemoBanner, FullPageSpinner } from '../../app/chrome';
 import { useFamily } from '../../app/family';
-import { ADMIN_TAB_PATHS, PullIndicator, prepareTabSlide, useShellGestures } from '../../app/gestures';
+import {
+  ADMIN_TAB_PATHS,
+  PullIndicator,
+  prepareTabSlide,
+  scrollTopIfCurrent,
+  useShellGestures,
+} from '../../app/gestures';
 import { cx, Logo } from '../../components/ui';
 import { tabSlide } from '../../domain/gestures';
 
@@ -55,7 +61,11 @@ function PortalLayout({ email }: { email: string }) {
   const queryClient = useQueryClient();
   const main = useRef<HTMLElement>(null);
   const { pull, refreshing } = useShellGestures(main, () => queryClient.invalidateQueries(), ADMIN_TAB_PATHS);
-  const slideFor = (to: string) => () => {
+  const slideFor = (to: string) => (e: React.MouseEvent) => {
+    if (scrollTopIfCurrent(pathname, to)) {
+      e.preventDefault();
+      return;
+    }
     const direction = tabSlide(pathname, to, ADMIN_TAB_PATHS);
     if (direction) prepareTabSlide(direction);
   };
@@ -74,6 +84,7 @@ function PortalLayout({ email }: { email: string }) {
                 <NavLink
                   to={to}
                   end={end}
+                  onClick={slideFor(to)}
                   className={({ isActive }) =>
                     cx(
                       'flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-semibold transition',

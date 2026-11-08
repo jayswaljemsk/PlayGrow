@@ -217,6 +217,7 @@ export function Sheet({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -227,6 +228,7 @@ export function Sheet({
     // biome-ignore lint/a11y/useKeyWithClickEvents: backdrop click is a mouse shortcut; Escape closes natively
     <dialog
       ref={ref}
+      aria-labelledby={titleId}
       onClose={onClose}
       onClick={(e) => {
         if (e.target === ref.current) onClose();
@@ -236,7 +238,9 @@ export function Sheet({
       <div className="animate-rise max-h-[88dvh] overflow-y-auto overscroll-contain rounded-t-[2rem] bg-paper px-5 pt-3 pb-8 sm:rounded-[2rem]">
         <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-line sm:hidden" />
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 className="text-2xl font-semibold text-ink">{title}</h2>
+          <h2 id={titleId} className="text-2xl font-semibold text-ink">
+            {title}
+          </h2>
           <button
             type="button"
             onClick={onClose}

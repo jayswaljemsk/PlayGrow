@@ -35,8 +35,8 @@ function write(key: string, value: unknown) {
   }
 }
 
-/** Not family data: demo mode has its own store, and the theme belongs to the device. */
-const KEEP_ON_SIGN_OUT = ['playgrow-demo-v1', 'playgrow-theme'];
+/** Not family data: demo mode has its own store; the theme and the installed app belong to the device. */
+const KEEP_ON_SIGN_OUT = ['playgrow-demo-v1', 'playgrow-theme', 'playgrow-app-installed'];
 
 /** Removes everything this device stored for the signed-in family. */
 export function clearLocalData() {

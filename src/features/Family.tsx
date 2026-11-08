@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   Bell,
   CalendarPlus,
+  CheckCircle2,
   ChevronRight,
   ClipboardList,
   Download,
@@ -14,12 +15,15 @@ import {
   MessageCircle,
   Monitor,
   Moon,
+  MoreVertical,
   Pencil,
   Phone,
   Plus,
+  Share,
   Share2,
   ShieldAlert,
   ShieldCheck,
+  Smartphone,
   Sun,
   Trash2,
   UserRound,
@@ -49,6 +53,7 @@ import { journeyState, PILOT_DAYS } from '../domain/journey';
 import { formatName } from '../domain/names';
 import { normalizePhone, phoneToDraft } from '../domain/phone';
 import { config } from '../lib/env';
+import { useInstallPrompt } from '../lib/install';
 import { downloadReminder } from '../lib/reminder';
 import { getThemeChoice, setThemeChoice, type ThemeChoice } from '../lib/theme';
 import { ChildForm } from './Onboarding';
@@ -135,6 +140,7 @@ function FamilyHome() {
           title="Help & safety"
           description="WhatsApp, email, or report a safety concern"
         />
+        <InstallRow />
         <button type="button" onClick={share} className={rowClass}>
           <RowIcon tone="leaf">
             <Share2 className="size-4" />
@@ -165,6 +171,89 @@ function FamilyHome() {
         , free and 24 hours.
       </p>
     </div>
+  );
+}
+
+/** Install PlayGrow, or show that it already is, whatever this browser allows. */
+function InstallRow() {
+  const { installed, installedBefore, iosManual, install } = useInstallPrompt();
+  const { toast } = useAppUi();
+  const [steps, setSteps] = useState(false);
+
+  if (installed || installedBefore) {
+    return (
+      <div className={cx(rowClass, 'hover:bg-transparent')}>
+        <RowIcon tone="leaf">
+          <CheckCircle2 className="size-4" />
+        </RowIcon>
+        <RowText
+          title="App installed"
+          description={
+            installed
+              ? 'You’re using PlayGrow as an app on this phone.'
+              : 'Open PlayGrow from your home screen for the full app.'
+          }
+        />
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className={rowClass}
+        onClick={async () => {
+          // Asks the browser at the moment of the tap, so a late install offer still counts.
+          const result = await install();
+          if (result === null) setSteps(true);
+          else if (result) toast('PlayGrow is being added to your home screen');
+        }}
+      >
+        <RowIcon>
+          <Smartphone className="size-4" />
+        </RowIcon>
+        <RowText title="Install the app" description="Opens like an app and works offline. No app store." />
+        <ChevronRight className="size-4 shrink-0 text-ink-3" />
+      </button>
+      <Sheet open={steps} onClose={() => setSteps(false)} title="Install PlayGrow">
+        {iosManual ? (
+          <ol className="space-y-3 text-[15px] text-ink-2">
+            <li className="flex items-center gap-2">
+              <span className="font-semibold text-ink">1.</span> Tap <Share className="size-4 text-neel" />{' '}
+              Share at the bottom of Safari
+            </li>
+            <li>
+              <span className="font-semibold text-ink">2.</span> Choose{' '}
+              <span className="font-semibold text-ink">Add to Home Screen</span>
+            </li>
+            <li>
+              <span className="font-semibold text-ink">3.</span> Tap{' '}
+              <span className="font-semibold text-ink">Add</span>
+            </li>
+          </ol>
+        ) : (
+          <ol className="space-y-3 text-[15px] text-ink-2">
+            <li className="flex items-center gap-2">
+              <span className="font-semibold text-ink">1.</span> Open your browser’s menu{' '}
+              <MoreVertical className="size-4 text-neel" />
+            </li>
+            <li>
+              <span className="font-semibold text-ink">2.</span> Choose{' '}
+              <span className="font-semibold text-ink">Install app</span> or{' '}
+              <span className="font-semibold text-ink">Add to Home screen</span>
+            </li>
+            <li>
+              <span className="font-semibold text-ink">3.</span> Confirm, and PlayGrow appears with your other
+              apps
+            </li>
+          </ol>
+        )}
+        <p className="mt-4 text-sm text-ink-3">
+          Already on your home screen? Open PlayGrow from there and this will say it’s installed.
+        </p>
+      </Sheet>
+    </>
   );
 }
 

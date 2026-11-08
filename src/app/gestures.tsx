@@ -29,6 +29,16 @@ function leaveAlone(target: EventTarget | null): boolean {
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/**
+ * Pressing the tab you're already on takes you gently back to its top, like most
+ * phone apps. Returns true when it did, so the press doesn't also navigate.
+ */
+export function scrollTopIfCurrent(pathname: string, to: string): boolean {
+  if (pathname !== to) return false;
+  window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+  return true;
+}
+
 let clearSlide = 0;
 /**
  * Gets the next page ready to slide in beside the current one, continuing from where
