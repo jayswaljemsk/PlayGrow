@@ -1,6 +1,7 @@
 // Makes voice notes with the voice model, only for the files named:
 //   npx tsx scripts/voice-notes.ts P-A-02-hi P-A-04-hi
-// Files already made are skipped unless --redo is given. Needs GEMINI_API_KEY in .env.local.
+// Files already made are skipped unless --redo is given. Needs GEMINI_API_KEY in .env.local;
+// a second key, GEMINI_API_KEY_SUPPORT, takes over when the first reaches its daily limit.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,14 +17,25 @@ const REQUEST_GAP_MS = 21_000;
 const partId = (text: string, style: string) =>
   createHash('sha256').update(`${style}\n${text}`).digest('hex').slice(0, 10);
 
-function apiKey(): string {
-  const line = readFileSync(join(ROOT, '.env.local'), 'utf8')
-    .split(/\r?\n/)
-    .find((l) => l.startsWith('GEMINI_API_KEY='));
-  const key = line?.slice('GEMINI_API_KEY='.length).trim();
-  if (!key) throw new Error('GEMINI_API_KEY is missing from .env.local');
-  return key;
+/** The keys to use, in order. Only their names are ever printed. */
+function apiKeys(): { name: string; key: string }[] {
+  const lines = readFileSync(join(ROOT, '.env.local'), 'utf8').split(/\r?\n/);
+  const keys = ['GEMINI_API_KEY', 'GEMINI_API_KEY_SUPPORT']
+    .map((name) => ({
+      name,
+      key:
+        lines
+          .find((l) => l.startsWith(`${name}=`))
+          ?.slice(name.length + 1)
+          .trim() ?? '',
+    }))
+    .filter((k) => k.key);
+  if (keys.length === 0) throw new Error('GEMINI_API_KEY is missing from .env.local');
+  return keys;
 }
+
+const isDailyLimit = (err: unknown) =>
+  /^429\b/.test((err as Error).message) && /per day/i.test((err as Error).message);
 
 function loadScript(gameId: string, language: 'hi' | 'en'): string {
   const band = gameId.split('-')[1]?.toLowerCase();
@@ -109,8 +121,24 @@ async function main() {
   });
 
   mkdirSync(PARTS, { recursive: true });
-  const key = apiKey();
+  const keys = apiKeys();
+  let using = 0;
   let spoke = false;
+  console.log(`Using ${keys[0]?.name}${keys.length > 1 ? `, then ${keys[1]?.name}` : ''}`);
+  /** One part, moving to the next key when this one has run out for the day. */
+  const say = async (text: string, style: string): Promise<Buffer> => {
+    for (;;) {
+      const current = keys[using];
+      if (!current) throw new Error('Every key has reached its daily limit');
+      try {
+        return await speak(current.key, text, style);
+      } catch (err) {
+        if (!isDailyLimit(err) || using + 1 >= keys.length) throw err;
+        using += 1;
+        console.log(`  ${current.name} is used up for today; switching to ${keys[using]?.name}`);
+      }
+    }
+  };
   for (const { name, segments } of jobs) {
     const file = join(OUT, `${name}.wav`);
     // Once checked, only the MP3 is kept, and that still counts as made.
@@ -127,7 +155,7 @@ async function main() {
         continue;
       }
       if (spoke) await sleep(REQUEST_GAP_MS);
-      const part = await speak(key, segment.text, segment.style);
+      const part = await say(segment.text, segment.style);
       spoke = true;
       writeFileSync(partFile, part);
       parts.push(part);
