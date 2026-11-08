@@ -196,13 +196,14 @@ test.describe('pilot surveys', () => {
 test.describe('family settings', () => {
   test('a child can be renamed and research can be turned off', async ({ page }) => {
     await setUpFamily(page, { research: true });
-    await page.goto('/family');
+    await page.goto('/family/children');
 
     await page.getByRole('button', { name: /Edit Chiku/ }).click();
     await page.getByLabel('Nickname', { exact: true }).fill('Chikoo');
     await page.getByRole('button', { name: 'Save nickname' }).click();
     await expect(page.getByText('Nickname updated')).toBeVisible();
 
+    await page.goto('/family/privacy');
     const research = page.getByRole('switch', { name: /Pilot research/ });
     await expect(research).toBeChecked();
     await research.click();
@@ -211,7 +212,7 @@ test.describe('family settings', () => {
 
   test('parents can reach support and report a safety concern', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/help');
     await expect(page.getByRole('link', { name: /Message us on WhatsApp/ })).toHaveAttribute(
       'href',
       /^https:\/\/wa\.me\/910000000000\?text=/,
@@ -230,7 +231,7 @@ test.describe('family settings', () => {
 
   test('deleting the account removes the family from this device', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/account');
     await page.getByRole('button', { name: 'Delete my account' }).click();
 
     const confirm = page.getByRole('button', { name: 'Delete everything' });

@@ -14,7 +14,7 @@ const save = (page: Page) => page.getByRole('button', { name: 'Save changes' });
 
 async function openDetails(page: Page) {
   await setUpFamily(page);
-  await page.goto('/family');
+  await page.goto('/family/details');
   await expect(numberBox(page)).toHaveValue('');
 }
 
@@ -42,7 +42,7 @@ test.describe('during setup', () => {
 
     await addChild(page, 'Chiku');
     await page.getByRole('button', { name: 'Start Day 1' }).click();
-    await page.goto('/family');
+    await page.goto('/family/details');
     await expect(numberBox(page)).toHaveValue('9876543210');
     await expect(country(page)).toHaveValue('+91');
   });
@@ -53,7 +53,7 @@ test.describe('in family settings', () => {
     await openDetails(page);
     await numberBox(page).fill('098765-43210');
     await save(page).click();
-    await expect(page.getByText('Your details are saved')).toBeVisible();
+    await expect(page.getByText('Your settings are saved')).toBeVisible();
 
     await page.reload();
     await expect(numberBox(page)).toHaveValue('9876543210');
@@ -65,7 +65,7 @@ test.describe('in family settings', () => {
     await country(page).selectOption('+977');
     await numberBox(page).fill('9812345678');
     await save(page).click();
-    await expect(page.getByText('Your details are saved')).toBeVisible();
+    await expect(page.getByText('Your settings are saved')).toBeVisible();
 
     await page.reload();
     await expect(country(page)).toHaveValue('+977');
@@ -76,7 +76,7 @@ test.describe('in family settings', () => {
     await openDetails(page);
     await numberBox(page).fill('+44 7700 900123');
     await save(page).click();
-    await expect(page.getByText('Your details are saved')).toBeVisible();
+    await expect(page.getByText('Your settings are saved')).toBeVisible();
 
     await page.reload();
     await expect(numberBox(page)).toHaveValue('+447700900123');
@@ -87,7 +87,7 @@ test.describe('in family settings', () => {
     await numberBox(page).fill('12345');
     await save(page).click();
     await expect(page.getByText(BAD)).toBeVisible();
-    await expect(page.getByText('Your details are saved')).toHaveCount(0);
+    await expect(page.getByText('Your settings are saved')).toHaveCount(0);
 
     await page.reload();
     await expect(numberBox(page)).toHaveValue('');
@@ -97,7 +97,7 @@ test.describe('in family settings', () => {
     await openDetails(page);
     await numberBox(page).fill('9876543210');
     await save(page).click();
-    await expect(page.getByText('Your details are saved')).toBeVisible();
+    await expect(page.getByText('Your settings are saved')).toBeVisible();
 
     await numberBox(page).fill('12345');
     await save(page).click();
@@ -111,7 +111,7 @@ test.describe('in family settings', () => {
     await openDetails(page);
     await numberBox(page).fill('9876543210');
     await save(page).click();
-    await expect(page.getByText('Your details are saved')).toBeVisible();
+    await expect(page.getByText('Your settings are saved')).toBeVisible();
 
     await numberBox(page).fill('');
     await save(page).click();
@@ -123,8 +123,9 @@ test.describe('in family settings', () => {
     await openDetails(page);
     await numberBox(page).fill('9876543210');
     await save(page).click();
-    await expect(page.getByText('Your details are saved')).toBeVisible();
+    await expect(page.getByText('Your settings are saved')).toBeVisible();
 
+    await page.goto('/family/privacy');
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: /Download my data/ }).click();
     const file = await (await download).createReadStream();

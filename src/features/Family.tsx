@@ -1,11 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import {
+  ArrowLeft,
+  Bell,
   CalendarPlus,
   ChevronRight,
   ClipboardList,
   Download,
   KeyRound,
   LayoutDashboard,
+  LifeBuoy,
   LogOut,
   Mail,
   MessageCircle,
@@ -19,9 +22,10 @@ import {
   ShieldCheck,
   Sun,
   Trash2,
+  UserRound,
 } from 'lucide-react';
 import { type FormEvent, type ReactNode, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { ChildAvatar } from '../components/ChildSwitcher';
@@ -49,89 +53,254 @@ import { downloadReminder } from '../lib/reminder';
 import { getThemeChoice, setThemeChoice, type ThemeChoice } from '../lib/theme';
 import { ChildForm } from './Onboarding';
 
-/** Settings-style page: children, the parent's details, privacy, account. */
+/** The Family tab: a short home page, with one page per topic. */
 export function Family() {
+  const { section } = useParams();
+  if (!section) return <FamilyHome />;
+  const page = SECTIONS.find((p) => p.id === section);
+  if (!page) return <Navigate to="/family" replace />;
+  return <page.Page />;
+}
+
+const SECTIONS = [
+  { id: 'children', Page: ChildrenPage },
+  { id: 'details', Page: DetailsPage },
+  { id: 'privacy', Page: PrivacyPage },
+  { id: 'help', Page: HelpPage },
+  { id: 'account', Page: AccountPage },
+] as const;
+
+function FamilyHome() {
+  const { profile, account, children: kids, researchOptIn: researchOn } = useFamily();
+  const { share, sheet } = useShareApp();
+  const language = profile?.language === 'en' ? 'English' : 'Hinglish';
+  return (
+    <div className="mx-auto max-w-2xl">
+      <PageHeader eyebrow="Family" title="Your family">
+        Everything about your family, your settings and help, in one place.
+      </PageHeader>
+
+      {/* Who's playing: the parent and the children, one tap from managing them. */}
+      <Link
+        to="/family/children"
+        className="block rounded-3xl border border-line/60 bg-card p-4 shadow-card transition hover:border-neel/40"
+      >
+        <span className="flex items-center gap-3">
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-neel font-display text-xl font-semibold text-on-neel">
+            {(profile?.displayName ?? 'P').slice(0, 1).toUpperCase()}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-lg font-semibold">{profile?.displayName}</span>
+            <span className="block text-sm break-words text-ink-3">{account?.email}</span>
+          </span>
+        </span>
+        <span className="mt-4 flex items-end gap-4 overflow-hidden">
+          {kids.map((c) => (
+            <span key={c.id} className="flex w-16 shrink-0 flex-col items-center gap-1.5 text-center">
+              <ChildAvatar child={c} />
+              <span className="w-full truncate text-xs font-semibold text-ink-2">{c.nickname}</span>
+            </span>
+          ))}
+          <span className="flex w-16 shrink-0 flex-col items-center gap-1.5 text-center">
+            <span className="grid size-10 place-items-center rounded-full border-2 border-dashed border-line text-ink-3">
+              <Plus className="size-4" />
+            </span>
+            <span className="text-xs font-semibold text-ink-3">Add</span>
+          </span>
+          <span className="ml-auto flex shrink-0 items-center gap-1 self-center text-sm font-semibold text-neel">
+            Manage <ChevronRight className="size-4" />
+          </span>
+        </span>
+      </Link>
+
+      <Card className="mt-5 divide-y divide-line/70 overflow-hidden">
+        <HubRow
+          to="/family/details"
+          icon={<Bell className="size-4" />}
+          title="Reminders & voice"
+          description={`${language} voice notes · reminder at ${formatTime(profile?.reminderTime ?? '18:30')}`}
+        />
+        <HubRow
+          to="/family/privacy"
+          tone="leaf"
+          icon={<ShieldCheck className="size-4" />}
+          title="Privacy & your data"
+          description={
+            researchOn ? 'Pilot research on · download your data' : 'Pilot research off · download your data'
+          }
+        />
+        <HubRow
+          to="/family/help"
+          icon={<LifeBuoy className="size-4" />}
+          title="Help & safety"
+          description="WhatsApp, email, or report a safety concern"
+        />
+        <button type="button" onClick={share} className={rowClass}>
+          <RowIcon tone="leaf">
+            <Share2 className="size-4" />
+          </RowIcon>
+          <RowText title="Share PlayGrow" description="Send the link to another parent" />
+          <ChevronRight className="size-4 shrink-0 text-ink-3" />
+        </button>
+        <HubRow
+          to="/family/account"
+          tone="ink"
+          icon={<UserRound className="size-4" />}
+          title="Account"
+          description="Password, sign out, delete account"
+        />
+      </Card>
+      {sheet}
+
+      <section className="mt-6">
+        <h2 className="mb-2 text-sm font-semibold text-ink-2">Appearance</h2>
+        <ThemePicker />
+      </section>
+
+      <p className="mt-6 text-center text-sm text-ink-3">
+        Feeling overwhelmed?{' '}
+        <a href="tel:14416" className="tap font-semibold text-neel underline">
+          Call Tele-MANAS 14416
+        </a>
+        , free and 24 hours.
+      </p>
+    </div>
+  );
+}
+
+function HubRow({
+  to,
+  icon,
+  title,
+  description,
+  tone = 'neel',
+}: {
+  to: string;
+  icon: ReactNode;
+  title: string;
+  description: string;
+  tone?: 'neel' | 'leaf' | 'ink';
+}) {
+  return (
+    <Link to={to} className={rowClass}>
+      <RowIcon tone={tone}>{icon}</RowIcon>
+      <RowText title={title} description={description} />
+      <ChevronRight className="size-4 shrink-0 text-ink-3" />
+    </Link>
+  );
+}
+
+const formatTime = (hhmm: string) => {
+  const [h = 0, m = 0] = hhmm.split(':').map(Number);
+  return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+};
+
+/** A topic page: a way back to Family, a title, and its content. */
+function SubPage({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children: ReactNode;
+}) {
+  const navigate = useNavigate();
+  // Back to the page they came from when that was Family; otherwise straight to Family.
+  const back = () => {
+    const index = (window.history.state as { idx?: number } | null)?.idx ?? 0;
+    if (index > 0) navigate(-1);
+    else navigate('/family', { replace: true });
+  };
+  return (
+    <div className="mx-auto max-w-2xl">
+      <button
+        type="button"
+        onClick={back}
+        className="-ml-2 mb-3 inline-flex items-center gap-1 rounded-full px-2 py-1.5 text-sm font-semibold text-ink-2 hover:bg-paper-2"
+      >
+        <ArrowLeft className="size-4" /> Family
+      </button>
+      <h1 className="text-[30px] leading-tight font-semibold md:text-4xl">{title}</h1>
+      {description ? <p className="mt-1 text-ink-2">{description}</p> : null}
+      <div className="mt-6 space-y-8">{children}</div>
+    </div>
+  );
+}
+
+function ChildrenPage() {
   const { children: kids } = useFamily();
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Child | null>(null);
   const [removing, setRemoving] = useState<Child | null>(null);
-  const [deleting, setDeleting] = useState(false);
-  const [changingPassword, setChangingPassword] = useState(false);
-
   return (
-    <div>
-      <PageHeader eyebrow="Family" title="Family & settings">
-        Your children, your details and your privacy choices.
-      </PageHeader>
-
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start">
-        <div className="space-y-8">
-          <SettingsSection
-            title="Children"
-            description="Each child gets games made for their age group."
-            action={
-              <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
-                <Plus className="size-4" /> Add
-              </Button>
-            }
-          >
-            <Card className="divide-y divide-line/70">
-              {kids.map((c) => (
-                <ChildRow key={c.id} child={c} onEdit={() => setEditing(c)} onRemove={() => setRemoving(c)} />
-              ))}
-            </Card>
-          </SettingsSection>
-
-          <SettingsSection
-            title="Your details"
-            description="Used for your greeting, voice notes and reminders."
-          >
-            <DetailsForm />
-          </SettingsSection>
-
-          <SettingsSection title="Appearance" description="Applies straight away, on this device.">
-            <ThemePicker />
-          </SettingsSection>
-        </div>
-
-        <div className="space-y-8">
-          <SettingsSection
-            title="Privacy & your data"
-            description="Your data is yours. Take a copy any time."
-          >
-            <PrivacyRows />
-          </SettingsSection>
-
-          <ShareRow />
-
-          <HelpRows />
-
-          <SettingsSection title="Account">
-            <AccountRows onChangePassword={() => setChangingPassword(true)} />
-          </SettingsSection>
-
-          <SettingsSection title="Delete account" tone="danger">
-            <Card className="border-terra/40 p-5">
-              <p className="text-[15px] leading-relaxed text-ink-2">
-                Permanently deletes your login, your children’s profiles, every played day and all Moment
-                Notes. This can’t be undone.
-              </p>
-              <Button variant="danger" size="sm" className="mt-4" onClick={() => setDeleting(true)}>
-                <Trash2 className="size-4" /> Delete my account
-              </Button>
-            </Card>
-          </SettingsSection>
-        </div>
-      </div>
-
+    <SubPage
+      title="Parent & children"
+      description="Who plays. Each child gets games made for their age group."
+    >
+      <ParentCard />
+      <h2 className="-mb-5 text-sm font-semibold text-ink-2">Children</h2>
+      <Card className="divide-y divide-line/70">
+        {kids.map((c) => (
+          <ChildRow key={c.id} child={c} onEdit={() => setEditing(c)} onRemove={() => setRemoving(c)} />
+        ))}
+      </Card>
+      <Button variant="secondary" onClick={() => setAdding(true)}>
+        <Plus className="size-4" /> Add a brother or sister
+      </Button>
       <Sheet open={adding} onClose={() => setAdding(false)} title="Add a child">
         <ChildForm onDone={() => setAdding(false)} />
       </Sheet>
       {editing ? <RenameSheet child={editing} onClose={() => setEditing(null)} /> : null}
       <RemoveSheet child={removing} onClose={() => setRemoving(null)} />
+    </SubPage>
+  );
+}
+
+function DetailsPage() {
+  return (
+    <SubPage title="Reminders & voice" description="Your voice note language, game time and WhatsApp number.">
+      <DetailsForm />
+    </SubPage>
+  );
+}
+
+function PrivacyPage() {
+  return (
+    <SubPage title="Privacy & your data" description="Your data is yours. Take a copy any time.">
+      <PrivacyRows />
+    </SubPage>
+  );
+}
+
+function HelpPage() {
+  return (
+    <SubPage title="Help & safety" description="Real people read every message.">
+      <HelpRows />
+    </SubPage>
+  );
+}
+
+function AccountPage() {
+  const [deleting, setDeleting] = useState(false);
+  const [changingPassword, setChangingPassword] = useState(false);
+  return (
+    <SubPage title="Account">
+      <AccountRows onChangePassword={() => setChangingPassword(true)} />
+      <SettingsSection title="Delete account" tone="danger">
+        <Card className="border-terra/40 p-5">
+          <p className="text-[15px] leading-relaxed text-ink-2">
+            Permanently deletes your login, your children’s profiles, every played day and all Moment Notes.
+            This can’t be undone.
+          </p>
+          <Button variant="danger" size="sm" className="mt-4" onClick={() => setDeleting(true)}>
+            <Trash2 className="size-4" /> Delete my account
+          </Button>
+        </Card>
+      </SettingsSection>
       <DeleteSheet open={deleting} onClose={() => setDeleting(false)} />
       {changingPassword ? <PasswordSheet onClose={() => setChangingPassword(false)} /> : null}
-    </div>
+    </SubPage>
   );
 }
 
@@ -241,41 +410,24 @@ function ChildRow({ child, onEdit, onRemove }: { child: Child; onEdit: () => voi
 
 /* ------------------------------------------------------------ details */
 
-function DetailsForm() {
+/** The parent's name, with the account email, at the top of Parent & children. */
+function ParentCard() {
   const { profile, account, store, refresh } = useFamily();
   const { toast } = useAppUi();
   const [name, setName] = useState(profile?.displayName ?? '');
-  const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
-  const [reminder, setReminder] = useState(profile?.reminderTime ?? '18:30');
-  const [phone, setPhone] = useState(() => phoneToDraft(profile?.phone));
-  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-
-  const number = normalizePhone(phone);
-  const savedNumber = profile?.phone ?? null;
-  const dirty =
-    formatName(name) !== (profile?.displayName ?? '') ||
-    language !== profile?.language ||
-    reminder !== profile?.reminderTime ||
-    number !== savedNumber;
+  const dirty = formatName(name) !== (profile?.displayName ?? '');
 
   async function save() {
-    setPhoneError(number === undefined ? BAD_PHONE : null);
-    if (number === undefined) return;
     setBusy(true);
     setError(null);
     try {
-      await store.updateProfile({
-        displayName: formatName(name),
-        language,
-        reminderTime: reminder,
-        ...(number === savedNumber ? {} : { phone: number }),
-      });
+      await store.updateProfile({ displayName: formatName(name) });
       await refresh();
       // Show the name as it was saved, or the form would look unsaved.
       setName(formatName(name));
-      toast('Your details are saved');
+      toast('Your name is saved');
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
     } finally {
@@ -285,24 +437,23 @@ function DetailsForm() {
 
   return (
     <Card className="p-5">
-      <div className="mb-5 flex items-center gap-3 rounded-2xl bg-paper-2/70 p-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-full bg-neel font-display text-lg font-semibold text-on-neel">
-          {(profile?.displayName ?? 'P').slice(0, 1).toUpperCase()}
-        </span>
-        <span className="min-w-0">
-          <span className="block text-xs text-ink-3">Signed in as</span>
-          <span className="block text-sm font-semibold break-words">{account?.email}</span>
-        </span>
-      </div>
-
       <form
-        className="space-y-5"
+        className="space-y-4"
         onSubmit={(e) => {
           e.preventDefault();
           if (dirty && name.trim()) void save();
         }}
       >
-        <Field label="Your name">
+        <div className="flex items-center gap-3">
+          <span className="grid size-11 shrink-0 place-items-center rounded-full bg-neel font-display text-lg font-semibold text-on-neel">
+            {(profile?.displayName ?? 'P').slice(0, 1).toUpperCase()}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-xs text-ink-3">Parent · signed in as</span>
+            <span className="block text-sm font-semibold break-words">{account?.email}</span>
+          </span>
+        </div>
+        <Field label="Your name" hint="Used in your greeting and our messages to you.">
           {(id) => (
             <input
               id={id}
@@ -314,7 +465,73 @@ function DetailsForm() {
             />
           )}
         </Field>
+        {error ? <Notice tone="warn">{error}</Notice> : null}
+        {dirty ? (
+          <div className="flex items-center justify-end gap-3">
+            <span className="mr-auto text-xs text-ink-3">Unsaved changes</span>
+            <Button variant="ghost" size="sm" onClick={() => setName(profile?.displayName ?? '')}>
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              size="sm"
+              busy={busy}
+              disabled={!name.trim()}
+              className="whitespace-nowrap px-6"
+            >
+              Save name
+            </Button>
+          </div>
+        ) : null}
+      </form>
+    </Card>
+  );
+}
 
+function DetailsForm() {
+  const { profile, store, refresh } = useFamily();
+  const { toast } = useAppUi();
+  const [language, setLanguage] = useState<Language>(profile?.language ?? 'hi');
+  const [reminder, setReminder] = useState(profile?.reminderTime ?? '18:30');
+  const [phone, setPhone] = useState(() => phoneToDraft(profile?.phone));
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const number = normalizePhone(phone);
+  const savedNumber = profile?.phone ?? null;
+  const dirty =
+    language !== profile?.language || reminder !== profile?.reminderTime || number !== savedNumber;
+
+  async function save() {
+    setPhoneError(number === undefined ? BAD_PHONE : null);
+    if (number === undefined) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await store.updateProfile({
+        language,
+        reminderTime: reminder,
+        ...(number === savedNumber ? {} : { phone: number }),
+      });
+      await refresh();
+      toast('Your settings are saved');
+    } catch (err) {
+      setError(err instanceof UserFacingError ? err.message : 'Could not save. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card className="p-5">
+      <form
+        className="space-y-5"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (dirty) void save();
+        }}
+      >
         <fieldset>
           <legend className="mb-1.5 text-sm font-semibold text-ink-2">Voice notes</legend>
           <div className="grid grid-cols-2 gap-1 rounded-2xl bg-paper-2 p-1">
@@ -388,7 +605,6 @@ function DetailsForm() {
               variant="ghost"
               size="sm"
               onClick={() => {
-                setName(profile?.displayName ?? '');
                 setLanguage(profile?.language ?? 'hi');
                 setReminder(profile?.reminderTime ?? '18:30');
                 setPhone(phoneToDraft(profile?.phone));
@@ -398,13 +614,7 @@ function DetailsForm() {
               Cancel
             </Button>
           ) : null}
-          <Button
-            type="submit"
-            size="sm"
-            busy={busy}
-            disabled={!dirty || !name.trim()}
-            className="whitespace-nowrap px-6"
-          >
+          <Button type="submit" size="sm" busy={busy} disabled={!dirty} className="whitespace-nowrap px-6">
             Save changes
           </Button>
         </div>
@@ -542,27 +752,6 @@ function PrivacyRows() {
   );
 }
 
-function ShareRow() {
-  const { share, sheet } = useShareApp();
-  return (
-    <SettingsSection title="Tell a friend">
-      <Card className="overflow-hidden">
-        <button type="button" onClick={share} className={rowClass}>
-          <RowIcon tone="leaf">
-            <Share2 className="size-4" />
-          </RowIcon>
-          <RowText
-            title="Share PlayGrow"
-            description="Send the link to another parent, by WhatsApp or anywhere else."
-          />
-          <ChevronRight className="size-4 shrink-0 text-ink-3" />
-        </button>
-      </Card>
-      {sheet}
-    </SettingsSection>
-  );
-}
-
 /** Support and the incident path required by the pilot plan (Doc 08 §11). */
 function HelpRows() {
   const number = config.supportWhatsApp;
@@ -575,7 +764,7 @@ function HelpRows() {
       ? mail('Safety concern with a game')
       : null;
   return (
-    <SettingsSection title="Help & safety">
+    <div>
       <Card className="divide-y divide-line/70 overflow-hidden">
         {number ? (
           <a
@@ -635,7 +824,7 @@ function HelpRows() {
         PlayGrow doesn’t give medical advice. If you’re worried about your child’s health or development,
         please talk to your paediatrician.
       </p>
-    </SettingsSection>
+    </div>
   );
 }
 

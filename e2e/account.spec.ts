@@ -18,7 +18,7 @@ async function openChangePassword(page: Page) {
 test.describe('changing the password while signed in', () => {
   test.beforeEach(async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/account');
     await openChangePassword(page);
   });
 
@@ -28,7 +28,7 @@ test.describe('changing the password while signed in', () => {
     await save(page).click();
     await expect(page.getByText('Your password is changed')).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Change your password' })).toBeHidden();
-    await expect(page).toHaveURL(/\/family$/);
+    await expect(page).toHaveURL(/\/family\/account$/);
   });
 
   test('checks what the parent typed before trying to save', async ({ page }) => {
@@ -79,7 +79,7 @@ test.describe('changing the password while signed in', () => {
 test.describe('when a save fails', () => {
   test('removing a child explains why, keeps the child, and can be tried again', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/children');
     await failSaves(page);
     await page.getByRole('button', { name: 'Remove Chiku' }).click();
     const sheet = page.getByRole('dialog');
@@ -97,7 +97,7 @@ test.describe('when a save fails', () => {
 
   test('downloading data explains why', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/privacy');
     await failSaves(page);
     await page.getByRole('button', { name: /Download my data/ }).click();
     await expect(page.getByText(NO_INTERNET)).toBeVisible();

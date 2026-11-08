@@ -17,7 +17,7 @@ async function finishSetUp(page: Page) {
 }
 
 async function signOut(page: Page) {
-  await page.goto('/family');
+  await page.goto('/family/account');
   await page.getByRole('button', { name: /Sign out/ }).click();
   await expect(page.getByRole('heading', { name: /One small game a day/ })).toBeVisible();
 }
@@ -151,7 +151,7 @@ test.describe('mixing Google and email', () => {
   }) => {
     await joinWithGoogle(page);
     await finishSetUp(page);
-    await page.goto('/family');
+    await page.goto('/family/account');
     await expect(page.getByRole('button', { name: /Change password/ })).toHaveCount(0);
 
     await page.getByRole('button', { name: /Add a password/ }).click();
@@ -165,7 +165,7 @@ test.describe('mixing Google and email', () => {
     await giveConsent(page);
     await addChild(page, 'Chiku');
     await page.getByRole('button', { name: 'Start Day 1' }).click();
-    await page.goto('/family');
+    await page.goto('/family/account');
     await expect(page.getByRole('button', { name: /Add a password/ })).toHaveCount(0);
     await page.getByRole('button', { name: /Change password/ }).click();
     await expect(page.getByLabel('Current password', { exact: true })).toBeVisible();

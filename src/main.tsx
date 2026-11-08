@@ -87,6 +87,7 @@ const router = createBrowserRouter([
           { path: '/journey', lazy: app.journey },
           { path: '/moments', lazy: app.moments },
           { path: '/family', lazy: app.family },
+          { path: '/family/:section', lazy: app.family },
           { path: '/play/:childId/:day', lazy: app.play },
           { path: '/survey/:kind', lazy: app.survey },
         ],

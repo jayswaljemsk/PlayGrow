@@ -35,7 +35,7 @@ test('Dark overrides a light device, at once and after reloading', async ({ page
   await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#14171c');
 
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Family & settings' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your family' })).toBeVisible();
   expect(await background(page)).toBe(DARK);
   await expect(page.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute(
     'aria-pressed',
@@ -55,7 +55,7 @@ test('Light overrides a dark device', async ({ page }) => {
   await choose(page, 'Light');
   await expect.poll(() => background(page)).toBe(LIGHT);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'Family & settings' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your family' })).toBeVisible();
   expect(await background(page)).toBe(LIGHT);
 });
 
@@ -106,6 +106,7 @@ test('signing out keeps the choice, because it belongs to the device', async ({ 
   await page.goto('/family');
   await choose(page, 'Dark');
 
+  await page.goto('/family/account');
   await page.getByRole('button', { name: /Sign out/ }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByRole('heading', { name: /One small game a day/ })).toBeVisible();

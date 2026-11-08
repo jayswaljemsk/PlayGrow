@@ -18,7 +18,7 @@ test('a messy name and email are tidied when registering', async ({ page }) => {
   await giveConsent(page);
   await addChild(page, 'cHIKU');
   await page.getByRole('button', { name: 'Start Day 1' }).click();
-  await page.goto('/family');
+  await page.goto('/family/children');
   await expect(page.getByText('parent@example.test').locator('visible=true').first()).toBeVisible();
   await expect(page.getByLabel('Your name')).toHaveValue('Priya Sharma');
   await expect(page.getByText('Chiku', { exact: true }).locator('visible=true').first()).toBeVisible();
@@ -26,7 +26,7 @@ test('a messy name and email are tidied when registering', async ({ page }) => {
 
 test('signing in works however the email is typed', async ({ page }) => {
   await setUpFamily(page);
-  await page.goto('/family');
+  await page.goto('/family/account');
   await page.getByRole('button', { name: /Sign out/ }).click();
   await expect(page.getByRole('heading', { name: /One small game a day/ })).toBeVisible();
 
@@ -40,29 +40,29 @@ test('signing in works however the email is typed', async ({ page }) => {
 test.describe('in family settings', () => {
   test('a name is tidied on saving, and the form doesn’t then look unsaved', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/children');
     const name = page.getByLabel('Your name');
     await name.fill('MEERA devi');
-    await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText('Your details are saved')).toBeVisible();
+    await page.getByRole('button', { name: 'Save name' }).click();
+    await expect(page.getByText('Your name is saved')).toBeVisible();
 
     await expect(name).toHaveValue('Meera Devi');
     await expect(page.getByText('Unsaved changes')).toHaveCount(0);
-    await expect(page.getByRole('button', { name: 'Save changes' })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Save name' })).toHaveCount(0);
     await page.reload();
     await expect(name).toHaveValue('Meera Devi');
   });
 
   test('retyping a saved name in other capitals changes nothing', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/children');
     await page.getByLabel('Your name').fill('PRIYA');
     await expect(page.getByText('Unsaved changes')).toHaveCount(0);
   });
 
   test('a child’s new nickname is tidied, and deliberate capitals are kept', async ({ page }) => {
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/children');
     await page.getByRole('button', { name: /Edit Chiku/ }).click();
     const box = page.getByRole('dialog').getByLabel('Nickname');
     await box.fill('mini');
@@ -107,6 +107,6 @@ test('a name that arrives from Google in capitals is tidied during setup', async
   await giveConsent(page);
   await addChild(page, 'Chiku');
   await page.getByRole('button', { name: 'Start Day 1' }).click();
-  await page.goto('/family');
+  await page.goto('/family/children');
   await expect(page.getByLabel('Your name')).toHaveValue('Meera');
 });

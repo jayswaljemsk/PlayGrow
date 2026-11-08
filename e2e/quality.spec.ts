@@ -24,7 +24,17 @@ const SIGNED_OUT = [
   '/auth?google=failed',
   '/privacy',
 ];
-const SIGNED_IN = ['/today', '/journey', '/moments', '/family'];
+const SIGNED_IN = [
+  '/today',
+  '/journey',
+  '/moments',
+  '/family',
+  '/family/children',
+  '/family/details',
+  '/family/privacy',
+  '/family/help',
+  '/family/account',
+];
 
 const settled = (page: Page) =>
   // Let entrance animations finish, so colour checks see the final colours. The two
@@ -111,7 +121,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await page.keyboard.press('Escape');
       }
 
-      await page.goto('/family');
+      await page.goto('/family/account');
       await page.getByRole('button', { name: 'Delete my account' }).click();
       await expectAccessible(page, 'delete sheet');
       await page.keyboard.press('Escape');

@@ -107,8 +107,8 @@ test('a long press does not select text or open the browser menu, but typing sti
   page,
 }) => {
   await setUpFamily(page);
-  await page.goto('/family');
-  await page.getByRole('heading', { name: 'Children' }).waitFor();
+  await page.goto('/family/details');
+  await page.getByRole('heading', { name: 'Reminders & voice' }).waitFor();
   const styles = await page.evaluate(() => ({
     body: getComputedStyle(document.body).userSelect,
     input: getComputedStyle(document.querySelector('input') as Element).userSelect,
@@ -132,12 +132,12 @@ test('a long press does not select text or open the browser menu, but typing sti
 
 test('the page behind a sheet stays still', async ({ page }) => {
   await setUpFamily(page);
-  await page.goto('/family');
-  await page.getByRole('heading', { name: 'Children' }).waitFor();
+  await page.goto('/today');
+  await page.getByRole('heading', { level: 1 }).waitFor();
   await page.evaluate(() => window.scrollTo(0, 400));
   const before = await page.evaluate(() => window.scrollY);
   // Pressed in place: a normal click would scroll the button into view first.
-  await page.getByRole('button', { name: 'Add', exact: true }).evaluate((b) => (b as HTMLElement).click());
+  await page.getByRole('button', { name: 'Not today' }).evaluate((b) => (b as HTMLElement).click());
   await expect(page.getByRole('dialog')).toBeVisible();
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflow)).toBe('hidden');
 
@@ -152,23 +152,24 @@ test('the page behind a sheet stays still', async ({ page }) => {
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
 });
 
-test('swiping works across fields and dropdowns, but not inside the one being typed in', async ({ page }) => {
+test('a swipe can start on a button, like the theme picker on Family', async ({ page }) => {
   await setUpFamily(page);
   await page.goto('/family');
-  const field = page.getByLabel('Your name');
-  await field.scrollIntoViewIfNeeded();
-  const box = await field.boundingBox();
-  if (!box) throw new Error('No name field');
+  const button = page.getByRole('button', { name: 'Light', exact: true });
+  await button.scrollIntoViewIfNeeded();
+  const box = await button.boundingBox();
+  if (!box) throw new Error('No theme button');
   const y = box.y + box.height / 2;
-
-  await field.focus();
-  await drag(page, [70, y], [330, y + 4]);
-  await page.waitForTimeout(500);
-  await expect(page).toHaveURL(/\/family$/);
-
-  await field.blur();
   await drag(page, [70, y], [330, y + 4]);
   await expect(page).toHaveURL(/\/moments$/);
+});
+
+test('topic pages under Family are not swiped away, so their forms are safe', async ({ page }) => {
+  await setUpFamily(page);
+  await page.goto('/family/details');
+  await drag(page, [330, 420], [70, 424]);
+  await page.waitForTimeout(500);
+  await expect(page).toHaveURL(/\/family\/details$/);
 });
 
 test('the tab bar stays in place while a page is dragged, and the screen never gets wider', async ({

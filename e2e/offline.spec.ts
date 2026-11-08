@@ -77,7 +77,7 @@ test('a parent can use the whole app with no signal', async ({ page }) => {
   await page.goto(`${site.url}/moments`);
   await expect(page.getByRole('heading', { name: /Moments with Chiku/ })).toBeVisible();
   await page.goto(`${site.url}/family`);
-  await expect(page.getByRole('heading', { name: 'Family & settings' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Your family' })).toBeVisible();
 
   await page.goto(`${site.url}/today`);
   await openTodaysGame(page);

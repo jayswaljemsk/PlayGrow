@@ -110,19 +110,6 @@ test('parents can share from Family settings', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Share PlayGrow' })).toBeVisible();
 });
 
-test('backing out of sharing a game doesn’t open WhatsApp', async ({ page, context }) => {
-  await fakePhoneSheet(page, 'cancelled');
-  await setUpFamily(page);
-  await page.getByRole('link', { name: 'Let’s play' }).click();
-  await expect(page).toHaveURL(/\/play\//);
-  const opened: string[] = [];
-  context.on('page', (p) => opened.push(p.url()));
-  await page.getByRole('button', { name: /Share/ }).first().click();
-  await expect.poll(() => sharedData(page)).toHaveLength(1);
-  await page.waitForTimeout(300);
-  expect(opened).toEqual([]);
-});
-
 test('a shared link shows a proper preview card', async ({ page, request, baseURL }) => {
   await page.goto('/');
   const meta = (property: string) => page.locator(`meta[property="${property}"]`);

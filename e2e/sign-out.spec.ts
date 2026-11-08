@@ -19,7 +19,7 @@ const RECORD_ADDRESSES = () => {
 async function openFamilyAndRecord(page: Page) {
   await setUpFamily(page);
   await page.addInitScript(RECORD_ADDRESSES);
-  await page.goto('/family');
+  await page.goto('/family/account');
   await page.evaluate(() => sessionStorage.removeItem('test-addresses'));
 }
 

@@ -127,11 +127,11 @@ test.describe('who can get in', () => {
   test('only founders see the way in from settings', async ({ page }) => {
     await freezeDate(page);
     await setUpFamily(page);
-    await page.goto('/family');
+    await page.goto('/family/account');
     await expect(page.getByRole('link', { name: /Founder portal/ })).toHaveCount(0);
 
     await beFounder(page);
-    await page.goto('/family');
+    await page.goto('/family/account');
     await page.getByRole('link', { name: /Founder portal/ }).click();
     await expect(page.getByRole('heading', { name: 'Pilot at a glance' })).toBeVisible();
   });

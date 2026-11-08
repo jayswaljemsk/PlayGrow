@@ -125,7 +125,11 @@ function ShellLayout() {
 function PageTransition({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const previous = useRef<string | null>(null);
-  const slide = tabSlide(previous.current, pathname);
+  const from = previous.current;
+  // Opening a topic page (Family → Children) moves forward; returning moves back.
+  const slide =
+    tabSlide(from, pathname) ??
+    (from && pathname.startsWith(`${from}/`) ? 'left' : from?.startsWith(`${pathname}/`) ? 'right' : null);
   useEffect(() => {
     previous.current = pathname;
   }, [pathname]);
