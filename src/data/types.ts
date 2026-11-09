@@ -211,7 +211,15 @@ export interface Store {
   ): Promise<{ plays: Record<string, unknown>[]; surveys: Record<string, unknown>[] }>;
 }
 
-export class UserFacingError extends Error {}
+export class UserFacingError extends Error {
+  /** When the server asked to wait before trying again, how many seconds. */
+  readonly retryAfterSeconds?: number;
+
+  constructor(message: string, retryAfterSeconds?: number) {
+    super(message);
+    if (retryAfterSeconds !== undefined) this.retryAfterSeconds = retryAfterSeconds;
+  }
+}
 
 /** A founder feature whose database update hasn't been run yet. */
 export class NotSetUpError extends UserFacingError {}

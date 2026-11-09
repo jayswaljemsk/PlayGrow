@@ -105,6 +105,113 @@ function GoogleSignIn({ returned }: { returned: string | null }) {
   );
 }
 
+/** Supabase sends one address at most one email a minute. */
+const RESEND_WAIT_SECONDS = 60;
+
+/** A countdown for buttons the server has asked us to hold back: secondsLeft reaches 0 when they can be tapped. */
+function useCooldown(initialSeconds = 0) {
+  const [until, setUntil] = useState(() => (initialSeconds ? Date.now() + initialSeconds * 1000 : 0));
+  const [now, setNow] = useState(() => Date.now());
+  const secondsLeft = Math.max(0, Math.ceil((until - now) / 1000));
+
+  useEffect(() => {
+    if (secondsLeft === 0) return;
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, [secondsLeft]);
+
+  const start = (seconds: number) => {
+    setUntil(Date.now() + seconds * 1000);
+    setNow(Date.now());
+  };
+  return { secondsLeft, start };
+}
+
+/** Starts the countdown when the server said how long to wait. */
+const waitFrom = (err: unknown) => (err instanceof UserFacingError ? err.retryAfterSeconds : undefined);
+
+/**
+ * Shown once a new account is waiting for its email to be confirmed. The sign-up form is
+ * gone, so a parent can't send it again by tapping "Create account" a second time.
+ */
+function CheckEmail({
+  email,
+  onSignIn,
+  onChangeEmail,
+}: {
+  email: string;
+  onSignIn: () => void;
+  onChangeEmail: () => void;
+}) {
+  const { store } = useFamily();
+  const { secondsLeft, start } = useCooldown(RESEND_WAIT_SECONDS);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
+  async function resend() {
+    setError(null);
+    setInfo(null);
+    setBusy(true);
+    try {
+      await store.resendConfirmation(email);
+      setInfo('A new link is on its way. Please check spam too.');
+      start(RESEND_WAIT_SECONDS);
+    } catch (err) {
+      setError(err instanceof UserFacingError ? err.message : 'Could not send the email. Please try again.');
+      start(waitFrom(err) ?? 0);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="min-h-dvh bg-print">
+      <DemoBanner />
+      <div className="mx-auto flex max-w-md flex-col px-5 py-6">
+        <Link to="/" className="self-start">
+          <Logo />
+        </Link>
+        <div className="animate-rise mt-10 mb-6">
+          <h1 className="text-4xl font-semibold">Check your email</h1>
+          <p className="mt-2 text-ink-2">Your account is ready. One last step: confirm your email.</p>
+        </div>
+        <Card className="space-y-4 p-5">
+          <p>
+            We sent a link to <strong className="break-all">{email}</strong>. Tap it, then come back here and
+            sign in.
+          </p>
+          <p className="text-sm text-ink-2">
+            It can take a minute to arrive. If you can’t see it, look in your spam or promotions folder.
+          </p>
+          {error ? <Notice tone="warn">{error}</Notice> : null}
+          {info ? <Notice tone="ok">{info}</Notice> : null}
+          <Button type="button" size="lg" onClick={onSignIn}>
+            I’ve confirmed, sign in
+          </Button>
+          <Button
+            type="button"
+            variant="secondary"
+            size="lg"
+            busy={busy}
+            disabled={secondsLeft > 0}
+            onClick={resend}
+          >
+            {secondsLeft > 0 ? `Send the email again in ${secondsLeft}s` : 'Send the email again'}
+          </Button>
+          <button
+            type="button"
+            onClick={onChangeEmail}
+            className="tap w-full text-center text-sm font-semibold text-neel hover:underline"
+          >
+            Wrong email? Change it
+          </button>
+        </Card>
+      </div>
+    </div>
+  );
+}
+
 export function Auth() {
   const { store, account, refresh } = useFamily();
   const [params, setParams] = useSearchParams();
@@ -120,8 +227,33 @@ export function Auth() {
   );
   const [canResend, setCanResend] = useState(linkFailed);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
+  /** Where the confirmation email went. While set, the form is replaced so it can't be sent twice. */
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  /** Hold buttons back for as long as the server asked, with the seconds shown on them. */
+  const submitWait = useCooldown();
+  const emailWait = useCooldown();
+  const emailIn = emailWait.secondsLeft > 0 ? ` in ${emailWait.secondsLeft}s` : '';
 
   if (account) return <Navigate to="/today" replace />;
+
+  if (sentTo && mode === 'signup') {
+    return (
+      <CheckEmail
+        email={sentTo}
+        onSignIn={() => {
+          setSentTo(null);
+          setError(null);
+          setInfo(null);
+          setParams({});
+        }}
+        onChangeEmail={() => {
+          setSentTo(null);
+          setError(null);
+          setInfo(null);
+        }}
+      />
+    );
+  }
 
   const set = (k: keyof typeof form) => (e: { target: { value: string } }) =>
     setForm((f) => ({ ...f, [k]: e.target.value }));
@@ -148,9 +280,7 @@ export function Auth() {
         });
         if (needsEmailConfirm) {
           setCanResend(true);
-          setInfo(
-            'Almost there! We sent you an email. Tap the link in it to confirm, then come back and sign in.',
-          );
+          setSentTo(form.email.trim());
           return;
         }
       } else {
@@ -165,6 +295,7 @@ export function Auth() {
           : 'Something went wrong. Please try again.',
       );
       if (err instanceof UserFacingError && err.message === EMAIL_NOT_CONFIRMED) setCanResend(true);
+      submitWait.start(waitFrom(err) ?? 0);
     } finally {
       setBusy(false);
     }
@@ -185,8 +316,10 @@ export function Auth() {
     try {
       await store.resendConfirmation(form.email);
       setInfo('If that email still needs confirming, a new link is on its way. Please check spam too.');
+      emailWait.start(RESEND_WAIT_SECONDS);
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Could not send the email. Please try again.');
+      emailWait.start(waitFrom(err) ?? 0);
     } finally {
       setBusy(false);
     }
@@ -205,8 +338,10 @@ export function Auth() {
     try {
       await store.sendPasswordReset(form.email);
       setInfo('If that email has an account, a reset link is on its way.');
+      emailWait.start(RESEND_WAIT_SECONDS);
     } catch (err) {
       setError(err instanceof UserFacingError ? err.message : 'Could not send the email. Please try again.');
+      emailWait.start(waitFrom(err) ?? 0);
     } finally {
       setBusy(false);
     }
@@ -290,27 +425,32 @@ export function Auth() {
             </Field>
             {error ? <Notice tone="warn">{error}</Notice> : null}
             {info ? <Notice tone="ok">{info}</Notice> : null}
-            <Button type="submit" size="lg" busy={busy}>
-              {mode === 'signup' ? 'Create account' : 'Sign in'}
+            <Button type="submit" size="lg" busy={busy} disabled={submitWait.secondsLeft > 0}>
+              {submitWait.secondsLeft > 0
+                ? `Try again in ${submitWait.secondsLeft}s`
+                : mode === 'signup'
+                  ? 'Create account'
+                  : 'Sign in'}
             </Button>
           </form>
           {canResend ? (
             <button
               type="button"
               onClick={resend}
-              disabled={busy}
-              className="tap mt-3 w-full text-center text-sm font-semibold text-neel hover:underline"
+              disabled={busy || emailWait.secondsLeft > 0}
+              className="tap mt-3 w-full text-center text-sm font-semibold text-neel hover:underline disabled:text-ink-3 disabled:no-underline"
             >
-              Send a new confirmation email
+              Send a new confirmation email{emailIn}
             </button>
           ) : null}
           {mode === 'signin' ? (
             <button
               type="button"
               onClick={forgot}
-              className="tap mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink"
+              disabled={busy || emailWait.secondsLeft > 0}
+              className="tap mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink disabled:hover:text-ink-3"
             >
-              Forgot password?
+              Forgot password?{emailIn}
             </button>
           ) : null}
         </Card>

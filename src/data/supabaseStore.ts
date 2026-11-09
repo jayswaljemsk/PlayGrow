@@ -3,7 +3,7 @@ import type { BandId } from '../content/types';
 import { formatEmail, formatName } from '../domain/names';
 import type { GameFeedback } from '../domain/review';
 import { config } from '../lib/env';
-import { ACCOUNT_EXISTS, friendlyMessage, WRONG_CURRENT_PASSWORD } from './friendlyError';
+import { ACCOUNT_EXISTS, friendlyMessage, retryAfterSeconds, WRONG_CURRENT_PASSWORD } from './friendlyError';
 import {
   type Account,
   type AdminFamily,
@@ -64,7 +64,7 @@ const toPlay = (r: PlayRow): Play => ({
 function friendly(error: { message: string } | null): never | void {
   if (!error) return;
   console.error('[supabase]', error.message);
-  throw new UserFacingError(friendlyMessage(error.message));
+  throw new UserFacingError(friendlyMessage(error.message), retryAfterSeconds(error.message));
 }
 
 function founderOnly(error: { message: string } | null) {

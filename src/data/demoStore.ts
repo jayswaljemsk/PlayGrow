@@ -174,6 +174,11 @@ export function createDemoStore(): Store {
       const key = formatEmail(email);
       if (db.families[key]) throw new UserFacingError(ACCOUNT_EXISTS);
       addFamily(key, displayName, false);
+      // Tests set this to see the "check your email" step a real sign-up shows.
+      if (sessionStorage.getItem('playgrow-demo-confirm')) {
+        commit();
+        return { needsEmailConfirm: true };
+      }
       db.currentEmail = key;
       commit();
       emit();

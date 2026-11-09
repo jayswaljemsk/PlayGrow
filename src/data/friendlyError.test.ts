@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { friendlyMessage } from './friendlyError';
+import { friendlyMessage, retryAfterSeconds } from './friendlyError';
+
+describe('retryAfterSeconds', () => {
+  it('reads how long Supabase asked to wait', () => {
+    expect(retryAfterSeconds('For security purposes, you can only request this after 34 seconds.')).toBe(34);
+    expect(retryAfterSeconds('For security purposes, you can only request this after 1 second.')).toBe(1);
+  });
+
+  it('waits a minute after a general rate limit, as its message says', () => {
+    expect(retryAfterSeconds('email rate limit exceeded')).toBe(60);
+  });
+
+  it('asks for no wait on other errors', () => {
+    expect(retryAfterSeconds('Invalid login credentials')).toBeUndefined();
+  });
+});
 
 const EMAIL_FAILED = 'We couldn’t send the email just now. Please try again in a few minutes.';
 
@@ -26,8 +41,12 @@ describe('friendlyMessage', () => {
     expect(friendlyMessage('email rate limit exceeded')).toBe(
       'Too many tries. Please wait a minute and try again.',
     );
+    expect(friendlyMessage('Failed to fetch')).toBe('No internet connection. Please try again.');
+  });
+
+  it('says an email was just sent when Supabase asks to wait before sending another', () => {
     expect(friendlyMessage('For security purposes, you can only request this after 42 seconds.')).toBe(
-      'Too many tries. Please wait a minute and try again.',
+      'We’ve just sent an email to this address. Please check your inbox and spam folder, or try again in a minute.',
     );
     expect(friendlyMessage('Failed to fetch')).toBe('No internet connection. Please try again.');
   });
