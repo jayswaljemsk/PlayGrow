@@ -31,6 +31,9 @@ function listen() {
 
 const current = () => (window.history.state as { pgOverlay?: number } | null)?.pgOverlay;
 
+/** True while a full-screen view is open or tidying up its history entry: back is its business. */
+export const overlayHandlesBack = () => open.length > 0 || ignorePops > 0;
+
 export function useBackToClose(onClose: () => void) {
   const latest = useRef(onClose);
   latest.current = onClose;

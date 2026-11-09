@@ -12,6 +12,8 @@ import { Logo } from './components/ui';
 import { store } from './data';
 import { ErrorPage } from './features/ErrorPage';
 import { Landing } from './features/Landing';
+import { installAndroidBack, listenForBack } from './lib/androidBack';
+import { playOneAtATime } from './lib/oneAudio';
 
 // The landing page loads alone; the app screens (and all game content) load
 // on demand so a first visit on a slow connection stays fast.
@@ -59,6 +61,10 @@ const queryClient = new QueryClient({
   },
 });
 
+// Phone Back works like an Android app (androidBack.ts). It must listen before the router does.
+listenForBack();
+playOneAtATime();
+
 const router = createBrowserRouter([
   {
     // Shown while a lazy screen loads on first visit.
@@ -98,6 +104,8 @@ const router = createBrowserRouter([
     ],
   },
 ]);
+
+installAndroidBack(router);
 
 // A new page opens at its top. Back and Forward keep the browser's own scroll position,
 // and a link to a section of a page still goes to that section.
