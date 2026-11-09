@@ -161,3 +161,15 @@ describe('changePassword', () => {
     expect(auth.signInWithPassword).not.toHaveBeenCalled();
   });
 });
+
+describe('signing out', () => {
+  beforeEach(() => {
+    auth.signOut.mockReset().mockResolvedValue({ error: null });
+  });
+
+  it('signs out only this device, so the account stays signed in on other phones and browsers', async () => {
+    await createSupabaseStore().signOut();
+    expect(auth.signOut).toHaveBeenCalledTimes(1);
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+});

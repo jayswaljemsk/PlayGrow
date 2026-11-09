@@ -213,7 +213,9 @@ export function createSupabaseStore(): Store {
       friendly(error);
     },
     async signOut() {
-      await sb.auth.signOut();
+      // Only this device. Supabase's default ('global') ends every session for the
+      // account, which signed founders and parents out on their other phones and browsers.
+      await sb.auth.signOut({ scope: 'local' });
     },
     async getProfile() {
       const { data, error } = await sb.from('profiles').select('*').maybeSingle();
