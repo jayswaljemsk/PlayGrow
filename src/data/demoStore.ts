@@ -29,6 +29,8 @@ interface DemoFamily {
   joinedAt?: string;
   emailConfirmed?: boolean;
   cohort?: Cohort;
+  /** Devices with notifications on. Demo mode never sends any. */
+  push?: { purpose: 'parent' | 'founder'; endpoint: string }[];
 }
 
 interface DemoLog {
@@ -332,6 +334,24 @@ export function createDemoStore(): Store {
     },
     track() {
       /* demo: no analytics */
+    },
+    async savePushSubscription({ purpose, endpoint }) {
+      await delay();
+      if (purpose === 'founder' && !demoFounder()) throw new UserFacingError('Not allowed');
+      const f = family();
+      f.push = [
+        ...(f.push ?? []).filter((s) => s.endpoint !== endpoint || s.purpose !== purpose),
+        { purpose, endpoint },
+      ];
+      commit();
+    },
+    async forgetPushSubscription(purpose, endpoint) {
+      const f = family();
+      f.push = (f.push ?? []).filter((s) => s.endpoint !== endpoint || s.purpose !== purpose);
+      commit();
+    },
+    async pushSubscriptions() {
+      return current()?.push ?? [];
     },
     async exportData() {
       failIfAsked();

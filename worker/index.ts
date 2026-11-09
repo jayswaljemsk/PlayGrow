@@ -3,8 +3,9 @@
 // family data goes browser → Supabase, protected by row-level security.
 import { Hono } from 'hono';
 import { SECURITY_HEADERS } from './headers';
+import { type PushEnv, runPush } from './push';
 
-export interface Env {
+export interface Env extends PushEnv {
   /** Optional R2 bucket for voice notes; unset while audio lives in Supabase Storage. */
   MEDIA?: R2Bucket;
   ASSETS: Fetcher;
@@ -21,6 +22,11 @@ app.use('*', async (c, next) => {
 });
 
 app.get('/api/health', (c) => c.json({ ok: true }, 200, { 'Cache-Control': 'no-store' }));
+
+/** The public half of the notification key, so the app can subscribe. Empty until it's set up. */
+app.get('/api/push/key', (c) =>
+  c.json({ key: c.env.VAPID_PUBLIC_KEY ?? null }, 200, { 'Cache-Control': 'no-store' }),
+);
 
 async function audio(c: { req: { param: (k: string) => string; raw: Request }; env: Env }, head: boolean) {
   const name = c.req.param('name');
@@ -64,4 +70,21 @@ app.get('/api/audio/:name', (c) => audio(c, false));
 
 app.all('/api/*', (c) => c.json({ error: 'Not found' }, 404));
 
-export default app;
+export default {
+  fetch: app.fetch,
+  // Every 5 minutes (wrangler.jsonc "triggers"): send any notifications that are due.
+  async scheduled(_event: ScheduledController, env: Env, ctx: ExecutionContext) {
+    ctx.waitUntil(
+      runPush(env).then(
+        (r) => {
+          if (r.sent || r.failed || r.gone)
+            console.log(`[push] sent ${r.sent}, failed ${r.failed}, gone ${r.gone}`);
+        },
+        (err: Error) => console.error(`[push] run failed: ${err.message}`),
+      ),
+    );
+  },
+} satisfies ExportedHandler<Env>;
+
+/** For tests: the HTTP routes on their own. */
+export { app };

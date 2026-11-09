@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import app, { AUDIO_NAME, type Env } from './index';
+import { AUDIO_NAME, app, type Env } from './index';
 
 const emptyBucket = { head: async () => null, get: async () => null } as unknown as R2Bucket;
 const env = { MEDIA: emptyBucket } as Env;

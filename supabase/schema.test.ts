@@ -72,6 +72,12 @@ beforeAll(async () => {
   await db.exec(
     readFileSync(join(import.meta.dirname, 'migrations', '20261108010000_game_feedback.sql'), 'utf8'),
   );
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261109010000_push_notifications.sql'), 'utf8'),
+  );
+  await db.exec(
+    readFileSync(join(import.meta.dirname, 'migrations', '20261109020000_founder_invite.sql'), 'utf8'),
+  );
   await db.exec(`
     insert into auth.users (id, raw_user_meta_data) values
       ('${A}', '{"display_name":"Asha"}'), ('${B}', '{"display_name":"Binod"}');
@@ -607,5 +613,158 @@ describe('combined feedback per game', () => {
   it('is for founders only', async () => {
     await expect(as(families[0] ?? '', 'select pilot_game_feedback()')).rejects.toThrow(/Not allowed/);
     await expect(as(null, 'select pilot_game_feedback()')).rejects.toThrow(/permission denied/);
+  });
+});
+
+describe('phone notifications', () => {
+  const MUM = '00000000-0000-4000-8000-00000000a0e1';
+  const DAD = '00000000-0000-4000-8000-00000000a0e2';
+  const BOSS = '00000000-0000-4000-8000-00000000a0e3';
+  const MUM_CHILD = '00000000-0000-4000-8000-00000000a0e4';
+  const DAD_CHILD = '00000000-0000-4000-8000-00000000a0e5';
+  const TOKEN = 'test-worker-token';
+  const key = 'B'.repeat(87);
+  const secret = 'A'.repeat(22);
+  const device = (name: string) => `https://push.example.test/${name}`;
+
+  /** A whole-hour time zone where it is around midday now, so reminder times never pass 8:30 pm. */
+  const middayZone = () => {
+    let offset = 12 - new Date().getUTCHours();
+    if (offset > 14) offset -= 24;
+    if (offset < -12) offset += 24;
+    // POSIX names flip the sign: Etc/GMT-5 is five hours ahead of UTC.
+    return offset >= 0 ? `Etc/GMT-${offset}` : `Etc/GMT+${-offset}`;
+  };
+  const zone = middayZone();
+
+  type Message = { kind: string; endpoint: string; name?: string; names?: string[] };
+  const work = async (token = TOKEN) => {
+    const [row] = await as<{ push_work: Message[] }>(null, 'select push_work($1)', [token]);
+    return row?.push_work ?? [];
+  };
+  const kind = async (k: string) => (await work()).filter((m) => m.kind === k);
+  const save = (user: string | null, purpose: string, endpoint: string, tz = zone) =>
+    as(user, 'select save_push_subscription($1, $2, $3, $4, $5)', [purpose, endpoint, key, secret, tz]);
+  /** Puts the parent's reminder a minute ago on the device's clock. */
+  const remindNow = (user: string) =>
+    db.query(
+      `update profiles set reminder_time = ((now() at time zone $2)::time - interval '1 minute') where id = $1`,
+      [user, zone],
+    );
+
+  beforeAll(async () => {
+    await db.exec(`
+      insert into auth.users (id, raw_user_meta_data) values
+        ('${MUM}', '{"display_name":"Kavya"}'), ('${DAD}', '{"display_name":"Rohit"}'),
+        ('${BOSS}', '{"display_name":"Boss"}');
+      insert into admins (user_id) values ('${BOSS}');
+      insert into consents (user_id, policy_version, is_adult, is_parent_or_guardian, pilot_research) values
+        ('${MUM}', '2026-11', true, true, false), ('${DAD}', '2026-11', true, true, false);
+      insert into children (id, user_id, nickname, birth_year, birth_month, band) values
+        ('${MUM_CHILD}', '${MUM}', 'Pari', 2023, 3, 'A'), ('${DAD_CHILD}', '${DAD}', 'Golu', 2022, 6, 'B');
+      insert into push_worker (token_sha256) values (encode(sha256('${TOKEN}'::bytea), 'hex'));
+    `);
+  });
+
+  it('lets a parent turn notifications on and off for their own phone only', async () => {
+    await save(MUM, 'parent', device('mum'));
+    expect(await as(MUM, 'select purpose, endpoint from push_subscriptions')).toEqual([
+      { purpose: 'parent', endpoint: device('mum') },
+    ]);
+    expect(await as(DAD, 'select endpoint from push_subscriptions')).toHaveLength(0);
+    // Another family can't remove it.
+    await as(DAD, 'select forget_push_subscription($1, $2)', ['parent', device('mum')]);
+    expect(await as(MUM, 'select endpoint from push_subscriptions')).toHaveLength(1);
+    await as(MUM, 'select forget_push_subscription($1, $2)', ['parent', device('mum')]);
+    expect(await as(MUM, 'select endpoint from push_subscriptions')).toHaveLength(0);
+  });
+
+  it('keeps subscription keys and the Worker token out of reach of the app', async () => {
+    await save(MUM, 'parent', device('mum'));
+    await expect(as(MUM, 'select p256dh from push_subscriptions')).rejects.toThrow(/permission denied/);
+    await expect(as(MUM, 'select * from push_worker')).rejects.toThrow(/permission denied/);
+    await expect(
+      as(
+        MUM,
+        `insert into push_subscriptions (user_id, purpose, endpoint, p256dh, auth) values ($1, 'parent', 'https://x', $2, $3)`,
+        [MUM, key, secret],
+      ),
+    ).rejects.toThrow(/permission denied/);
+  });
+
+  it('moves a phone to whoever signs in on it next', async () => {
+    await save(MUM, 'parent', device('shared'));
+    await save(DAD, 'parent', device('shared'));
+    expect(
+      await as(MUM, 'select endpoint from push_subscriptions where endpoint = $1', [device('shared')]),
+    ).toHaveLength(0);
+    expect(await as(DAD, 'select endpoint from push_subscriptions')).toEqual([
+      { endpoint: device('shared') },
+    ]);
+    await as(DAD, 'select forget_push_subscription($1, $2)', ['parent', device('shared')]);
+  });
+
+  it('saves founder alerts for founders only, and refuses unknown time zones', async () => {
+    await expect(save(MUM, 'founder', device('sneaky'))).rejects.toThrow(/Not allowed/);
+    await expect(save(MUM, 'parent', device('mars'), 'Mars/Olympus')).rejects.toThrow(/Unknown time zone/);
+    await expect(save(null, 'parent', device('anon'))).rejects.toThrow(/permission denied/);
+    await save(BOSS, 'founder', device('boss'));
+    expect(await as(BOSS, 'select purpose from push_subscriptions')).toEqual([{ purpose: 'founder' }]);
+  });
+
+  it('only answers the Worker with the right token', async () => {
+    await expect(work('wrong token')).rejects.toThrow(/Not allowed/);
+    await expect(as(MUM, 'select push_work($1)', [TOKEN])).rejects.toThrow(/permission denied/);
+  });
+
+  it('reminds a parent once, at their time, and not after a child has played today', async () => {
+    await save(MUM, 'parent', device('mum'));
+    await save(DAD, 'parent', device('dad'));
+    await remindNow(MUM);
+    await remindNow(DAD);
+    await db.exec(`
+      alter table plays disable trigger plays_rules;
+      insert into plays (user_id, child_id, day, game_id, played_on, version) values
+        ('${DAD}', '${DAD_CHILD}', 1, 'P-B-01', ((now() at time zone 'utc') + interval '2 hours 30 minutes')::date, 'full');
+      alter table plays enable trigger plays_rules;
+    `);
+    expect(await kind('reminder')).toEqual([
+      expect.objectContaining({ endpoint: device('mum'), name: 'Kavya' }),
+    ]);
+    expect(await kind('reminder')).toHaveLength(0);
+  });
+
+  it('sends no reminder outside the parent’s chosen half hour', async () => {
+    await db.query('update push_subscriptions set last_reminder_on = null where endpoint = $1', [
+      device('mum'),
+    ]);
+    await db.query(
+      `update profiles set reminder_time = ((now() at time zone $2)::time + interval '2 hours') where id = $1`,
+      [MUM, zone],
+    );
+    expect(await kind('reminder')).toHaveLength(0);
+  });
+
+  it('tells founders about new families, but not about test families', async () => {
+    await work();
+    const NEW = '00000000-0000-4000-8000-00000000a0e6';
+    const TEST = '00000000-0000-4000-8000-00000000a0e7';
+    await db.exec(`
+      insert into auth.users (id, raw_user_meta_data) values
+        ('${NEW}', '{"display_name":"Lata"}'), ('${TEST}', '{"display_name":"Testing"}');
+      insert into admin_family_tags (user_id, cohort) values ('${TEST}', 'test');
+    `);
+    expect(await kind('new_families')).toEqual([
+      expect.objectContaining({ endpoint: device('boss'), names: ['Lata'] }),
+    ]);
+    expect(await kind('new_families')).toHaveLength(0);
+  });
+
+  it('lets the Worker forget a phone the push service says is gone', async () => {
+    await as(null, 'select push_forget($1, $2)', [TOKEN, [device('dad')]]);
+    expect(await as(DAD, 'select endpoint from push_subscriptions')).toHaveLength(0);
+    await expect(as(null, 'select push_forget($1, $2)', ['wrong', [device('mum')]])).rejects.toThrow(
+      /Not allowed/,
+    );
   });
 });

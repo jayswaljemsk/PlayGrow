@@ -9,7 +9,12 @@
     "directory": "./dist/client",
     "not_found_handling": "single-page-application",
     "run_worker_first": ["/api/*"]
-  }
+  },
+  // Phone notifications: every 5 minutes the Worker sends whatever is due (worker/push.ts).
+  // It does nothing until these Worker secrets are set (see docs/NOTIFICATIONS.md):
+  // SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, PUSH_WORKER_TOKEN, VAPID_PUBLIC_KEY,
+  // VAPID_PRIVATE_KEY, VAPID_SUBJECT.
+  "triggers": { "crons": ["*/5 * * * *"] }
   // Voice notes are served from Supabase Storage for now, so no card-backed
   // Cloudflare service is needed. To move them to R2 later (zero egress cost):
   //   npx wrangler r2 bucket create playgrow-media

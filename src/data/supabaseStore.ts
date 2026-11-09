@@ -414,6 +414,30 @@ export function createSupabaseStore(): Store {
         }
       })();
     },
+    async savePushSubscription({ purpose, endpoint, p256dh, auth, timeZone }) {
+      const { error } = await sb.rpc('save_push_subscription', {
+        purpose,
+        endpoint,
+        p256dh,
+        auth,
+        time_zone: timeZone,
+      });
+      if (error && /save_push_subscription|schema cache/i.test(error.message)) {
+        throw new NotSetUpError('Notifications are not set up yet. Please try again later.');
+      }
+      friendly(error);
+    },
+    async forgetPushSubscription(purpose, endpoint) {
+      const { error } = await sb.rpc('forget_push_subscription', { purpose, endpoint });
+      // Nothing to forget if notifications were never set up.
+      if (error && /forget_push_subscription|schema cache/i.test(error.message)) return;
+      friendly(error);
+    },
+    async pushSubscriptions() {
+      const { data, error } = await sb.from('push_subscriptions').select('purpose, endpoint');
+      if (error) return [];
+      return (data ?? []) as { purpose: 'parent' | 'founder'; endpoint: string }[];
+    },
     async exportData() {
       const [account, profile, children, plays, consents, skips] = await Promise.all([
         this.getAccount(),

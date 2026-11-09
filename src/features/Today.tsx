@@ -12,8 +12,8 @@ import {
   Sun,
   Wind,
 } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
-import { Link } from 'react-router';
+import { type ReactNode, useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { useChildJourney, useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { AreaArt } from '../components/AreaArt';
@@ -37,8 +37,21 @@ function greeting() {
   return 'Good evening';
 }
 
+/** A tap on the daily reminder opens /today?from=reminder: count it once, then tidy the address. */
+function useReminderOpened() {
+  const { store } = useFamily();
+  const [params, setParams] = useSearchParams();
+  const fromReminder = params.get('from') === 'reminder';
+  useEffect(() => {
+    if (!fromReminder) return;
+    store.track('reminder_opened', { source: 'push' });
+    setParams({}, { replace: true });
+  }, [fromReminder, store, setParams]);
+}
+
 export function Today() {
   const { profile, children: kids, activeChildId, setActiveChildId } = useFamily();
+  useReminderOpened();
   const active = kids.find((k) => k.id === activeChildId) ?? kids[0];
   const siblings = kids.filter((k) => k.id !== active?.id);
   if (!active) return null;

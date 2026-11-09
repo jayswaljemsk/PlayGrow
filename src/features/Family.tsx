@@ -35,6 +35,7 @@ import { useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { ChildAvatar } from '../components/ChildSwitcher';
 import { BAD_PHONE, PhoneField } from '../components/PhoneField';
+import { PushToggle } from '../components/PushToggle';
 import { TOUR_START } from '../components/QuickTour';
 import { useShareApp } from '../components/ShareApp';
 import {
@@ -668,8 +669,10 @@ function DetailsForm() {
           )}
         </Field>
 
+        <PushToggle purpose="parent" />
+
         <div className="rounded-2xl bg-paper-2/70 p-3">
-          <p className="text-sm font-semibold">Get a daily reminder</p>
+          <p className="text-sm font-semibold">Or add it to your calendar</p>
           <p className="mt-0.5 text-sm text-ink-3">
             Adds a 20-day reminder to your phone’s calendar at this time. You can delete it any time.
           </p>

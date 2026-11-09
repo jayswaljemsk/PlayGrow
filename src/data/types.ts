@@ -134,6 +134,17 @@ export interface ConsentInput {
 }
 
 /** Everything the app needs from a backend. Two implementations: Supabase and in-browser demo. */
+export type PushPurpose = 'parent' | 'founder';
+
+export interface PushSubscriptionInput {
+  purpose: PushPurpose;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+  /** The phone's time zone, e.g. Asia/Kolkata, so reminders arrive at the parent's own time. */
+  timeZone: string;
+}
+
 export interface Store {
   readonly mode: 'live' | 'demo';
   getAccount(): Promise<Account | null>;
@@ -189,6 +200,11 @@ export interface Store {
   logSkip(input: { childId: string; skippedOn: string; reason: SkipReason }): Promise<void>;
 
   track(name: EventName, props?: Record<string, string | number | boolean>): void;
+  /** Phone notifications for this device: a parent's daily reminder, or a founder's alerts. */
+  savePushSubscription(input: PushSubscriptionInput): Promise<void>;
+  forgetPushSubscription(purpose: PushPurpose, endpoint: string): Promise<void>;
+  /** The devices this account has turned notifications on for. */
+  pushSubscriptions(): Promise<{ purpose: PushPurpose; endpoint: string }[]>;
   exportData(): Promise<unknown>;
   deleteAccount(): Promise<void>;
   /** Aggregate pilot numbers. Founders only (checked in the database). */

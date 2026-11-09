@@ -1,6 +1,7 @@
 import { Download } from 'lucide-react';
 import { useState } from 'react';
 import { useFamily } from '../../app/family';
+import { PushToggle } from '../../components/PushToggle';
 import { Button, Card, Notice } from '../../components/ui';
 import { type ResultScope, UserFacingError } from '../../data';
 import { flattenSurveys, toCsv } from '../../domain/pilot';
@@ -42,6 +43,14 @@ export function Tools() {
     <div>
       <PortalHeader title="Tools" />
       <div className="space-y-6">
+        <Card className="p-5">
+          <h2 className="text-xl font-semibold">Phone alerts</h2>
+          <p className="mt-1 mb-4 text-sm text-ink-3">
+            Turn this on for each phone you want alerts on. Names only, never Moment Notes or survey answers;
+            founders and test families are left out.
+          </p>
+          <PushToggle purpose="founder" />
+        </Card>
         <Card className="p-5">
           <h2 className="text-xl font-semibold">Anonymous data export</h2>
           <p className="mt-1 text-sm text-ink-3">
