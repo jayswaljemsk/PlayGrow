@@ -21,6 +21,7 @@ import { Checklist, splitItems } from '../components/Checklist';
 import { ChildAvatar, shortName } from '../components/ChildSwitcher';
 import { FeedbackForm, hasFeedback } from '../components/Feedback';
 import { LessonVoice } from '../components/Helpers';
+import { TourCue, useQuickTour } from '../components/QuickTour';
 import { HowItWorksCard, InstallCard } from '../components/TodayExtras';
 import { AreaChip, Button, Card, cx, EvidenceStars, LinkButton, Md, Notice, Sheet } from '../components/ui';
 import { getBand, getGame, getMicroLesson, keepAsideFor, personalizeGame } from '../content';
@@ -124,8 +125,9 @@ function SidePanel({ child }: { child: Child }) {
 function TodayHero({ child }: { child: Child }) {
   const { state, plays } = useChildJourney(child);
   const [skipOpen, setSkipOpen] = useState(false);
+  const tour = useQuickTour();
 
-  if (state.complete) {
+  if (state.complete && !tour) {
     return (
       <Card className="overflow-hidden">
         <div className="bg-print bg-haldi-soft p-8">
@@ -145,7 +147,7 @@ function TodayHero({ child }: { child: Child }) {
   }
 
   const day = state.nextDay ?? PILOT_DAYS;
-  const doneToday = state.playedToday;
+  const doneToday = state.playedToday || state.complete;
   const shownDay = doneToday ? state.done : day;
   const rawGame = getGame(child.band, shownDay);
   const game = rawGame ? personalizeGame(rawGame, shortName(child.nickname)) : undefined;
@@ -169,7 +171,7 @@ function TodayHero({ child }: { child: Child }) {
               <EvidenceStars level={game.evidence} note={game.evidenceNote} />
             </div>
 
-            {doneToday ? (
+            {doneToday && !state.complete ? (
               <div className="flex items-start gap-3 rounded-2xl bg-leaf-soft p-4">
                 <CalendarCheck2 className="mt-0.5 size-5 shrink-0 text-leaf" />
                 <div>
@@ -215,7 +217,21 @@ function TodayHero({ child }: { child: Child }) {
             </p>
           </div>
           <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-line/70 bg-paper-2/60 px-5 py-4 md:px-7">
-            {doneToday ? (
+            {tour ? (
+              <>
+                <TourCue step={1} scroll>
+                  This is Today, where you find your game. Tap <strong>Let’s play</strong> to try it.
+                </TourCue>
+                <LinkButton
+                  to={`/play/${child.id}/${shownDay}?tour=1`}
+                  replace
+                  data-tour-target={1}
+                  className="flex-1 whitespace-nowrap md:flex-none md:px-8"
+                >
+                  Let’s play <ArrowRight className="size-4" />
+                </LinkButton>
+              </>
+            ) : doneToday ? (
               <LinkButton
                 to={`/play/${child.id}/${shownDay}`}
                 variant="secondary"

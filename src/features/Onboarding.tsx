@@ -6,6 +6,7 @@ import { DemoBanner, FullPageSpinner, LoadFailed } from '../app/chrome';
 import { useFamily } from '../app/family';
 import { ChildAvatar } from '../components/ChildSwitcher';
 import { BAD_PHONE, PhoneField } from '../components/PhoneField';
+import { TOUR_START } from '../components/QuickTour';
 import { Button, Card, cx, Field, inputClass, Logo, Notice } from '../components/ui';
 import { getBand } from '../content';
 import { type Language, UserFacingError } from '../data';
@@ -389,11 +390,11 @@ function ChildStep() {
     }
   }
 
-  async function start() {
+  async function start(path: string) {
     setBusy(true);
     store.track('onboarding_completed', { children: kids.length });
     await refresh();
-    navigate('/today', { replace: true });
+    navigate(path, { replace: true });
   }
 
   return (
@@ -434,9 +435,14 @@ function ChildStep() {
       {removeError ? <Notice tone="warn">{removeError}</Notice> : null}
 
       {hasKids ? (
-        <Button size="lg" busy={busy} onClick={start}>
-          Start Day 1 <ArrowRight className="size-5" />
-        </Button>
+        <div className="space-y-2">
+          <Button size="lg" disabled={busy} onClick={() => void start(TOUR_START)}>
+            Take a quick tour <ArrowRight className="size-5" />
+          </Button>
+          <Button size="lg" variant="secondary" busy={busy} onClick={() => void start('/today')}>
+            Start Day 1
+          </Button>
+        </div>
       ) : null}
 
       {!hasKids || addingAnother ? (

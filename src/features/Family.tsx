@@ -18,6 +18,7 @@ import {
   MoreVertical,
   Pencil,
   Phone,
+  Play,
   Plus,
   Share,
   Share2,
@@ -34,6 +35,7 @@ import { useFamily } from '../app/family';
 import { useAppUi } from '../app/ui';
 import { ChildAvatar } from '../components/ChildSwitcher';
 import { BAD_PHONE, PhoneField } from '../components/PhoneField';
+import { TOUR_START } from '../components/QuickTour';
 import { useShareApp } from '../components/ShareApp';
 import {
   Button,
@@ -857,6 +859,13 @@ function HelpRows() {
   return (
     <div>
       <Card className="divide-y divide-line/70 overflow-hidden">
+        <Link to={TOUR_START} className={rowClass}>
+          <RowIcon>
+            <Play aria-hidden="true" className="size-4" />
+          </RowIcon>
+          <RowText title="PlayGrow quick tour" description="See how to open, play and save a game." />
+          <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-ink-3" />
+        </Link>
         {number ? (
           <a
             href={wa('Hi PlayGrow, I need some help: ')}

@@ -1,7 +1,8 @@
-import { Check, Headphones, MoonStar, Share, Smartphone, X } from 'lucide-react';
-import { type ReactNode, useState } from 'react';
+import { ArrowRight, Share, Smartphone, X } from 'lucide-react';
+import { useState } from 'react';
 import { useInstallPrompt } from '../lib/install';
-import { Button, Card } from './ui';
+import { TOUR_START } from './QuickTour';
+import { Button, Card, LinkButton } from './ui';
 
 function useDismissed(key: string): [boolean, () => void] {
   const storageKey = `playgrow-dismissed-${key}`;
@@ -38,51 +39,23 @@ function DismissButton({ onClick, label }: { onClick: () => void; label: string 
   );
 }
 
-/** First-day guide: what a PlayGrow day looks like, in three steps. */
+/** A second chance to take the tour before playing the first game. */
 export function HowItWorksCard() {
   const [dismissed, dismiss] = useDismissed('how-it-works');
   if (dismissed) return null;
-  const steps: { icon: ReactNode; title: string; text: string }[] = [
-    {
-      icon: <Headphones className="size-5" />,
-      title: 'Read or listen',
-      text: 'One minute: what you need, what to say, and a short voice note.',
-    },
-    {
-      icon: <MoonStar className="size-5" />,
-      title: 'Phone down, play',
-      text: 'Phone-Down Mode dims the screen and chimes softly when time is up.',
-    },
-    {
-      icon: <Check className="size-5" />,
-      title: 'Three quick taps',
-      text: 'Tell us how it went. We suggest an easier or harder way next time.',
-    },
-  ];
   return (
     <Card className="p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold tracking-[0.14em] text-neel uppercase">Your first day</p>
           <h2 className="mt-1 text-xl font-semibold">How a PlayGrow day works</h2>
+          <p className="mt-1 text-sm text-ink-2">See how to open, play and save your first game.</p>
         </div>
         <DismissButton onClick={dismiss} label="Hide this guide" />
       </div>
-      <ol className="mt-4 grid gap-3 sm:grid-cols-3">
-        {steps.map((s, i) => (
-          <li key={s.title} className="flex gap-3 rounded-2xl bg-paper-2/70 p-3 sm:flex-col">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-neel-soft text-neel">
-              {s.icon}
-            </span>
-            <span>
-              <span className="block text-sm font-semibold">
-                {i + 1}. {s.title}
-              </span>
-              <span className="mt-0.5 block text-sm leading-snug text-ink-3">{s.text}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <LinkButton to={TOUR_START} className="mt-4" variant="secondary">
+        Take a quick tour <ArrowRight aria-hidden="true" className="size-4" />
+      </LinkButton>
     </Card>
   );
 }

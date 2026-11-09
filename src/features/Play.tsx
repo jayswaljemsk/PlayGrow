@@ -23,6 +23,7 @@ import { shortName } from '../components/ChildSwitcher';
 import { Favourites } from '../components/Favourites';
 import { FeedbackForm } from '../components/Feedback';
 import { LessonVoice, PhoneDown, VoiceNote } from '../components/Helpers';
+import { TourCue, useQuickTour } from '../components/QuickTour';
 import { AreaChip, Button, Card, cx, EvidenceStars, evidenceText, Md, Notice, Sheet } from '../components/ui';
 import { getBand, getGame, getMicroLesson, personalizeGame } from '../content';
 import type { BandInfo, Game } from '../content/types';
@@ -50,15 +51,17 @@ export function Play() {
   const [phoneDown, setPhoneDown] = useState(false);
   const [finishOpen, setFinishOpen] = useState(false);
   const [stepsOpen, setStepsOpen] = useState(false);
+  const practice = useQuickTour();
+  const [tourStep, setTourStep] = useState<2 | 3 | 5>(2);
 
   useEffect(() => {
-    if (game) store.track('game_viewed', { game: game.id });
-  }, [game, store]);
+    if (game && !practice) store.track('game_viewed', { game: game.id });
+  }, [game, practice, store]);
 
   if (!child || !game) return <Navigate to="/today" replace />;
   const status = dayStatus(day, state);
   if (status === 'locked' || status === 'waiting') return <Navigate to="/journey" replace />;
-  const isReplay = status === 'done';
+  const isReplay = status === 'done' && !practice;
   const band = getBand(child.band).band;
   // The only per-child logic (Doc 09 §2): suggest a level from the last rating.
   const lastRated = plays.filter((p) => p.levelFit && p.day < day).at(-1)?.levelFit;
@@ -70,6 +73,8 @@ export function Play() {
 
   const actionProps: ActionProps = {
     isReplay,
+    tourStep: practice ? tourStep : undefined,
+    showCue: !phoneDown && !finishOpen,
     onSteps: () => setStepsOpen(true),
     onPhoneDown: () => setPhoneDown(true),
     onFinish: () => setFinishOpen(true),
@@ -84,7 +89,7 @@ export function Play() {
         >
           <ArrowLeft className="size-4" /> Back
         </Link>
-        {played ? <FavouriteButton play={played} /> : null}
+        {played && !practice ? <FavouriteButton play={played} /> : null}
       </div>
 
       <Header
@@ -99,7 +104,12 @@ export function Play() {
         {/* Right column on desktop; first on phones because safety comes before play. */}
         <aside className="space-y-4 lg:sticky lg:top-8 lg:order-2">
           <BeforeYouStart game={game} band={band} childId={child.id} />
-          <VoiceNote game={game} language={profile?.language ?? 'hi'} />
+          <VoiceNote
+            game={game}
+            language={profile?.language ?? 'hi'}
+            practice={practice}
+            onTourReady={practice && tourStep === 2 ? () => setTourStep(3) : undefined}
+          />
           <div className="hidden lg:block">
             <ActionStack {...actionProps} />
           </div>
@@ -120,7 +130,7 @@ export function Play() {
             </div>
           ) : null}
 
-          {game.day === 14 || game.day === 20 ? (
+          {!practice && (game.day === 14 || game.day === 20) ? (
             <Favourites
               child={child}
               title="Favourites to choose from"
@@ -143,7 +153,7 @@ export function Play() {
             </ol>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-neel-soft p-3 pl-4">
               <p className="text-sm text-ink-2">Playing now? Go one step at a time, in big text.</p>
-              <Button size="sm" onClick={() => setStepsOpen(true)}>
+              <Button size="sm" disabled={practice} onClick={() => setStepsOpen(true)}>
                 <PlayIcon className="size-4" /> Step-by-step
               </Button>
             </div>
@@ -234,9 +244,11 @@ export function Play() {
       {phoneDown ? (
         <PhoneDown
           game={game}
+          practice={practice}
           onExit={(completed) => {
             setPhoneDown(false);
-            if (completed && !isReplay) setFinishOpen(true);
+            if (practice) setTourStep(5);
+            else if (completed && !isReplay) setFinishOpen(true);
           }}
         />
       ) : null}
@@ -247,7 +259,8 @@ export function Play() {
           game={game}
           childId={child.id}
           childName={shortName(child.nickname)}
-          existing={plays.find((p) => p.day === day)}
+          practice={practice}
+          existing={practice ? undefined : played}
         />
       ) : null}
     </div>
@@ -256,15 +269,36 @@ export function Play() {
 
 type ActionProps = {
   isReplay: boolean;
+  tourStep?: 2 | 3 | 5;
+  showCue: boolean;
   onSteps: () => void;
   onPhoneDown: () => void;
   onFinish: () => void;
 };
 
+function TourActionCue({ step, scroll }: { step?: 2 | 3 | 5; scroll?: boolean }) {
+  if (step === 3) {
+    return (
+      <TourCue step={3} scroll={scroll}>
+        When you’re ready to play, tap <strong>Phone down</strong>.
+      </TourCue>
+    );
+  }
+  if (step === 5) {
+    return (
+      <TourCue step={5} scroll={scroll}>
+        When the game is over, tap <strong>We played!</strong> to see how to save it.
+      </TourCue>
+    );
+  }
+  return null;
+}
+
 /** Desktop side panel: three full-width buttons, stacked. */
-function ActionStack({ isReplay, onSteps, onPhoneDown, onFinish }: ActionProps) {
+function ActionStack({ isReplay, tourStep, showCue, onSteps, onPhoneDown, onFinish }: ActionProps) {
   return (
     <div className="flex flex-col gap-3">
+      {showCue ? <TourActionCue step={tourStep} scroll /> : null}
       {isReplay ? (
         <Link
           to="/journey"
@@ -273,15 +307,24 @@ function ActionStack({ isReplay, onSteps, onPhoneDown, onFinish }: ActionProps) 
           Done
         </Link>
       ) : (
-        <Button onClick={onFinish}>
+        <Button
+          data-tour-target={tourStep === 5 ? 5 : undefined}
+          disabled={tourStep !== undefined && tourStep !== 5}
+          onClick={onFinish}
+        >
           <Check className="size-4" /> We played!
         </Button>
       )}
       <div className="grid grid-cols-2 gap-3">
-        <Button variant="secondary" onClick={onSteps}>
+        <Button variant="secondary" disabled={tourStep !== undefined} onClick={onSteps}>
           <PlayIcon className="size-4" /> Step-by-step
         </Button>
-        <Button variant="secondary" onClick={onPhoneDown}>
+        <Button
+          variant="secondary"
+          data-tour-target={tourStep === 3 ? 3 : undefined}
+          disabled={tourStep === 2}
+          onClick={onPhoneDown}
+        >
           <MoonStar className="size-4" /> Phone-Down
         </Button>
       </div>
@@ -290,33 +333,66 @@ function ActionStack({ isReplay, onSteps, onPhoneDown, onFinish }: ActionProps) 
 }
 
 /** Phone/tablet bottom bar: two compact icon actions + one primary action. */
-function ActionBar({ isReplay, onSteps, onPhoneDown, onFinish }: ActionProps) {
+function ActionBar({ isReplay, tourStep, showCue, onSteps, onPhoneDown, onFinish }: ActionProps) {
   return (
-    <div className="flex items-center gap-2">
-      <CompactAction icon={<PlayIcon className="size-5" />} label="Steps" onClick={onSteps} />
-      <CompactAction icon={<MoonStar className="size-5" />} label="Phone down" onClick={onPhoneDown} />
-      {isReplay ? (
-        <Link
-          to="/journey"
-          className="ml-1 inline-flex h-12 flex-1 items-center justify-center rounded-full bg-neel font-semibold text-on-neel shadow-lift"
-        >
-          Done
-        </Link>
-      ) : (
-        <Button className="ml-1 flex-1" onClick={onFinish}>
-          <Check className="size-4" /> We played!
-        </Button>
-      )}
+    <div className="space-y-2">
+      {showCue ? <TourActionCue step={tourStep} /> : null}
+      <div className="flex items-center gap-2">
+        <CompactAction
+          icon={<PlayIcon className="size-5" />}
+          label="Steps"
+          disabled={tourStep !== undefined}
+          onClick={onSteps}
+        />
+        <CompactAction
+          icon={<MoonStar className="size-5" />}
+          label="Phone down"
+          tourTarget={tourStep === 3 ? 3 : undefined}
+          disabled={tourStep === 2}
+          onClick={onPhoneDown}
+        />
+        {isReplay ? (
+          <Link
+            to="/journey"
+            className="ml-1 inline-flex h-12 flex-1 items-center justify-center rounded-full bg-neel font-semibold text-on-neel shadow-lift"
+          >
+            Done
+          </Link>
+        ) : (
+          <Button
+            className="ml-1 flex-1"
+            data-tour-target={tourStep === 5 ? 5 : undefined}
+            disabled={tourStep !== undefined && tourStep !== 5}
+            onClick={onFinish}
+          >
+            <Check className="size-4" /> We played!
+          </Button>
+        )}
+      </div>
     </div>
   );
 }
 
-function CompactAction({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
+function CompactAction({
+  icon,
+  label,
+  tourTarget,
+  disabled,
+  onClick,
+}: {
+  icon: ReactNode;
+  label: string;
+  tourTarget?: number;
+  disabled?: boolean;
+  onClick: () => void;
+}) {
   return (
     <button
       type="button"
+      disabled={disabled}
+      data-tour-target={tourTarget}
       onClick={onClick}
-      className="flex h-12 w-[4.75rem] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap text-ink-2 transition hover:bg-paper-2 active:scale-95"
+      className="flex h-12 w-[4.75rem] shrink-0 flex-col items-center justify-center gap-0.5 rounded-2xl text-[11px] font-semibold whitespace-nowrap text-ink-2 transition hover:bg-paper-2 active:scale-95 disabled:opacity-50"
     >
       {icon}
       {label}
@@ -657,6 +733,7 @@ function FinishSheet({
   childId,
   childName,
   existing,
+  practice,
 }: {
   open: boolean;
   onClose: () => void;
@@ -664,6 +741,7 @@ function FinishSheet({
   childId: string;
   childName: string;
   existing?: PlayRow;
+  practice: boolean;
 }) {
   const { store, today, refresh, profile } = useFamily();
   const { celebrate, toast } = useAppUi();
@@ -675,6 +753,11 @@ function FinishSheet({
   const lesson = getMicroLesson(game.microLesson);
 
   async function log(version: 'full' | 'short') {
+    if (practice) {
+      navigate('/today', { replace: true });
+      toast('Tour complete! Today’s game is ready whenever you are.');
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -737,7 +820,11 @@ function FinishSheet({
           <Button size="lg" variant="secondary" busy={busy} onClick={() => log('short')}>
             The short version
           </Button>
-          <p className="text-center text-xs text-ink-3">Both count. Short days are real days.</p>
+          <p className="text-center text-xs text-ink-3">
+            {practice
+              ? 'Choose either version to finish the tour. This is just practice.'
+              : 'Both count. Short days are real days.'}
+          </p>
           {error ? <Notice tone="warn">{error}</Notice> : null}
         </div>
       ) : (

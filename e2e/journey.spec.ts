@@ -43,6 +43,45 @@ test('children outside the pilot ages are turned away kindly', async ({ page }) 
   await expect(page.getByText('The pilot is for children from 2 years')).toBeVisible();
 });
 
+test('the quick tour follows the real controls and leaves Day 1 ready', async ({ page }) => {
+  await createAccount(page);
+  await giveConsent(page);
+  await addChild(page, 'Chiku');
+  const takeTour = page.getByRole('button', { name: 'Take a quick tour' });
+  const tour = page.getByRole('complementary', { name: 'PlayGrow quick tour' });
+  const spotlight = page.locator('[data-tour-spotlight]');
+  await takeTour.click();
+  await expect(page).toHaveURL(/\/today\?tour=1$/);
+  await expect(tour.getByText(/Step 1 of 5/)).toBeVisible();
+  await expect(spotlight).toHaveCount(1);
+  await page.getByRole('link', { name: 'Let’s play' }).click();
+  await expect(page).toHaveURL(/\/play\/.*\?tour=1$/);
+  await expect(tour.getByText(/Step 2 of 5/)).toBeVisible();
+  await page.getByRole('button', { name: 'Read the script', exact: true }).click();
+  await expect(tour.getByText(/Step 3 of 5/)).toBeVisible();
+  await page.getByRole('button', { name: /Phone[- ]down/i }).click();
+  const phoneDown = page.getByRole('dialog', { name: 'Phone-Down Mode' });
+  await expect(phoneDown.getByText(/Step 4 of 5/)).toBeVisible();
+  await expect(spotlight).toHaveCount(1);
+  await phoneDown.getByRole('button', { name: 'Press and hold to come back' }).press('Enter');
+  await expect(tour.getByText(/Step 5 of 5/)).toBeVisible();
+  await page.getByRole('button', { name: 'We played!' }).click();
+  await expect(page.getByText(/This is just practice/)).toBeVisible();
+  await expect(spotlight).toHaveCount(0);
+  await page.getByRole('button', { name: 'The full game' }).click();
+  await expect(page).toHaveURL(/\/today$/);
+  await expect(tour).toBeHidden();
+  await expect(spotlight).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Let’s play' })).toBeVisible();
+  await expect(page.getByText('Played today. Shabash!')).toBeHidden();
+
+  await page.goto('/family/help');
+  await page.getByRole('link', { name: /PlayGrow quick tour/ }).click();
+  await expect(tour.getByText(/Step 1 of 5/)).toBeVisible();
+  await tour.getByRole('link', { name: 'End tour' }).click();
+  await expect(tour).toBeHidden();
+});
+
 test('a parent plays Day 1, gives feedback and returns for Day 2', async ({ page }) => {
   await setUpFamily(page);
   await expect(page.getByText(/Chiku · Day 1 of 20/i)).toBeVisible();

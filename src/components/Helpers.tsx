@@ -11,6 +11,7 @@ import { isAudioSaved, saveAudio } from '../lib/audioCache';
 import { useBackToClose } from '../lib/backToClose';
 import { config } from '../lib/env';
 import { useDialogFocus } from '../lib/useDialogFocus';
+import { TourCue } from './QuickTour';
 import { cx, Md, Notice, Sheet } from './ui';
 
 /* ------------------------------------------------------------------ SOS */
@@ -109,7 +110,7 @@ export function CalmSheet({ open, onClose, bands }: { open: boolean; onClose: ()
 /* ------------------------------------------------------ Voice note */
 
 /** Whether a recording exists, and playing it. A note played once is saved for offline replays. */
-function useRecording(src: string, onPlay: () => void) {
+function useRecording(src: string, onPlay: () => void, onStarted?: () => void) {
   const [available, setAvailable] = useState<boolean | null>(null);
   const [playing, setPlaying] = useState(false);
   const [playFailed, setPlayFailed] = useState(false);
@@ -154,6 +155,7 @@ function useRecording(src: string, onPlay: () => void) {
       crossOrigin="anonymous"
       preload="none"
       onPlay={() => setPlaying(true)}
+      onPlaying={onStarted}
       onPause={() => setPlaying(false)}
       onEnded={() => setPlaying(false)}
     />
@@ -188,21 +190,65 @@ export function LessonVoice({ lessonId, language }: { lessonId: string; language
   );
 }
 
-export function VoiceNote({ game, language }: { game: Game; language: Language }) {
+export function VoiceNote({
+  game,
+  language,
+  practice = false,
+  onTourReady,
+}: {
+  game: Game;
+  language: Language;
+  practice?: boolean;
+  onTourReady?: () => void;
+}) {
   const { store } = useFamily();
   const [lang, setLang] = useState<Language>(language);
   const [showText, setShowText] = useState(false);
   const src = `${config.audioBaseUrl}/${gameAudioFile(game.id, lang)}`;
-  const { available, playing, playFailed, toggle, element } = useRecording(src, () =>
-    store.track('audio_played', { game: game.id, lang }),
+  const { available, playing, playFailed, toggle, element } = useRecording(
+    src,
+    () => {
+      if (!practice) store.track('audio_played', { game: game.id, lang });
+    },
+    onTourReady,
   );
+
+  const canPlay = available && !playFailed;
+  function toggleScript() {
+    setShowText(!showText);
+    if (!showText) onTourReady?.();
+  }
 
   return (
     <div className="rounded-3xl bg-neel-soft p-4">
+      {onTourReady ? (
+        <div className="mb-3">
+          <TourCue step={2} target={canPlay ? 'voice-play' : 'voice-script'} scroll>
+            {canPlay ? (
+              <>
+                Tap <strong>Play</strong> on the Voice note, or{' '}
+                <button
+                  type="button"
+                  className="tap font-semibold text-neel underline"
+                  onClick={toggleScript}
+                >
+                  read instead
+                </button>
+                .
+              </>
+            ) : (
+              <>
+                Tap <strong>Read the script</strong> for the game instructions.
+              </>
+            )}
+          </TourCue>
+        </div>
+      ) : null}
       <div className="flex items-center gap-3">
         <button
           type="button"
-          onClick={available ? toggle : () => setShowText((v) => !v)}
+          onClick={available ? toggle : toggleScript}
+          data-tour-target="voice-play"
           className="grid size-12 shrink-0 place-items-center rounded-full bg-neel text-on-neel shadow-lift"
           aria-label={
             available ? (playing ? 'Pause voice note' : 'Play voice note') : 'Read the voice script'
@@ -253,13 +299,19 @@ export function VoiceNote({ game, language }: { game: Game; language: Language }
       {element}
       <button
         type="button"
-        onClick={() => setShowText((v) => !v)}
-        className="tap mt-3 text-sm font-semibold text-neel"
+        onClick={toggleScript}
+        data-tour-target="voice-script"
+        className="tap mt-3 rounded text-sm font-semibold text-neel"
       >
         {showText ? 'Hide the script' : 'Read the script'}
       </button>
       {showText ? (
-        <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{game.audioScript[lang]}</p>
+        <p
+          className="mt-2 text-[15px] leading-relaxed text-ink-2"
+          data-tour-context={practice ? 3 : undefined}
+        >
+          {game.audioScript[lang]}
+        </p>
       ) : null}
     </div>
   );
@@ -290,7 +342,15 @@ function chime() {
   }
 }
 
-export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: boolean) => void }) {
+export function PhoneDown({
+  game,
+  onExit,
+  practice = false,
+}: {
+  game: Game;
+  onExit: (completed: boolean) => void;
+  practice?: boolean;
+}) {
   const { store } = useFamily();
   const minutes = durationMinutes(game.duration);
   const [elapsed, setElapsed] = useState(0);
@@ -304,7 +364,7 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
   useBackToClose(() => onExit(chimedRef.current));
 
   useEffect(() => {
-    store.track('phone_down_started', { game: game.id });
+    if (!practice) store.track('phone_down_started', { game: game.id });
     let lock: WakeLockSentinel | null = null;
     navigator.wakeLock
       ?.request('screen')
@@ -318,15 +378,15 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
       clearInterval(id);
       void lock?.release();
     };
-  }, [store, game.id]);
+  }, [store, game.id, practice]);
 
   useEffect(() => {
     if (!chimed && elapsed >= minutes * 60) {
       setChimed(true);
       chime();
-      store.track('phone_down_completed', { game: game.id });
+      if (!practice) store.track('phone_down_completed', { game: game.id });
     }
-  }, [elapsed, minutes, chimed, store, game.id]);
+  }, [elapsed, minutes, chimed, store, game.id, practice]);
 
   const startHold = () => {
     setHolding(true);
@@ -372,8 +432,17 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
           </p>
         </div>
       </div>
+      {practice ? (
+        <div className="w-full max-w-md shrink-0">
+          <TourCue step={4}>
+            This is where you set the phone aside and play. For practice, <strong>press and hold</strong>{' '}
+            below to come back now.
+          </TourCue>
+        </div>
+      ) : null}
       <button
         type="button"
+        data-tour-target={practice ? 4 : undefined}
         onPointerDown={startHold}
         onPointerUp={endHold}
         onPointerLeave={endHold}
@@ -383,7 +452,10 @@ export function PhoneDown({ game, onExit }: { game: Game; onExit: (completed: bo
           e.preventDefault();
           onExit(chimed);
         }}
-        className="relative mt-3 h-14 w-64 shrink-0 overflow-hidden rounded-full border border-white/15 text-sm font-semibold opacity-60"
+        className={cx(
+          'relative mt-3 h-14 w-64 shrink-0 overflow-hidden rounded-full border border-white/15 text-sm font-semibold',
+          !practice && 'opacity-60',
+        )}
       >
         <span
           className="absolute inset-y-0 left-0 bg-white/15 transition-[width] ease-linear"
