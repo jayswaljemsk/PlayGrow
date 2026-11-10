@@ -8,6 +8,7 @@
 //   --trial  write to voice-output/trials, so a test never replaces a real note
 //   --pending  queue all approved notes, Hindi first, then by pilot day
 //   --dry-run  show missing parts and key names without calling Gemini or writing files
+//   --original-keys  use only GEMINI_API_KEY and GEMINI_API_KEY_SUPPORT
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIRECTIONS } from './voice-directions';
@@ -45,8 +46,10 @@ function apiKeys(): { name: string; key: string }[] {
   });
   const priority = (name: string) =>
     name === 'GEMINI_API_KEY' ? 0 : name === 'GEMINI_API_KEY_SUPPORT' ? 1 : 2;
+  const originalOnly = process.argv.includes('--original-keys');
   const seen = new Set<string>();
   const keys = entries
+    .filter(({ name }) => !originalOnly || priority(name) < 2)
     .sort((a, b) => priority(a.name) - priority(b.name))
     .filter(({ key }) => {
       if (seen.has(key)) return false;
@@ -155,7 +158,7 @@ async function main() {
   const args = process.argv.slice(2);
   const redo = args.includes('--redo');
   const dryRun = args.includes('--dry-run');
-  const allowed = new Set(['--redo', '--trial', '--written', '--pending', '--dry-run']);
+  const allowed = new Set(['--redo', '--trial', '--written', '--pending', '--dry-run', '--original-keys']);
   for (const arg of args) {
     if (arg.startsWith('--') && !allowed.has(arg)) throw new Error(`Unknown option: ${arg}`);
   }

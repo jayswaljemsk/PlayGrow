@@ -159,4 +159,160 @@ export const DIRECTIONS: Record<string, Direction> = {
   'P-D-10': {
     mood: 'Fun and rhythmic. Clear on the poses, a dramatic stop as the picture goes up, and playfully challenging on the tricky round.',
   },
+
+  // Days 11–20 (written 10 Nov 2026). Age 2–3
+  'P-A-11': {
+    mood: 'Proud and encouraging on the little jobs, with heartfelt thanks in her voice. Then she slows right down and goes soft and soothing for teddy breathing, rising and falling with the breath.',
+  },
+  'P-A-12': {
+    mood: 'Bright and organised, like a cheerful game of tidying. Clear on "here" and "there", delighted on big socks and small socks, and giggly in spirit on the silly version.',
+  },
+  'P-A-13': {
+    mood: 'Calm, gentle and reassuring: a phone-free meal should feel easy, not strict. Playful on the colour hunt and the bite counting, deeply understanding on the line about crying for the phone.',
+    safety: { hi: 'Zabardasti mat khilaiye.', en: 'Never force-feed.' },
+  },
+  'P-A-14': {
+    mood: 'Big Family Day energy. Excited about the favourite replay, then playful and rumbly for Papa Mountain, with a clear, firm-but-friendly magic word "Stop".',
+    safety: {
+      hi: 'Upar uchhaalna nahi, sab zameen pe aur aaram se.',
+      en: 'No throwing or lifting high. Keep it gentle and on the floor.',
+    },
+  },
+  'P-A-15': {
+    mood: 'Sing-song and affectionate. She half-sings the rhyme lines, leaves a real, inviting pause before the last word, and sounds touched at the idea of grandparents sharing their own rhymes.',
+  },
+  'P-A-16': {
+    mood: 'Treasure-hunt excitement, hushed and secretive as the toy is hidden, then triumphant on each find. She says under, on and in very clearly, like magic words.',
+  },
+  'P-A-17': {
+    mood: 'Messy-fun and tactile: a satisfying rip on the tearing, playful on scrunching and throwing, then slow and careful on spooning, with a cheerful clean-up at the end.',
+    safety: {
+      hi: 'Bas dhyaan rahe: chhote bachchon ke liye chawal, dal ya chana nahi.',
+      en: 'Remember: no rice, lentils or beans for under-threes.',
+    },
+  },
+  'P-A-18': {
+    mood: 'Gentle and rhythmic, like a little song of turns. Warm "my turn, your turn" every time, patient on waiting, and welcoming when an older sibling joins in.',
+  },
+  'P-A-19': {
+    mood: 'Musical and joyful. She plays with loud and soft in her own voice, makes a dramatic stop when the song stops, and finishes with a happy parade feeling.',
+    safety: {
+      hi: 'Kaanch ki cheezein nahi, aur chhote bachchon ke liye chawal wale shaker nahi.',
+      en: 'No glass, and no rice shakers for little ones.',
+    },
+  },
+  'P-A-20': {
+    mood: 'Day 20: celebratory and moved. Joyful congratulations, nostalgic and smiling on the memories, and truly heartfelt on "I loved playing with you" and the thank-you.',
+  },
+
+  // Days 11–20. Age 3–4
+  'P-B-11': {
+    mood: 'Mission-briefing fun on the two-step jobs, proud and grateful each time. Then calm and slow for balloon breath, with a long, soft "sssss" as the balloon shrinks.',
+  },
+  'P-B-12': {
+    mood: 'Clever and playful, like a puzzle game. Clear on each rule, a little "aha" when the same sock changes basket, and easy laughter about mistakes.',
+  },
+  'P-B-13': {
+    mood: 'Cosy and playful at the table. Curious and teasing on guessing the taste, storytelling fun for the roti’s journey, and kind and calm about the phone.',
+    safety: { hi: 'Zabardasti kabhi nahi.', en: 'Never force-feed.' },
+  },
+  'P-B-14': {
+    mood: 'Family Day excitement. Cheerful on the favourite game, then thrilling on Papa Bridge closing slowly, a playful "hurry!", and a clear, friendly magic word "Stop".',
+    safety: {
+      hi: 'Sab zameen pe, naram jagah pe, upar uchhaalna nahi.',
+      en: 'Keep it on a soft floor, and no throwing.',
+    },
+  },
+  'P-B-15': {
+    mood: 'Rhythmic and bouncy. She claps the syllables with her voice, clearly and evenly, sounds delighted as the child guesses, and warm about grandparents’ rhymes.',
+  },
+  'P-B-16': {
+    mood: 'Adventure-quest energy: secretive while hiding, clear and step-by-step on each two-part clue, and proud when the child repeats it back.',
+  },
+  'P-B-17': {
+    mood: 'Focused and gentle, like quiet concentration time. Satisfying on the pinch and clip, slow and careful on pouring, and completely relaxed about spills.',
+    safety: {
+      hi: 'Paani ke khel mein aap haath bhar ki doori pe rahiye!',
+      en: "Stay within arm's reach during water play!",
+    },
+  },
+  'P-B-18': {
+    mood: 'Warm dinner-table storytelling. Clear and fair on the spoon rule, genuinely interested in each answer, and grateful to every speaker.',
+  },
+  'P-B-19': {
+    mood: 'Rhythmic and playful. She says the beats with clear timing and little pauses, sounds impressed when the child copies, and finishes with parade energy.',
+  },
+  'P-B-20': {
+    mood: 'Day 20: celebratory and tender. Happy congratulations, nostalgic on the memories, proud as the child teaches someone, and heartfelt on the hug and thank-you.',
+  },
+
+  // Days 11–20. Age 4–5
+  'P-C-11': {
+    mood: 'Encouraging and grown-up, as if the child is now a real member of the household team. Thoughtful and steady on the feelings thermometer colours, and calm on the calm-down tools.',
+  },
+  'P-C-12': {
+    mood: 'Brain-game fun. Clear on each sorting rule, a playful clap on "switch the rule", and genuinely curious when the child explains why.',
+  },
+  'P-C-13': {
+    mood: 'Relaxed, friendly mealtime chatter. Playful on I-Spy, wondering on where the roti came from, warm on sharing about the day, and gentle throughout.',
+    safety: { hi: 'Zabardasti kabhi nahi.', en: 'Never force-feed.' },
+  },
+  'P-C-14': {
+    mood: 'Family Day fun. She does a light, robotic voice for Papa Robot and a funny "Error!", then sounds delighted when the roles swap and the robot freezes.',
+  },
+  'P-C-15': {
+    mood: 'Playful wordplay. Thumbs-up cheer for a rhyme, a jokey "nope" for a non-rhyme, bouncy on the rhyme chain, and happy that silly words are allowed.',
+  },
+  'P-C-16': {
+    mood: 'Thoughtful and focused, like a memory challenge. A quiet count while looking, a mysterious tone as the dupatta covers it, and pleased curiosity on comparing.',
+  },
+  'P-C-17': {
+    mood: 'Calm and careful, like craft time. Patient on the tongs and counting, sweet about making a garland, and pleased about the surprise on the door handle.',
+  },
+  'P-C-18': {
+    mood: 'Fun and fair-minded. Rising suspense as the tower grows, a cheerful "No problem!" with lightness when it falls, and warm sportsmanship on "Well played!"',
+    safety: { hi: 'Kaanch ki cheezein bilkul nahi.', en: 'No glass items, please.' },
+  },
+  'P-C-19': {
+    mood: 'Detective fun. Curious and leading on "what comes next?", playfully sly about the planted mistake, and energetic when patterns turn into actions.',
+  },
+  'P-C-20': {
+    mood: 'Day 20: celebratory and loving. Joyful congratulations, smiling and nostalgic on the memories, proud of the drawing, and heartfelt on "my play partner".',
+  },
+
+  // Days 11–20. Age 5–6
+  'P-D-11': {
+    mood: 'Encouraging and warm on the helper plan and the surprise kindness. Then gentle and thoughtful for the puppet story, asking the four questions slowly, and very soft on just listening.',
+  },
+  'P-D-12': {
+    mood: 'Curious, like a fun science game. Playfully secretive about the hidden rule, encouraging on testing ideas, and reassuring that wrong guesses are how scientists learn.',
+  },
+  'P-D-13': {
+    mood: 'Lively and warm family dinner. Fun and curious on the question chits, inviting when the child asks everyone, and playful about phones getting the day off.',
+  },
+  'P-D-14': {
+    mood: 'Big Family Day energy, like a sports day. Lively on each relay station, proud when the child invents station four, and clear on "Stop".',
+  },
+  'P-D-15': {
+    mood: 'Playful word-game energy. Clear and slightly exaggerated on first sounds, fun and quick on Word Antakshari, and delighted at the silly new verse.',
+  },
+  'P-D-16': {
+    mood: 'Curious and inventive, like a young engineer’s workshop. Puzzled "why?" when the paper sags, encouraging on each try, and admiring that failures teach.',
+  },
+  'P-D-17': {
+    mood: 'Calm, careful and encouraging, like a craft class. Clear on how to hold the scissors, playful on the crocodile and lion’s mane, and step-by-step on folding the boat.',
+    safety: {
+      hi: 'Kainchi ke time aap bagal mein baithiye, aur baad mein jagah pe rakhiye.',
+      en: 'Sit right beside your child while they cut, and put the scissors away afterwards.',
+    },
+  },
+  'P-D-18': {
+    mood: 'Thoughtful and fun. The child is the rule-maker, so she sounds respectful of their ideas, gently wondering on what is fair for a little sibling, and open on what to change.',
+  },
+  'P-D-19': {
+    mood: 'Calm and creative, with a sense of beauty. Wondering on what repeats, admiring on the child’s own pattern, and gently curious on whether it meets up.',
+  },
+  'P-D-20': {
+    mood: 'Day 20: celebratory and proud. Joyful congratulations, admiring as the child teaches a game, nostalgic on the timeline of memories, and heartfelt on the final hug.',
+  },
 };
