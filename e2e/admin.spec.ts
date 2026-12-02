@@ -372,7 +372,8 @@ test.describe('content review', () => {
     await page.getByRole('button', { name: /^P-B-09 / }).click();
     await expect(page.getByRole('heading', { name: '1–10 Number Path', level: 2 })).toBeVisible();
     const voices = page.getByRole('region', { name: 'Voice notes' });
-    await expect(voices.getByText('P-B-09-hi.mp3')).toBeVisible();
+    // The card's own label. Once the recording check finishes, the "Not uploaded yet" notice names the file too.
+    await expect(voices.getByText('P-B-09-hi.mp3').first()).toBeVisible();
     await expect(voices.getByText(/Aaj ka khel bahut khaas hai/)).toBeVisible();
     await expect(voices.getByText(/Today's game is extra special/)).toBeVisible();
     // The test site has no recordings.
