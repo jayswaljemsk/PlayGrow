@@ -9,6 +9,7 @@
 //   --pending  queue all approved notes, Hindi first, then by pilot day
 //   --dry-run  show missing parts and key names without calling Gemini or writing files
 //   --original-keys  use only GEMINI_API_KEY and GEMINI_API_KEY_SUPPORT
+//   --new-keys  use only the later GEMINI_API_KEY_* entries
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIRECTIONS } from './voice-directions';
@@ -27,6 +28,8 @@ const OUT = join(ROOT, 'voice-output', ...(process.argv.includes('--trial') ? ['
 const PARTS = join(OUT, 'parts');
 // The free tier allows 3 requests a minute.
 const REQUEST_GAP_MS = 21_000;
+const DAILY_REQUESTS_PER_KEY_MODEL = 10;
+const requestsToday = new Map<string, number>();
 
 /** The keys to use, in order. Only their names are ever printed. */
 function apiKeys(): { name: string; key: string }[] {
@@ -47,16 +50,18 @@ function apiKeys(): { name: string; key: string }[] {
   const priority = (name: string) =>
     name === 'GEMINI_API_KEY' ? 0 : name === 'GEMINI_API_KEY_SUPPORT' ? 1 : 2;
   const originalOnly = process.argv.includes('--original-keys');
+  const newOnly = process.argv.includes('--new-keys');
+  if (originalOnly && newOnly) throw new Error('Choose either --original-keys or --new-keys');
   const seen = new Set<string>();
   const keys = entries
-    .filter(({ name }) => !originalOnly || priority(name) < 2)
+    .filter(({ name }) => (originalOnly ? priority(name) < 2 : newOnly ? priority(name) === 2 : true))
     .sort((a, b) => priority(a.name) - priority(b.name))
     .filter(({ key }) => {
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
-  if (keys.length === 0) throw new Error('GEMINI_API_KEY is missing from .env.local');
+  if (keys.length === 0) throw new Error('No selected Gemini API keys found in .env.local');
   return keys;
 }
 
@@ -117,6 +122,13 @@ async function speak(model: string, key: string, text: string, style: string): P
 }
 
 async function speakOnce(model: string, key: string, text: string, style: string): Promise<Buffer> {
+  const budgetKey = `${model}:${key}`;
+  const used = requestsToday.get(budgetKey) ?? 0;
+  if (used >= DAILY_REQUESTS_PER_KEY_MODEL) {
+    throw new VoiceApiError(429, true, 'Local daily request cap reached');
+  }
+  // Count attempts, including failures, so retries cannot exceed the configured cap.
+  requestsToday.set(budgetKey, used + 1);
   const response = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
     method: 'POST',
     signal: AbortSignal.timeout(120_000),
@@ -158,7 +170,15 @@ async function main() {
   const args = process.argv.slice(2);
   const redo = args.includes('--redo');
   const dryRun = args.includes('--dry-run');
-  const allowed = new Set(['--redo', '--trial', '--written', '--pending', '--dry-run', '--original-keys']);
+  const allowed = new Set([
+    '--redo',
+    '--trial',
+    '--written',
+    '--pending',
+    '--dry-run',
+    '--original-keys',
+    '--new-keys',
+  ]);
   for (const arg of args) {
     if (arg.startsWith('--') && !allowed.has(arg)) throw new Error(`Unknown option: ${arg}`);
   }

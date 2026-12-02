@@ -20,7 +20,7 @@ const MARKS: Record<VoiceState, { text: string; className: string }> = {
 
 const LEGEND: { state: VoiceState; meaning: string }[] = [
   { state: 'live', meaning: 'Live in the app' },
-  { state: 'upload', meaning: 'Made and checked, waiting for upload' },
+  { state: 'upload', meaning: 'MP3 ready, waiting for review and upload' },
   { state: 'make', meaning: 'Ready to make' },
   { state: 'no-direction', meaning: 'Needs a voice direction or script first' },
 ];
