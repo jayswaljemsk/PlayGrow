@@ -6,6 +6,7 @@ async function signUpNeedingConfirmation(page: Page) {
   await page.addInitScript(() => sessionStorage.setItem('playgrow-demo-confirm', '1'));
   await page.clock.install();
   await page.goto('/auth?mode=signup');
+  await page.getByRole('button', { name: 'Sign up with email' }).click();
   await page.getByLabel('Your name').fill('Akanksha');
   await page.getByLabel('Email').fill('akanksha@example.test');
   await page.getByLabel('Password', { exact: true }).fill('a short test sentence');

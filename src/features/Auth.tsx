@@ -1,4 +1,5 @@
-import { type FormEvent, useEffect, useState } from 'react';
+import { Mail } from 'lucide-react';
+import { type FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router';
 import { DemoBanner } from '../app/chrome';
 import { useFamily } from '../app/family';
@@ -21,7 +22,7 @@ function withGoogleHint(message: string) {
 
 function GoogleMark() {
   return (
-    <svg viewBox="0 0 48 48" className="size-5 shrink-0" aria-hidden>
+    <svg viewBox="0 0 48 48" className="size-6 shrink-0" aria-hidden>
       <path
         fill="#EA4335"
         d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
@@ -43,11 +44,10 @@ function GoogleMark() {
 }
 
 /** Works the same for new and returning parents: /welcome sends each to the right place. */
-function GoogleSignIn({ returned }: { returned: string | null }) {
+function GoogleSignIn({ returned, blocked }: { returned: string | null; blocked: boolean }) {
   const { store } = useFamily();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [blocked] = useState(inAppBrowserNow);
 
   // Coming back from Google's screen can restore this page with the button still spinning.
   useEffect(() => {
@@ -95,7 +95,7 @@ function GoogleSignIn({ returned }: { returned: string | null }) {
   return (
     <div className="space-y-3">
       {message ? <Notice tone={error || failed ? 'warn' : 'info'}>{message}</Notice> : null}
-      <Button type="button" variant="secondary" size="lg" busy={busy} onClick={start}>
+      <Button type="button" variant="google" size="xl" busy={busy} onClick={start}>
         <GoogleMark /> Continue with Google
       </Button>
       <p className="text-center text-xs text-ink-3">
@@ -227,6 +227,20 @@ export function Auth() {
   );
   const [canResend, setCanResend] = useState(linkFailed);
   const [form, setForm] = useState({ name: '', email: '', password: '' });
+  /** Google refuses to sign anyone in inside apps like Instagram, so email is the way in there. */
+  const [inAppBrowser] = useState(inAppBrowserNow);
+  /**
+   * When joining, Google comes first and the email form waits behind a button. Each Google
+   * sign-up saves a confirmation email, and our sender can only send so many a day.
+   */
+  const [emailChosen, setEmailChosen] = useState(false);
+  const showEmailForm =
+    mode === 'signin' || !config.googleSignIn || inAppBrowser || linkFailed || emailChosen;
+  const nameInput = useRef<HTMLInputElement>(null);
+  // Tapping "Sign up with email" means they want to type, so start them on the first box.
+  useEffect(() => {
+    if (emailChosen) nameInput.current?.focus();
+  }, [emailChosen]);
   /** Where the confirmation email went. While set, the form is replaced so it can't be sent twice. */
   const [sentTo, setSentTo] = useState<string | null>(null);
   /** Hold buttons back for as long as the server asked, with the seconds shown on them. */
@@ -247,6 +261,7 @@ export function Auth() {
           setParams({});
         }}
         onChangeEmail={() => {
+          setEmailChosen(true);
           setSentTo(null);
           setError(null);
           setInfo(null);
@@ -365,93 +380,108 @@ export function Auth() {
         <Card className="p-5">
           {config.googleSignIn ? (
             <>
-              <GoogleSignIn returned={params.get('google')} />
+              <GoogleSignIn returned={params.get('google')} blocked={inAppBrowser} />
               <div className="my-5 flex items-center gap-3 text-xs font-semibold text-ink-3" aria-hidden>
-                <span className="h-px flex-1 bg-line" /> or use your email{' '}
+                <span className="h-px flex-1 bg-line" /> {showEmailForm ? 'or use your email' : 'or'}{' '}
                 <span className="h-px flex-1 bg-line" />
               </div>
             </>
           ) : null}
-          <form onSubmit={submit} className="space-y-4" noValidate>
-            {mode === 'signup' ? (
-              <Field label="Your name" hint="What should we call you?">
-                {(id) => (
-                  <input
-                    id={id}
-                    className={inputClass}
-                    autoComplete="given-name"
-                    required
-                    maxLength={60}
-                    value={form.name}
-                    onChange={set('name')}
-                    placeholder="e.g. Priya"
-                  />
-                )}
-              </Field>
-            ) : null}
-            <Field label="Email">
-              {(id) => (
-                <input
-                  id={id}
-                  className={inputClass}
-                  type="email"
-                  autoComplete="email"
-                  inputMode="email"
-                  required
-                  value={form.email}
-                  onChange={set('email')}
-                  placeholder="you@example.com"
-                />
-              )}
-            </Field>
-            <Field
-              label="Password"
-              hint={
-                mode === 'signup'
-                  ? `At least ${MIN_PASSWORD} characters. A short sentence works well.`
-                  : undefined
-              }
+          {showEmailForm ? null : (
+            <Button
+              type="button"
+              variant="ghost"
+              className="w-full border border-line"
+              onClick={() => setEmailChosen(true)}
             >
-              {(id) => (
-                <PasswordInput
-                  id={id}
-                  autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
-                  required
-                  minLength={mode === 'signup' ? MIN_PASSWORD : undefined}
-                  value={form.password}
-                  onChange={set('password')}
-                />
-              )}
-            </Field>
-            {error ? <Notice tone="warn">{error}</Notice> : null}
-            {info ? <Notice tone="ok">{info}</Notice> : null}
-            <Button type="submit" size="lg" busy={busy} disabled={submitWait.secondsLeft > 0}>
-              {submitWait.secondsLeft > 0
-                ? `Try again in ${submitWait.secondsLeft}s`
-                : mode === 'signup'
-                  ? 'Create account'
-                  : 'Sign in'}
+              <Mail className="size-5" aria-hidden /> Sign up with email
             </Button>
-          </form>
-          {canResend ? (
-            <button
-              type="button"
-              onClick={resend}
-              disabled={busy || emailWait.secondsLeft > 0}
-              className="tap mt-3 w-full text-center text-sm font-semibold text-neel hover:underline disabled:text-ink-3 disabled:no-underline"
-            >
-              Send a new confirmation email{emailIn}
-            </button>
-          ) : null}
-          {mode === 'signin' ? (
-            <button
-              type="button"
-              onClick={forgot}
-              disabled={busy || emailWait.secondsLeft > 0}
-              className="tap mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink disabled:hover:text-ink-3"
-            >
-              Forgot password?{emailIn}
-            </button>
+          )}
+          {showEmailForm ? (
+            <>
+              <form onSubmit={submit} className="space-y-4" noValidate>
+                {mode === 'signup' ? (
+                  <Field label="Your name" hint="What should we call you?">
+                    {(id) => (
+                      <input
+                        id={id}
+                        ref={nameInput}
+                        className={inputClass}
+                        autoComplete="given-name"
+                        required
+                        maxLength={60}
+                        value={form.name}
+                        onChange={set('name')}
+                        placeholder="e.g. Priya"
+                      />
+                    )}
+                  </Field>
+                ) : null}
+                <Field label="Email">
+                  {(id) => (
+                    <input
+                      id={id}
+                      className={inputClass}
+                      type="email"
+                      autoComplete="email"
+                      inputMode="email"
+                      required
+                      value={form.email}
+                      onChange={set('email')}
+                      placeholder="you@example.com"
+                    />
+                  )}
+                </Field>
+                <Field
+                  label="Password"
+                  hint={
+                    mode === 'signup'
+                      ? `At least ${MIN_PASSWORD} characters. A short sentence works well.`
+                      : undefined
+                  }
+                >
+                  {(id) => (
+                    <PasswordInput
+                      id={id}
+                      autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
+                      required
+                      minLength={mode === 'signup' ? MIN_PASSWORD : undefined}
+                      value={form.password}
+                      onChange={set('password')}
+                    />
+                  )}
+                </Field>
+                {error ? <Notice tone="warn">{error}</Notice> : null}
+                {info ? <Notice tone="ok">{info}</Notice> : null}
+                <Button type="submit" size="lg" busy={busy} disabled={submitWait.secondsLeft > 0}>
+                  {submitWait.secondsLeft > 0
+                    ? `Try again in ${submitWait.secondsLeft}s`
+                    : mode === 'signup'
+                      ? 'Create account'
+                      : 'Sign in'}
+                </Button>
+              </form>
+              {canResend ? (
+                <button
+                  type="button"
+                  onClick={resend}
+                  disabled={busy || emailWait.secondsLeft > 0}
+                  className="tap mt-3 w-full text-center text-sm font-semibold text-neel hover:underline disabled:text-ink-3 disabled:no-underline"
+                >
+                  Send a new confirmation email{emailIn}
+                </button>
+              ) : null}
+              {mode === 'signin' ? (
+                <button
+                  type="button"
+                  onClick={forgot}
+                  disabled={busy || emailWait.secondsLeft > 0}
+                  className="tap mt-3 w-full text-center text-sm font-semibold text-ink-3 hover:text-ink disabled:hover:text-ink-3"
+                >
+                  Forgot password?{emailIn}
+                </button>
+              ) : null}
+            </>
           ) : null}
         </Card>
         <p className="mt-6 text-center text-sm text-ink-2">

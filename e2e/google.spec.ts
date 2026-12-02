@@ -114,7 +114,37 @@ test.describe('inside another app’s browser', () => {
     await page.goto('/auth');
     await expect(googleButton(page)).toHaveCount(0);
     await expect(page.getByText('Google sign-in doesn’t work inside this app’s browser.')).toBeVisible();
-    await createAccount(page);
+  });
+
+  test('joining shows the email form straight away, since Google can’t be used here', async ({ page }) => {
+    await page.goto('/auth?mode=signup');
+    await expect(page.getByRole('button', { name: 'Sign up with email' })).toHaveCount(0);
+    await page.getByLabel('Your name').fill('Priya');
+    await page.getByLabel('Email').fill('parent@example.test');
+    await page.getByLabel('Password', { exact: true }).fill('a short test sentence');
+    await page.getByRole('button', { name: 'Create account' }).click();
+    await expect(page.getByRole('heading', { name: 'Namaste, Priya!' })).toBeVisible();
+  });
+});
+
+test.describe('joining puts Google first', () => {
+  test('the email form waits behind a button, and opens ready to type', async ({ page }) => {
+    await page.goto('/auth?mode=signup');
+    await expect(googleButton(page)).toBeVisible();
+    await expect(page.getByLabel('Email')).toHaveCount(0);
+
+    await page.getByRole('button', { name: 'Sign up with email' }).click();
+    await expect(page.getByLabel('Your name')).toBeFocused();
+    await expect(page.getByRole('button', { name: 'Sign up with email' })).toHaveCount(0);
+    await expect(googleButton(page)).toBeVisible();
+  });
+
+  test('signing in still shows the email form at once, for parents who joined with email', async ({
+    page,
+  }) => {
+    await page.goto('/auth');
+    await expect(page.getByLabel('Email')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Sign up with email' })).toHaveCount(0);
   });
 });
 
@@ -137,6 +167,7 @@ test.describe('mixing Google and email', () => {
     await signOut(page);
 
     await page.goto('/auth?mode=signup');
+    await page.getByRole('button', { name: 'Sign up with email' }).click();
     await page.getByLabel('Your name').fill('Priya');
     await page.getByLabel('Email').fill('parent@example.test');
     await page.getByLabel('Password', { exact: true }).fill('a short test sentence');

@@ -139,6 +139,7 @@ test.describe('who can get in', () => {
   test('a founder’s own account skips the parent’s setup, but can still choose it', async ({ page }) => {
     await beFounder(page);
     await page.goto('/auth?mode=signup');
+    await page.getByRole('button', { name: 'Sign up with email' }).click();
     await page.getByLabel('Your name').fill('Support');
     await page.getByLabel('Email').fill('support@example.test');
     await page.getByLabel('Password', { exact: true }).fill('a short test sentence');

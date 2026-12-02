@@ -45,6 +45,7 @@ export async function freezeDate(page: Page, when = DAY_ONE) {
 
 export async function createAccount(page: Page, name = 'Priya', email = 'parent@example.test') {
   await page.goto('/auth?mode=signup');
+  await page.getByRole('button', { name: 'Sign up with email' }).click();
   await page.getByLabel('Your name').fill(name);
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill('a short test sentence');

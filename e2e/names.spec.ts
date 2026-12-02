@@ -3,6 +3,7 @@ import { addChild, expect, giveConsent, setUpFamily, test } from './helpers';
 
 async function signUp(page: Page, name: string, email: string) {
   await page.goto('/auth?mode=signup');
+  await page.getByRole('button', { name: 'Sign up with email' }).click();
   await page.getByLabel('Your name').fill(name);
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill('a short test sentence');

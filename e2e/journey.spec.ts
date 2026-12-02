@@ -18,6 +18,7 @@ test.beforeEach(async ({ page }) => {
 
 test('sign-up refuses a short password', async ({ page }) => {
   await page.goto('/auth?mode=signup');
+  await page.getByRole('button', { name: 'Sign up with email' }).click();
   await page.getByLabel('Your name').fill('Priya');
   await page.getByLabel('Email').fill('parent@example.test');
   await page.getByLabel('Password', { exact: true }).fill('short');

@@ -56,6 +56,7 @@ test('a parent can use the whole app with no signal', async ({ page }) => {
   await page.goto(`${site.url}/auth?mode=signup`);
   await waitForOfflineReady(page);
   // The helpers use relative URLs, so give this page's site as their base.
+  await page.getByRole('button', { name: 'Sign up with email' }).click();
   await page.getByLabel('Your name').fill('Priya');
   await page.getByLabel('Email').fill('parent@example.test');
   await page.getByLabel('Password', { exact: true }).fill('a short test sentence');
@@ -92,6 +93,7 @@ test('a voice note played once replays with no signal', async ({ page }) => {
   await page.goto(`${site.url}/auth?mode=signup`);
   await waitForOfflineReady(page);
   await page.goto(`${site.url}/auth?mode=signup`);
+  await page.getByRole('button', { name: 'Sign up with email' }).click();
   await page.getByLabel('Your name').fill('Priya');
   await page.getByLabel('Email').fill('parent@example.test');
   await page.getByLabel('Password', { exact: true }).fill('a short test sentence');

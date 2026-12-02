@@ -16,17 +16,24 @@ export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(' ');
 }
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'haldi';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'haldi' | 'google';
 const variants: Record<Variant, string> = {
   primary: 'bg-neel text-on-neel shadow-lift hover:brightness-110 active:brightness-95',
   haldi: 'bg-haldi text-[#2a1d02] shadow-card hover:brightness-105 active:brightness-95',
   secondary: 'bg-card text-ink border border-line shadow-card hover:bg-paper-2',
   ghost: 'text-ink-2 hover:bg-paper-2',
   danger: 'bg-terra text-on-terra hover:brightness-110',
+  /** Google's own light sign-in button. It stays white in dark mode, as Google's guidelines allow. */
+  google: 'bg-white text-[#1f1f1f] border border-[#747775] shadow-lift hover:bg-[#f2f2f2]',
 };
 const base =
   'inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none select-none';
-const sizes = { md: 'h-12 px-5 text-[15px]', lg: 'h-14 px-6 text-base w-full', sm: 'h-9 px-3.5 text-sm' };
+const sizes = {
+  md: 'h-12 px-5 text-[15px]',
+  lg: 'h-14 px-6 text-base w-full',
+  xl: 'h-16 px-6 text-lg w-full',
+  sm: 'h-9 px-3.5 text-sm',
+};
 
 export function Button({
   variant = 'primary',
