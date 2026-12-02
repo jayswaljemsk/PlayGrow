@@ -17,3 +17,6 @@ coverage/
 
 # Generated voice notes, before they are checked and uploaded
 voice-output/
+
+# TypeScript build cache
+*.tsbuildinfo
